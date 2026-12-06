@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize Image in Pixels — Exact Width &amp; Height, Free</title>
+<meta name="description" content="Resize any image to an exact pixel size — 200×230, 600×600, 1080×1080 or your own numbers. High-quality resampling, runs in your browser, nothing uploaded.">
+<link rel="canonical" href="https://imagesizeincreaser.com/resize-image-in-pixels.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Image Size Increaser">
+<meta property="og:title" content="Resize Image in Pixels — Exact Width &amp; Height">
+<meta property="og:description" content="Set an exact pixel size with locked aspect ratio. Free, browser-only, nothing uploaded.">
+<meta property="og:url" content="https://imagesizeincreaser.com/resize-image-in-pixels.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 21v-7h3v7zm5.5 0V9h3v12zm5.5 0v-9h3v9z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://imagesizeincreaser.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Resize Image in Pixels", "item": "https://imagesizeincreaser.com/resize-image-in-pixels.html" }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Resize Image in Pixels",
+      "url": "https://imagesizeincreaser.com/resize-image-in-pixels.html",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Resizes an image to an exact pixel width and height with optional aspect-ratio locking."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a pixel dimension and why does a form check it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A pixel dimension is the width and height of the image grid, written as 600 x 600. Portals check it because they need every upload to render at the same physical size in their layout. A 4000-pixel-wide photo and a 400-pixel-wide one look completely different in the same slot." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I resize first and increase KB second?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Resizing changes the pixels and therefore changes the file size. Do the dimension resize first, then run the KB increase on the result, so you only apply the byte padding once to the final grid." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to my image's aspect ratio?",
+          "acceptedAnswer": { "@type": "Answer", "text": "If you lock the ratio, entering a width fills in the matching height, so nothing is distorted. If you unlock it and enter both numbers freely, the image is stretched to fit exactly, which can squash or elongate the subject." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does resizing up reduce quality?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Enlarging always softens detail because you are spreading the same information over more pixels. Reducing a very large image to a smaller one usually improves apparent sharpness, because averaged-down pixels look cleaner than the originals at 100% zoom." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="/"><span class="logo-mark">IS</span>Image Size Increaser</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" data-nav-toggle>☰</button>
+    <nav class="nav" data-nav>
+      <a href="/increase-image-size-in-kb.html">Increase KB</a>
+      <a href="/upscale-image.html">Upscale</a>
+      <a href="/resize-image-in-pixels.html">Resize</a>
+      <a href="/exam-form-photo-size.html">Form Photos</a>
+      <a class="cta" href="#tool">Open tool</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Resize Image in Pixels</nav>
+  <div class="page-head" style="padding-bottom:6px">
+    <h1>Resize Image in Pixels</h1>
+    <p class="lede">Type the exact width and height a form asks for, lock the aspect ratio if you do not want distortion, and download. No software, no upload, no watermark.</p>
+    <div class="updated">Last updated <time datetime="2026-12-06">6 December 2026</time></div>
+  </div>
+</div>
+
+<div class="wrap" id="tool" style="margin-top:22px">
+  <div class="tool-card">
+    <div class="tool-body">
+      <div class="dropzone" data-dz tabindex="0" role="button" aria-label="Add images">
+        <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <strong>Drop images here, or click to browse</strong>
+        <span>JPG · PNG · WebP · HEIC · AVIF · up to 60 MB each</span>
+        <div class="dz-sub">The first image pre-fills the width and height fields for you.</div>
+        <div class="dz-sub" data-dzcount style="display:none; font-weight:600; color:#1a4fd6"></div>
+        <input type="file" data-file-input accept="image/*" multiple>
+      </div>
+
+      <div class="settings" data-settings>
+        <div data-panel="resize">
+          <div class="field-row">
+            <div class="field"><label for="rw">Width (px)</label><input id="rw" data-rw type="number" min="1" inputmode="numeric" placeholder="200"></div>
+            <div class="field"><label for="rh">Height (px)</label><input id="rh" data-rh type="number" min="1" inputmode="numeric" placeholder="230"></div>
+            <div class="field" style="flex:0 0 190px">
+              <label for="rs-format">Output format</label>
+              <select id="rs-format" data-format>
+                <option value="jpg" selected>JPG</option>
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:.85rem; color:#4a5a72; cursor:pointer">
+            <input type="checkbox" data-keep-ratio checked style="width:16px;height:16px;accent-color:#2563eb">
+            Lock aspect ratio (no stretching)
+          </label>
+        </div>
+
+        <div class="action-bar" style="margin-top:18px">
+          <button class="btn" data-run disabled><span data-run-label>Resize image</span></button>
+          <button class="btn ghost" data-clear type="button">Clear</button>
+          <span class="note" data-status role="status" aria-live="polite" style="display:none"></span>
+        </div>
+      </div>
+
+      <div class="results" data-results>
+        <div class="result-head"><h3>Results</h3><span class="meta" data-resmeta></span></div>
+        <div data-reslist></div>
+        <div style="margin-top:14px"><button class="btn ghost sm" data-dlall type="button" style="display:none">Download all</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-row">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Exact pixels</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Ratio lock</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No upload</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap prose">
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> resizing in pixels changes the grid an image is made of. Enter the width and height your form specifies, keep the aspect ratio locked unless the form demands an exact non-proportional shape, and export as JPG for application portals.</p>
+    </div>
+
+    <h2>Dimension sizes you are most likely to need</h2>
+    <p>These are the numbers that come up most often. Where a source is a live platform guideline it can change, so treat them as a starting point and check the requirement you are actually submitting to.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Purpose</th><th>Pixels</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Indian passport / exam photo</td><td>200 × 230</td><td>The classic form crop — usually paired with a 20–50 KB file size rule</td></tr>
+          <tr><td>US passport photo</td><td>600 × 600</td><td>2 × 2 inch at 300 DPI</td></tr>
+          <tr><td>LinkedIn profile</td><td>400 × 400</td><td>Square, faces centred</td></tr>
+          <tr><td>Instagram square post</td><td>1080 × 1080</td><td>1:1</td></tr>
+          <tr><td>Instagram portrait post</td><td>1080 × 1350</td><td>4:5, the format that occupies the most screen height</td></tr>
+          <tr><td>Open Graph / link preview</td><td>1200 × 630</td><td>Used by Facebook, LinkedIn, X and most chat apps</td></tr>
+          <tr><td>YouTube thumbnail</td><td>1280 × 720</td><td>16:9, under 2 MB</td></tr>
+          <tr><td>Marketplace listing</td><td>1600 × 1600</td><td>Square, long edge at least 1600 px</td></tr>
+          <tr><td>A4 print at 300 DPI</td><td>2480 × 3508</td><td>For anything going to paper</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Dimensions and bytes are two different checks</h2>
+    <p>Almost every rejected upload fails on one of two things, and the error message rarely says which. Getting the order right saves retries:</p>
+    <ol class="steps">
+      <li><strong>Fix the pixel grid first</strong><p>Resize here. This is the structural change, and it alters the file size as a side effect.</p></li>
+      <li><strong>Then fix the byte count</strong><p>If the portal also demands a minimum KB, take the resized file to <a href="/increase-image-size-in-kb.html">the KB tool</a> and raise it. One padding pass on the final grid.</p></li>
+      <li><strong>Then check the format</strong><p>Most government portals accept JPG only. If you export PNG and get rejected for "invalid format", that is why.</p></li>
+    </ol>
+
+    <div class="callout">
+      <strong>Common mistake:</strong> raising KB first and resizing second. The resize re-encodes the image and throws away the byte padding you just added, so you end up with a file that fails the size rule again. Always resize, then pad.
+    </div>
+
+    <h2>Locked ratio or exact fit?</h2>
+    <p>Locked keeps the original proportions — enter a width and the height follows. Nothing is squashed, and if the form's target ratio differs from your photo's the result will be the correct width but a different height, which may still be rejected.</p>
+    <p>Unlocked stretches the image to exactly the numbers you typed. Use it only when the form genuinely fixes both dimensions and the slight distortion is acceptable. For faces, unlocked resizing from a 3:4 portrait to a 1:1 square will visibly widen the face.</p>
+
+    <p>Need the picture bigger rather than differently shaped? Use <a href="/upscale-image.html">upscale</a>. Need a heavier file with identical pixels? Use <a href="/increase-image-size-in-kb.html">increase KB</a>.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:0">
+      <h2 style="margin-top:0">Resizing questions</h2>
+    </div>
+    <div class="faq prose">
+      <details open>
+        <summary>What is a pixel dimension and why does a form check it?</summary>
+        <div class="a"><p>A pixel dimension is the width and height of the image grid, written as 600 × 600. Portals check it because they need every upload to render at the same physical size in their layout. A 4000-pixel-wide photo and a 400-pixel-wide one look completely different in the same slot.</p></div>
+      </details>
+      <details>
+        <summary>Should I resize first and increase KB second?</summary>
+        <div class="a"><p>Yes. Resizing changes the pixels and therefore changes the file size. Do the dimension resize first, then run the KB increase on the result, so you only apply the byte padding once to the final grid.</p></div>
+      </details>
+      <details>
+        <summary>What happens to my image's aspect ratio?</summary>
+        <div class="a"><p>If you lock the ratio, entering a width fills in the matching height, so nothing is distorted. If you unlock it and enter both numbers freely, the image is stretched to fit exactly, which can squash or elongate the subject.</p></div>
+      </details>
+      <details>
+        <summary>Does resizing up reduce quality?</summary>
+        <div class="a"><p>Enlarging always softens detail because you are spreading the same information over more pixels. Reducing a very large image to a smaller one usually improves apparent sharpness, because averaged-down pixels look cleaner than the originals at 100% zoom.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:10px"><span class="logo-mark">IS</span>Image Size Increaser</a>
+        <p style="margin-top:12px; max-width:30em">Free browser-based image tools. Nothing is uploaded, nothing is stored, nothing is watermarked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/increase-image-size-in-kb.html">Increase size in KB</a></li>
+          <li><a href="/upscale-image.html">Upscale image</a></li>
+          <li><a href="/resize-image-in-pixels.html">Resize in pixels</a></li>
+          <li><a href="/exam-form-photo-size.html">Exam form photos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/how-to-increase-image-size-without-losing-quality.html">Increase without losing quality</a></li>
+          <li><a href="/exam-form-photo-size.html">Photo size requirements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Image Size Increaser. All rights reserved.</span>
+      <span>All processing happens locally in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initTool } from './js/tool.js';
+  initTool(document.querySelector('.tool-card'), { mode: 'resize' });
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  const navBtn = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('[data-nav]');
+  navBtn?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+
+</body>
+</html>

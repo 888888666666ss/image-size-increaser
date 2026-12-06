@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Size Increaser — Increase Image Size in KB or Pixels (Free)</title>
+<meta name="description" content="Free image size increaser. Grow a photo to 20 KB or 50 KB with pixels unchanged, or upscale it to 2x / 4x resolution. Runs in your browser — nothing is uploaded.">
+<link rel="canonical" href="https://imagesizeincreaser.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Image Size Increaser">
+<meta property="og:title" content="Image Size Increaser — Increase Image Size in KB or Pixels">
+<meta property="og:description" content="Grow a photo to 20 KB, 50 KB, 100 KB or any target with every pixel unchanged — or upscale it to 2x / 4x. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://imagesizeincreaser.com/">
+<meta property="og:image" content="https://imagesizeincreaser.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Size Increaser — KB or Pixels, Free">
+<meta name="twitter:description" content="Increase any image to 20 KB, 50 KB or 100 KB without changing its pixels. Or upscale to 2x / 4x. Browser-only, nothing uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 21v-7h3v7zm5.5 0V9h3v12zm5.5 0v-9h3v9z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://imagesizeincreaser.com/#app",
+      "name": "Image Size Increaser",
+      "url": "https://imagesizeincreaser.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern browser (Chrome, Safari, Edge, Firefox)",
+      "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+      "description": "A free browser-based tool that increases an image's file size in KB without changing its pixel dimensions, or upscales an image to a larger resolution.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Increase image file size to a target KB or MB",
+        "Upscale image resolution 2x, 4x or 8x",
+        "Resize to exact pixel dimensions",
+        "Batch processing",
+        "No upload — all processing happens in the browser"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://imagesizeincreaser.com/#org",
+      "name": "Image Size Increaser",
+      "url": "https://imagesizeincreaser.com/",
+      "description": "A free, privacy-first image utility site. Every tool runs locally in the browser."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://imagesizeincreaser.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does an image size increaser do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The term covers two different jobs. The first is increasing a file's size in kilobytes so it clears a minimum that an upload form enforces, while the pixels stay exactly as they were. The second is increasing the pixel dimensions, which makes the picture physically larger on screen. This site does both, in separate modes, because the two operations produce very different results."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does increasing the file size make a photo sharper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Adding kilobytes does not add detail. A higher JPEG quality setting preserves what is already there, and any padding added after that is invisible data a viewer skips. If you want more visible detail, you need more pixels — use the upscale mode instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the width and height change when I increase the KB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The file grows, the pixel dimensions do not. A 300 x 377 pixel photo stays 300 x 377 pixels at 50 KB, which is what a form that checks both dimensions and file size requires."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I increase an image to exactly 50 KB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose the 50 KB preset, add your image, and download. The tool first re-encodes at the highest JPEG quality that still fits within 50 KB, then pads any remaining bytes, so the result lands at 50 KB or a few bytes above it. Setting a target slightly above the form's minimum is safer: if a form asks for at least 50 KB, aim for 52 KB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does an upload form say my photo is too small?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most exam, visa and job portals enforce a range rather than just a maximum — for example 20 KB to 50 KB. A photo compressed by a phone or a messaging app can fall below the floor even though it looks fine, because the portal only measures bytes. Increasing the file size brings it inside the range without altering the image."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my image uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All processing happens inside your browser using the HTML5 Canvas API and direct byte manipulation in JavaScript. The file never leaves your device, there is no upload endpoint, and closing the tab discards everything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between file size and image resolution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "File size is how many bytes the image occupies — measured in KB or MB. Resolution is the pixel grid — measured in width x height, such as 1920 x 1080. A very large file can hold a low-resolution image and a small file can hold a sharp one. Changing one does not automatically change the other, which is why this site keeps the two operations separate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I increase the size of a PNG file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. PNG is lossless, so the tool adds a standard tEXt metadata chunk to reach your target. The pixel data is untouched and the file stays a valid PNG. Some government portals accept JPG only, in which case choose JPG as the output format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What file formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Input: JPG, JPEG, PNG, WebP, HEIC, AVIF, GIF and BMP, up to 60 MB per file. Output: JPG, PNG or WebP. JPG is the safest choice for application forms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a limit on how many images I can process?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no daily cap and no account. Because the work happens on your own device, the only practical limit is your browser's memory. Batches of 30 to 50 typical phone photos work comfortably on a modern laptop."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="/"><span class="logo-mark">IS</span>Image Size Increaser</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" data-nav-toggle>☰</button>
+    <nav class="nav" data-nav>
+      <a href="/increase-image-size-in-kb.html">Increase KB</a>
+      <a href="/upscale-image.html">Upscale</a>
+      <a href="/resize-image-in-pixels.html">Resize</a>
+      <a href="/exam-form-photo-size.html">Form Photos</a>
+      <a class="cta" href="#tool">Open tool</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero wrap">
+  <span class="eyebrow"><span class="dot"></span>Free · No sign-up · Nothing uploaded</span>
+  <h1>Image Size Increaser</h1>
+  <p class="lede">Make an image file bigger in KB without touching a single pixel, or upscale it to a genuinely larger resolution. Both run entirely inside your browser, so your photos never leave your device.</p>
+</section>
+
+<div class="wrap" id="tool">
+  <div class="tool-card">
+    <div class="tool-body">
+
+      <div class="mode-switch" role="tablist" aria-label="What do you want to increase?">
+        <button data-mode-btn="kb" role="tab" aria-selected="true">
+          File size (KB)<small>20 KB, 50 KB, 100 KB — pixels stay the same</small>
+        </button>
+        <button data-mode-btn="upscale" role="tab" aria-selected="false">
+          Resolution (pixels)<small>Make the picture 2x / 4x larger</small>
+        </button>
+        <button data-mode-btn="resize" role="tab" aria-selected="false">
+          Exact dimensions<small>Set a precise width × height</small>
+        </button>
+      </div>
+
+      <div class="dropzone" data-dz tabindex="0" role="button" aria-label="Add images">
+        <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <strong>Drop images here, or click to browse</strong>
+        <span>JPG · PNG · WebP · HEIC · AVIF · GIF · BMP — up to 60 MB each</span>
+        <div class="dz-sub">You can also paste with Ctrl&nbsp;+&nbsp;V. Batch as many as you like.</div>
+        <div class="dz-sub" data-dzcount style="display:none; font-weight:600; color:#1a4fd6"></div>
+        <input type="file" data-file-input accept="image/*" multiple>
+      </div>
+
+      <div class="settings" data-settings>
+
+        <!-- KB panel -->
+        <div data-panel="kb">
+          <div class="field-row">
+            <div class="field" style="flex:1 1 240px">
+              <label for="kb-value">Target file size</label>
+              <div style="display:flex; gap:8px">
+                <input id="kb-value" data-kb-value type="number" min="1" step="1" value="50" inputmode="numeric">
+                <div class="unit-toggle" role="group" aria-label="Unit">
+                  <button data-kb-unit="KB" aria-pressed="true">KB</button>
+                  <button data-kb-unit="MB" aria-pressed="false">MB</button>
+                </div>
+              </div>
+              <div class="hint">1 KB is counted as 1,024 bytes here. Aim slightly above the form's minimum.</div>
+            </div>
+            <div class="field" style="flex:0 0 170px">
+              <label for="kb-format">Output format</label>
+              <select id="kb-format" data-format>
+                <option value="jpg" selected>JPG (recommended)</option>
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:4px">
+            <div>
+              <label style="display:block; font-size:.8rem; font-weight:600; color:#4a5a72; margin-bottom:6px">Quick presets</label>
+              <div class="chips">
+                <button data-preset="20" aria-pressed="false">20 KB</button>
+                <button data-preset="50" aria-pressed="true">50 KB</button>
+                <button data-preset="100" aria-pressed="false">100 KB</button>
+                <button data-preset="200" aria-pressed="false">200 KB</button>
+                <button data-preset="500" aria-pressed="false">500 KB</button>
+                <button data-preset="1" data-preset-unit="MB" aria-pressed="false">1 MB</button>
+              </div>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:.85rem; color:#4a5a72; margin-top:12px; cursor:pointer">
+            <input type="checkbox" data-buffer checked style="width:16px;height:16px;accent-color:#2563eb">
+            Add a 5% safety margin (recommended for strict portals)
+          </label>
+        </div>
+
+        <!-- Upscale panel -->
+        <div data-panel="upscale">
+          <div class="field-row" style="margin-bottom:10px">
+            <div class="field" style="flex:0 0 auto">
+              <label>Upscale factor</label>
+              <div class="chips">
+                <button data-scale="2" aria-pressed="true">2×</button>
+                <button data-scale="3" aria-pressed="false">3×</button>
+                <button data-scale="4" aria-pressed="false">4×</button>
+                <button data-scale="6" aria-pressed="false">6×</button>
+                <button data-scale="8" aria-pressed="false">8×</button>
+              </div>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:.85rem; color:#4a5a72; margin-bottom:10px; cursor:pointer">
+            <input type="checkbox" data-enable-custom style="width:16px;height:16px;accent-color:#2563eb">
+            Set an exact output size instead
+          </label>
+          <div class="field-row" data-custom-dims style="display:none">
+            <div class="field"><label for="cw">Width (px)</label><input id="cw" data-cw type="number" min="1" inputmode="numeric"></div>
+            <div class="field"><label for="ch">Height (px)</label><input id="ch" data-ch type="number" min="1" inputmode="numeric"></div>
+            <div class="field" style="flex:0 0 190px">
+              <label for="up-format">Output format</label>
+              <select id="up-format" data-format>
+                <option value="jpg" selected>JPG</option>
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint">Upscaling resamples existing pixels — it cannot invent detail that was never captured. Multi-step 2× passes plus a light unsharp mask keep edges clean.</div>
+        </div>
+
+        <!-- Resize panel -->
+        <div data-panel="resize">
+          <div class="field-row">
+            <div class="field"><label for="rw">Width (px)</label><input id="rw" data-rw type="number" min="1" inputmode="numeric"></div>
+            <div class="field"><label for="rh">Height (px)</label><input id="rh" data-rh type="number" min="1" inputmode="numeric"></div>
+            <div class="field" style="flex:0 0 190px">
+              <label for="rs-format">Output format</label>
+              <select id="rs-format" data-format>
+                <option value="jpg" selected>JPG</option>
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:.85rem; color:#4a5a72; cursor:pointer">
+            <input type="checkbox" data-keep-ratio style="width:16px;height:16px;accent-color:#2563eb">
+            Lock aspect ratio
+          </label>
+        </div>
+
+        <div class="action-bar" style="margin-top:18px">
+          <button class="btn" data-run disabled><span data-run-label>Increase file size</span></button>
+          <button class="btn ghost" data-clear type="button">Clear</button>
+          <span class="note" data-status role="status" aria-live="polite" style="display:none"></span>
+        </div>
+
+      </div>
+
+      <div class="results" data-results>
+        <div class="result-head">
+          <h3>Results</h3>
+          <span class="meta" data-resmeta></span>
+        </div>
+        <div data-reslist></div>
+        <div style="margin-top:14px">
+          <button class="btn ghost sm" data-dlall type="button" style="display:none">Download all</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="trust-row">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Processed on your device</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No watermark</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No daily limit</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No account</span>
+  </div>
+</div>
+
+<!-- ===================== Answer-first block (GEO) ===================== -->
+<section class="section">
+  <div class="wrap prose">
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> an “image size increaser” does one of two different things, and the right one depends on what is rejecting your file. If an upload form says your photo is <em>too small</em>, you need to increase the <strong>file size in kilobytes</strong> while keeping the pixel dimensions identical. If you want the picture itself to be <strong>bigger or sharper</strong>, you need to increase the <strong>resolution in pixels</strong>. Increasing kilobytes never adds visible detail; increasing pixels always changes the image.</p>
+    </div>
+
+    <h2>Two meanings, two different jobs</h2>
+    <p>Most people searching for an image size increaser fall into one of two groups, and confusing them is the single most common reason a result disappoints. Here is how to tell which one you are.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>You need…</th>
+            <th>Typical situation</th>
+            <th>What actually changes</th>
+            <th>Use this mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>More kilobytes</strong></td>
+            <td>A portal rejects your photo with “file too small” or “minimum 20 KB”</td>
+            <td>Bytes only. Width, height, sharpness and every pixel stay exactly as they were.</td>
+            <td><a href="#tool">File size (KB)</a></td>
+          </tr>
+          <tr>
+            <td><strong>More pixels</strong></td>
+            <td>A print shop, a poster, or a store listing needs a larger image than you have</td>
+            <td>Width and height multiply. The picture becomes physically larger, and softer where detail was missing.</td>
+            <td><a href="/upscale-image.html">Upscale</a></td>
+          </tr>
+          <tr>
+            <td><strong>Specific dimensions</strong></td>
+            <td>A form asks for exactly 200 × 230 px or 600 × 600 px</td>
+            <td>Width and height are set to your numbers. The image is resampled to fit.</td>
+            <td><a href="/resize-image-in-pixels.html">Exact dimensions</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the KB increase actually works</h2>
+    <p>Every serious tool in this category uses the same two-stage trick, and understanding it explains both why the picture never changes and why the file grows.</p>
+
+    <ol class="steps">
+      <li>
+        <strong>Re-encode at the highest quality that fits</strong>
+        <p>A JPEG at quality 100 is several times heavier than the same JPEG at quality 60. The tool binary-searches the quality ladder and keeps the highest setting whose output still fits inside your target, so you get the best possible image for the byte budget.</p>
+      </li>
+      <li>
+        <strong>Pad the remainder with inert bytes</strong>
+        <p>If even maximum quality falls short of the target, standard metadata segments are appended — a <code>COM</code> comment segment inside a JPEG, or a <code>tEXt</code> chunk inside a PNG. Both are part of the file formats, both are skipped by every viewer, and neither touches the pixel data.</p>
+      </li>
+      <li>
+        <strong>Verify against the target</strong>
+        <p>The finished file is measured and lands at your target or a few bytes above it. If your source was already larger than the target, it is handed back untouched rather than degraded.</p>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <strong>Honest limitation:</strong> no tool can recover detail that was never captured. Adding kilobytes keeps a photo looking exactly the same. If a blurry 100-pixel thumbnail needs to become a sharp poster, the information simply is not there — upscaling will make it bigger and smoother, not more detailed.
+    </div>
+
+    <h2>Minimum file sizes on real application portals</h2>
+    <p>The KB version of this tool exists because a large number of official forms enforce a <em>range</em>, not just a ceiling. These are commonly reported minimums; always read your own form, because the numbers change between years and states.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Upload type</th><th>Usual accepted range</th><th>Safe value to enter here</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Signature / thumb impression</td><td>10 – 20 KB</td><td>15 KB</td></tr>
+          <tr><td>Passport-style photo</td><td>20 – 50 KB</td><td>35 KB</td></tr>
+          <tr><td>Photo on stricter bank / SSC forms</td><td>50 – 100 KB</td><td>65 KB</td></tr>
+          <tr><td>Scanned certificate or ID</td><td>100 – 300 KB</td><td>150 KB</td></tr>
+          <tr><td>Visa / immigration photo</td><td>240 KB and above</td><td>260 KB</td></tr>
+          <tr><td>Print-ready listing image</td><td>1 – 2 MB</td><td>1.1 MB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A rule that saves a lot of retries: never target the exact minimum. Portals disagree on whether a KB is 1,000 or 1,024 bytes, so a file your phone calls 20 KB can read as 19.5 KB to the portal. Target a few percent above and the ambiguity disappears — the safety margin checkbox does this automatically.</p>
+
+    <h2>What you get that the other tools don't</h2>
+    <div class="grid c3" style="margin-top:18px">
+      <div class="card">
+        <h3>Precision, not “close enough”</h3>
+        <p>Binary-search quality control means the output lands on your target rather than overshooting it — important when a form accepts 20–50 KB and rejects 200 KB just as firmly as 12 KB.</p>
+      </div>
+      <div class="card">
+        <h3>Both jobs in one place</h3>
+        <p>Most competitors do KB <em>or</em> upscaling. Here the two are separate, labelled modes, so you cannot accidentally blur a photo while trying to clear a byte minimum.</p>
+      </div>
+      <div class="card">
+        <h3>Batch, with no ceiling</h3>
+        <p>Drop a folder's worth of images, process them all, download individually or in one pass. No sign-up wall, no “3 free files per day”.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 style="margin-top:0">Frequently asked questions</h2>
+      <p>Direct answers to what people actually ask about increasing image size.</p>
+    </div>
+
+    <div class="faq prose">
+      <details open>
+        <summary>What does an image size increaser do?</summary>
+        <div class="a"><p>The term covers two different jobs. The first is increasing a file's size in kilobytes so it clears a minimum that an upload form enforces, while the pixels stay exactly as they were. The second is increasing the pixel dimensions, which makes the picture physically larger on screen. This site does both, in separate modes, because the two operations produce very different results.</p></div>
+      </details>
+      <details>
+        <summary>Does increasing the file size make a photo sharper?</summary>
+        <div class="a"><p>No. Adding kilobytes does not add detail. A higher JPEG quality setting preserves what is already there, and any padding added after that is invisible data a viewer skips. If you want more visible detail, you need more pixels — use the upscale mode instead.</p></div>
+      </details>
+      <details>
+        <summary>Will the width and height change when I increase the KB?</summary>
+        <div class="a"><p>No. The file grows, the pixel dimensions do not. A 300 × 377 pixel photo stays 300 × 377 pixels at 50 KB, which is what a form that checks both dimensions and file size requires.</p></div>
+      </details>
+      <details>
+        <summary>How do I increase an image to exactly 50 KB?</summary>
+        <div class="a"><p>Choose the 50 KB preset, add your image, and download. The tool first re-encodes at the highest JPEG quality that still fits within 50 KB, then pads any remaining bytes, so the result lands at 50 KB or a few bytes above it. Setting a target slightly above the form's minimum is safer: if a form asks for at least 50 KB, aim for 52 KB.</p></div>
+      </details>
+      <details>
+        <summary>Why does an upload form say my photo is too small?</summary>
+        <div class="a"><p>Most exam, visa and job portals enforce a range rather than just a maximum — for example 20 KB to 50 KB. A photo compressed by a phone or a messaging app can fall below the floor even though it looks fine, because the portal only measures bytes. Increasing the file size brings it inside the range without altering the image.</p></div>
+      </details>
+      <details>
+        <summary>Is my image uploaded to a server?</summary>
+        <div class="a"><p>No. All processing happens inside your browser using the HTML5 Canvas API and direct byte manipulation in JavaScript. The file never leaves your device, there is no upload endpoint, and closing the tab discards everything.</p></div>
+      </details>
+      <details>
+        <summary>What is the difference between file size and image resolution?</summary>
+        <div class="a"><p>File size is how many bytes the image occupies — measured in KB or MB. Resolution is the pixel grid — measured in width × height, such as 1920 × 1080. A very large file can hold a low-resolution image and a small file can hold a sharp one. Changing one does not automatically change the other, which is why this site keeps the two operations separate.</p></div>
+      </details>
+      <details>
+        <summary>Can I increase the size of a PNG file?</summary>
+        <div class="a"><p>Yes. PNG is lossless, so the tool adds a standard <code>tEXt</code> metadata chunk to reach your target. The pixel data is untouched and the file stays a valid PNG. Some government portals accept JPG only, in which case choose JPG as the output format.</p></div>
+      </details>
+      <details>
+        <summary>What file formats are supported?</summary>
+        <div class="a"><p>Input: JPG, JPEG, PNG, WebP, HEIC, AVIF, GIF and BMP, up to 60 MB per file. Output: JPG, PNG or WebP. JPG is the safest choice for application forms.</p></div>
+      </details>
+      <details>
+        <summary>Is there a limit on how many images I can process?</summary>
+        <div class="a"><p>No. There is no daily cap and no account. Because the work happens on your own device, the only practical limit is your browser's memory. Batches of 30 to 50 typical phone photos work comfortably on a modern laptop.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Ready to fix that rejected upload?</h2>
+      <p>Two clicks, no account, no upload. Your photo never leaves your laptop.</p>
+      <a class="btn lg" href="#tool">Increase an image now</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:10px"><span class="logo-mark">IS</span>Image Size Increaser</a>
+        <p style="margin-top:12px; max-width:30em">Free browser-based image tools. Nothing is uploaded, nothing is stored, nothing is watermarked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/increase-image-size-in-kb.html">Increase size in KB</a></li>
+          <li><a href="/upscale-image.html">Upscale image</a></li>
+          <li><a href="/resize-image-in-pixels.html">Resize in pixels</a></li>
+          <li><a href="/exam-form-photo-size.html">Exam form photos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/how-to-increase-image-size-without-losing-quality.html">Increase without losing quality</a></li>
+          <li><a href="/exam-form-photo-size.html">Photo size requirements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Image Size Increaser. All rights reserved.</span>
+      <span>All processing happens locally in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initTool } from './js/tool.js';
+  initTool(document.querySelector('.tool-card'));
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+  const navBtn = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('[data-nav]');
+  navBtn?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+
+</body>
+</html>

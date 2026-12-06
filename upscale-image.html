@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upscale Image Online — Make a Photo 2x or 4x Larger (Free)</title>
+<meta name="description" content="Upscale any photo to 2x, 4x or 8x its resolution in your browser. Multi-step resampling and a light sharpen keep edges clean. Free, no upload.">
+<link rel="canonical" href="https://imagesizeincreaser.com/upscale-image.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Image Size Increaser">
+<meta property="og:title" content="Upscale Image Online — 2x, 4x, 8x Larger Resolution">
+<meta property="og:description" content="Increase a photo's pixel dimensions by 2x, 4x or 8x. Runs entirely in your browser — nothing uploaded, no watermark.">
+<meta property="og:url" content="https://imagesizeincreaser.com/upscale-image.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 21v-7h3v7zm5.5 0V9h3v12zm5.5 0v-9h3v9z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://imagesizeincreaser.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Upscale Image", "item": "https://imagesizeincreaser.com/upscale-image.html" }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Upscale Image",
+      "url": "https://imagesizeincreaser.com/upscale-image.html",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Increases an image's pixel dimensions by a chosen factor using multi-pass resampling with a light unsharp mask."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does upscaling make a photo clearer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It makes the photo larger, and the resampling is tuned to keep edges clean rather than soft. It cannot restore detail that was never captured. For a genuinely blurry original, the result will be bigger and smoother but not more detailed. Generative AI upscalers can guess plausible detail, but they are also inventing it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this an AI upscaler?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, and that is a deliberate choice. This is a deterministic multi-pass resampler: 2x steps through the browser's high-quality filter, then a light unsharp mask. It never invents pixels, so skin, text and product edges stay faithful. It also runs in well under a second for most photos, with no queue and no credit limit." }
+        },
+        {
+          "@type": "Question",
+          "name": "How large can I upscale?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Up to 32 megapixels of output, which covers 8K stills. A 1000 x 1000 pixel photo can go to 4000 x 4000 comfortably. Beyond that browsers run out of canvas memory." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does upscaling increase the file size?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, usually several times over, because there are more pixels to encode. A 200 KB JPEG upscaled 4x typically lands between 800 KB and 2 MB depending on content. That is the opposite of what exam forms want, so use the KB mode for those." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I upscale before or after resizing?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Do it in one pass. Enter the final target dimensions directly — upscaling to 2x and then resizing down throws away a generation of resampling quality for nothing." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="/"><span class="logo-mark">IS</span>Image Size Increaser</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" data-nav-toggle>☰</button>
+    <nav class="nav" data-nav>
+      <a href="/increase-image-size-in-kb.html">Increase KB</a>
+      <a href="/upscale-image.html">Upscale</a>
+      <a href="/resize-image-in-pixels.html">Resize</a>
+      <a href="/exam-form-photo-size.html">Form Photos</a>
+      <a class="cta" href="#tool">Open tool</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Upscale Image</nav>
+  <div class="page-head" style="padding-bottom:6px">
+    <h1>Upscale Image to a Larger Resolution</h1>
+    <p class="lede">Multiply a photo's pixel dimensions by 2×, 3×, 4×, 6× or 8×, with multi-step resampling that keeps edges crisp instead of washing them out.</p>
+    <div class="updated">Last updated <time datetime="2026-12-06">6 December 2026</time></div>
+  </div>
+</div>
+
+<div class="wrap" id="tool" style="margin-top:22px">
+  <div class="tool-card">
+    <div class="tool-body">
+      <div class="dropzone" data-dz tabindex="0" role="button" aria-label="Add images">
+        <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <strong>Drop images here, or click to browse</strong>
+        <span>JPG · PNG · WebP · HEIC · AVIF · up to 60 MB each</span>
+        <div class="dz-sub">Or paste with Ctrl&nbsp;+&nbsp;V</div>
+        <div class="dz-sub" data-dzcount style="display:none; font-weight:600; color:#1a4fd6"></div>
+        <input type="file" data-file-input accept="image/*" multiple>
+      </div>
+
+      <div class="settings" data-settings>
+        <div data-panel="upscale">
+          <div class="field-row" style="margin-bottom:10px">
+            <div class="field" style="flex:0 0 auto">
+              <label>Upscale factor</label>
+              <div class="chips">
+                <button data-scale="2" aria-pressed="true">2×</button>
+                <button data-scale="3" aria-pressed="false">3×</button>
+                <button data-scale="4" aria-pressed="false">4×</button>
+                <button data-scale="6" aria-pressed="false">6×</button>
+                <button data-scale="8" aria-pressed="false">8×</button>
+              </div>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:.85rem; color:#4a5a72; margin-bottom:10px; cursor:pointer">
+            <input type="checkbox" data-enable-custom style="width:16px;height:16px;accent-color:#2563eb">
+            Set an exact output size instead
+          </label>
+          <div class="field-row" data-custom-dims style="display:none">
+            <div class="field"><label for="cw">Width (px)</label><input id="cw" data-cw type="number" min="1" inputmode="numeric"></div>
+            <div class="field"><label for="ch">Height (px)</label><input id="ch" data-ch type="number" min="1" inputmode="numeric"></div>
+            <div class="field" style="flex:0 0 190px">
+              <label for="up-format">Output format</label>
+              <select id="up-format" data-format>
+                <option value="jpg" selected>JPG</option>
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint">Output is capped at 32 megapixels so the browser does not run out of canvas memory.</div>
+        </div>
+
+        <div class="action-bar" style="margin-top:18px">
+          <button class="btn" data-run disabled><span data-run-label>Upscale image</span></button>
+          <button class="btn ghost" data-clear type="button">Clear</button>
+          <span class="note" data-status role="status" aria-live="polite" style="display:none"></span>
+        </div>
+      </div>
+
+      <div class="results" data-results>
+        <div class="result-head"><h3>Results</h3><span class="meta" data-resmeta></span></div>
+        <div data-reslist></div>
+        <div style="margin-top:14px"><button class="btn ghost sm" data-dlall type="button" style="display:none">Download all</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-row">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No pixel invention</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Instant, no queue</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No credit limit</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap prose">
+    <div class="answer-box">
+      <p><strong>Short answer:</strong> upscaling multiplies the pixel grid — a 640 × 480 photo at 4× becomes 2560 × 1920. It makes the image physically larger and printable at higher density. It cannot create detail that was not in the original file, so a genuinely soft photo comes out larger and smoother, not sharper.</p>
+    </div>
+
+    <h2>What this tool actually does</h2>
+    <p>Three passes, and the reason for each:</p>
+    <ol class="steps">
+      <li><strong>Step-wise doubling</strong><p>Rather than jumping from 640 px to 2560 px in one leap, the image is doubled repeatedly. Each intermediate has more real neighbouring pixels for the filter to work from, which measurably reduces the mush you get from a single big interpolation.</p></li>
+      <li><strong>High-quality resampling</strong><p>Every pass uses the browser's highest-quality smoothing filter, which on Chrome and Safari is a bicubic-class resampler — the same family Photoshop uses by default.</p></li>
+      <li><strong>Light unsharp mask</strong><p>A 5-tap unsharp pass at low strength puts back the edge contrast that interpolation inevitably softens. It is applied only below 10 megapixels, because above that the cost outweighs the benefit.</p></li>
+    </ol>
+
+    <h2>Interpolation vs AI upscaling — an honest comparison</h2>
+    <p>Half the “upscaler” sites on the internet now claim AI. Sometimes that means a neural network that hallucinates plausible texture; sometimes it means the same bicubic resampler with a marketing budget. Here is the real trade-off.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>This tool (deterministic)</th><th>Generative AI upscaler</th></tr></thead>
+        <tbody>
+          <tr><td>Speed</td><td>Under a second for most photos</td><td>Seconds to minutes, often queued</td></tr>
+          <tr><td>Cost</td><td>Free, unlimited</td><td>Credits, subscriptions, or watermarks</td></tr>
+          <tr><td>Privacy</td><td>Never leaves your device</td><td>Uploaded to a server</td></tr>
+          <tr><td>Faithfulness</td><td>Every output pixel derives from real input pixels</td><td>Can invent texture, text and facial detail that was not there</td></tr>
+          <tr><td>Best for</td><td>Product photos, documents, screenshots, anything that must stay accurate</td><td>Artistic enlargement, restoring very old photos, portrait retouching</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>If inventing detail would be a problem — a product image on a marketplace, a scanned certificate, a screenshot in a tutorial — deterministic resampling is the correct choice. If you are enlarging a 1970s family photo for a frame and want the faces to look plausible, a generative model will beat this.</p>
+
+    <h2>How large can you realistically go</h2>
+    <p>A useful rule: visible quality holds up well to about 2× to 3×. Beyond 4×, a photo viewed at 100% zoom looks soft, simply because there is 16× more canvas showing the same information. That is physics, not a limitation of this tool. What changes with better resampling is how <em>acceptable</em> the softness looks — clean edges rather than ringing halos.</p>
+
+    <div class="callout">
+      <strong>Practical tip:</strong> decide the final dimensions you need before you start, and enter them once. Upscaling to 4× and then resizing down to fit loses a full generation of resampling quality and produces a measurably softer result than going straight to the target.
+    </div>
+
+    <h2>Common reasons to upscale</h2>
+    <ul>
+      <li><strong>Print.</strong> A 300 DPI A4 print needs roughly 2480 × 3508 pixels. A phone photo cropped to a face often falls well short.</li>
+      <li><strong>Marketplace listings.</strong> Many platforms recommend 1600 px on the long edge and will not upscale for you.</li>
+      <li><strong>Presentations on large displays.</strong> A screenshot captured at 1280 px looks visibly soft on a 4K projector.</li>
+      <li><strong>Wallpapers and banners.</strong> Hero images need roughly 2× the CSS pixel size for high-density screens.</li>
+    </ul>
+
+    <p>If what you actually need is a heavier <em>file</em> rather than a larger <em>picture</em>, that is a different operation — see <a href="/increase-image-size-in-kb.html">increasing image size in KB</a>. If you need a specific width and height rather than a multiplier, use <a href="/resize-image-in-pixels.html">resize in pixels</a>.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:0">
+      <h2 style="margin-top:0">Upscaling questions</h2>
+    </div>
+    <div class="faq prose">
+      <details open>
+        <summary>Does upscaling make a photo clearer?</summary>
+        <div class="a"><p>It makes the photo larger, and the resampling is tuned to keep edges clean rather than soft. It cannot restore detail that was never captured. For a genuinely blurry original, the result will be bigger and smoother but not more detailed. Generative AI upscalers can guess plausible detail, but they are also inventing it.</p></div>
+      </details>
+      <details>
+        <summary>Is this an AI upscaler?</summary>
+        <div class="a"><p>No, and that is a deliberate choice. This is a deterministic multi-pass resampler: 2× steps through the browser's high-quality filter, then a light unsharp mask. It never invents pixels, so skin, text and product edges stay faithful. It also runs in well under a second for most photos, with no queue and no credit limit.</p></div>
+      </details>
+      <details>
+        <summary>How large can I upscale?</summary>
+        <div class="a"><p>Up to 32 megapixels of output, which covers 8K stills. A 1000 × 1000 pixel photo can go to 4000 × 4000 comfortably. Beyond that browsers run out of canvas memory.</p></div>
+      </details>
+      <details>
+        <summary>Does upscaling increase the file size?</summary>
+        <div class="a"><p>Yes, usually several times over, because there are more pixels to encode. A 200 KB JPEG upscaled 4× typically lands between 800 KB and 2 MB depending on content. That is the opposite of what exam forms want, so use the KB mode for those.</p></div>
+      </details>
+      <details>
+        <summary>Should I upscale before or after resizing?</summary>
+        <div class="a"><p>Do it in one pass. Enter the final target dimensions directly — upscaling to 2× and then resizing down throws away a generation of resampling quality for nothing.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:10px"><span class="logo-mark">IS</span>Image Size Increaser</a>
+        <p style="margin-top:12px; max-width:30em">Free browser-based image tools. Nothing is uploaded, nothing is stored, nothing is watermarked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/increase-image-size-in-kb.html">Increase size in KB</a></li>
+          <li><a href="/upscale-image.html">Upscale image</a></li>
+          <li><a href="/resize-image-in-pixels.html">Resize in pixels</a></li>
+          <li><a href="/exam-form-photo-size.html">Exam form photos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/how-to-increase-image-size-without-losing-quality.html">Increase without losing quality</a></li>
+          <li><a href="/exam-form-photo-size.html">Photo size requirements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Image Size Increaser. All rights reserved.</span>
+      <span>All processing happens locally in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initTool } from './js/tool.js';
+  initTool(document.querySelector('.tool-card'), { mode: 'upscale' });
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  const navBtn = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('[data-nav]');
+  navBtn?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+
+</body>
+</html>

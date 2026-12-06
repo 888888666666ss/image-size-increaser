@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>browser check — running</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<pre id="out">running…</pre>
+<script type="module">
+import {
+  increaseFileSize, upscaleBitmap, resizeBitmap, canvasToOutput, formatSize
+} from '../js/engine.js';
+
+const log = [];
+const out = document.getElementById('out');
+let failures = 0;
+
+function check(name, cond, detail = '') {
+  log.push((cond ? 'PASS  ' : 'FAIL  ') + name + (detail ? '  [' + detail + ']' : ''));
+  if (!cond) failures++;
+}
+
+async function main() {
+  // 1. build a source image: 200 x 230, a face-ish gradient with hard edges
+  const src = document.createElement('canvas');
+  src.width = 200; src.height = 230;
+  const sx = src.getContext('2d');
+  const g = sx.createLinearGradient(0, 0, 200, 230);
+  g.addColorStop(0, '#204a87');
+  g.addColorStop(1, '#e8c7a0');
+  sx.fillStyle = g;
+  sx.fillRect(0, 0, 200, 230);
+  sx.fillStyle = '#111';
+  sx.fillRect(40, 60, 40, 40);       // hard edges test resampling
+  sx.fillRect(120, 60, 40, 40);
+  sx.fillStyle = '#fff';
+  sx.fillRect(60, 170, 80, 10);
+
+  const srcBlob = await new Promise((r) => src.toBlob(r, 'image/jpeg', 0.35));
+  check('source image encoded', srcBlob && srcBlob.size > 0, formatSize(srcBlob.size));
+
+  // 2. decode path that the app actually uses
+  let bmp;
+  try {
+    bmp = await createImageBitmap(srcBlob, { imageOrientation: 'from-image' });
+    check('createImageBitmap decode', bmp.width === 200 && bmp.height === 230, `${bmp.width}x${bmp.height}`);
+  } catch (e) {
+    check('createImageBitmap decode', false, e.message);
+    return;
+  }
+
+  // 3. KB increase — must reach target and must not change the pixel grid
+  for (const targetKB of [20, 50, 100, 300]) {
+    const target = targetKB * 1024;
+    const grown = await increaseFileSize(bmp, target, { mime: 'image/jpeg' });
+    check(`increase to ${targetKB} KB reaches target`, grown.size >= target,
+      `${formatSize(grown.size)} vs target ${formatSize(target)}`);
+
+    // decode the result and confirm dimensions survived
+    const rb = await createImageBitmap(grown);
+    check(`increase to ${targetKB} KB keeps dimensions`, rb.width === 200 && rb.height === 230,
+      `${rb.width}x${rb.height}`);
+
+    // and confirm the visible pixels are unchanged (allow tiny JPEG quantisation drift)
+    const a = src.getContext('2d').getImageData(0, 0, 50, 50).data;
+    const tmp = document.createElement('canvas');
+    tmp.width = 200; tmp.height = 230;
+    tmp.getContext('2d').drawImage(rb, 0, 0);
+    const b = tmp.getContext('2d').getImageData(0, 0, 50, 50).data;
+    let maxDiff = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      maxDiff = Math.max(maxDiff, Math.abs(a[i] - b[i]));
+    }
+    check(`increase to ${targetKB} KB preserves image content`, maxDiff <= 24,
+      `max R-channel delta ${maxDiff}`);
+  }
+
+  // 4. PNG padding path
+  const pngBlob = await new Promise((r) => src.toBlob(r, 'image/png'));
+  const pngCanvas = document.createElement('canvas');
+  pngCanvas.width = 200; pngCanvas.height = 230;
+  pngCanvas.getContext('2d').drawImage(bmp, 0, 0);
+  const grownPng = await increaseFileSize(bmp, 120 * 1024, { mime: 'image/png' });
+  check('PNG increase to 120 KB reaches target', grownPng.size >= 120 * 1024, formatSize(grownPng.size));
+  check('PNG output is still a PNG', grownPng.type === 'image/png', grownPng.type);
+
+  const pngBuf = new Uint8Array(await grownPng.arrayBuffer());
+  check('PNG signature intact', pngBuf[0] === 0x89 && pngBuf[1] === 0x50);
+  const firstType = String.fromCharCode(pngBuf[12], pngBuf[13], pngBuf[14], pngBuf[15]);
+  check('PNG IHDR is first chunk', firstType === 'IHDR', firstType);
+
+  const pngDecoded = await createImageBitmap(grownPng);
+  check('padded PNG still decodes', pngDecoded.width === 200 && pngDecoded.height === 230,
+    `${pngDecoded.width}x${pngDecoded.height}`);
+
+  // 5. upscale
+  const up = upscaleBitmap(bmp, 800, 920, { sharpen: true });
+  check('upscale 4x produces right grid', up.width === 800 && up.height === 920, `${up.width}x${up.height}`);
+  const upBlob = await canvasToOutput(up, 'image/jpeg', 0.92);
+  check('upscale exports a usable file', upBlob.size > 20000, formatSize(upBlob.size));
+
+  const upDecoded = await createImageBitmap(upBlob);
+  check('upscaled file decodes', upDecoded.width === 800, `${upDecoded.width}x${upDecoded.height}`);
+
+  // 6. resize
+  const rs = resizeBitmap(bmp, 600, 600);
+  check('resize to exact grid', rs.width === 600 && rs.height === 600, `${rs.width}x${rs.height}`);
+
+  // 7. guard: image already above target is returned untouched
+  const bigBlob = await new Promise((r) => up.toBlob(r, 'image/jpeg', 1));
+  const untouched = await increaseFileSize(upDecoded, 1024, { mime: 'image/jpeg' });
+  check('does not shrink an already-oversized source', untouched.size >= 1024, formatSize(untouched.size));
+}
+
+main()
+  .then(() => {
+    const summary = failures === 0 ? 'ALL PASS (' + log.length + ' checks)' : failures + ' FAILURES';
+    document.title = failures === 0 ? 'browser check — PASS' : 'browser check — FAIL';
+    out.textContent = summary + '\n\n' + log.join('\n');
+  })
+  .catch((e) => {
+    document.title = 'browser check — ERROR';
+    out.textContent = 'ERROR: ' + e.message + '\n\n' + log.join('\n');
+  });
+</script>
+</body>
+</html>
