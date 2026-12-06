@@ -214,11 +214,24 @@ export async function padToSize(blob, target) {
 
   const isJpeg = buf[0] === 0xff && buf[1] === 0xd8;
   const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  const isWebp =
+    buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46 && // RIFF
+    buf[8] === 0x57 && buf[9] === 0x45 && buf[10] === 0x42 && buf[11] === 0x50; // WEBP
 
   let out;
   if (isJpeg) out = padJpeg(buf, target);
   else if (isPng) out = padPng(buf, target);
-  else {
+  else if (isWebp) {
+    out = new Uint8Array(target);
+    out.set(buf, 0);
+    // RIFF container declares its own payload size — keep it consistent so
+    // strict parsers do not treat the file as truncated.
+    const riffSize = target - 8;
+    out[4] = riffSize & 0xff;
+    out[5] = (riffSize >>> 8) & 0xff;
+    out[6] = (riffSize >>> 16) & 0xff;
+    out[7] = (riffSize >>> 24) & 0xff;
+  } else {
     out = new Uint8Array(target);
     out.set(buf, 0);
   }
