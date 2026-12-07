@@ -1,3 +1,6 @@
+# Canonicalise www to the apex domain (one URL per page for SEO)
+https://www.increaserimagesize.online/* https://increaserimagesize.online/:splat 301
+
 # Short aliases → canonical pages (301 so link equity consolidates)
 /kb            /increase-image-size-in-kb.html      301
 /increasekb     /increase-image-size-in-kb.html      301
