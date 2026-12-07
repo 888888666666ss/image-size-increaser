@@ -69,70 +69,96 @@ node tools/set-domain.mjs 新域名.com
 
 替换后跑 `node tools/validate.mjs`，它会校验 canonical 与 sitemap 的域名是否一致。
 
-## 5. 部署：GitHub → Cloudflare Pages（推荐，自动部署）
+## 5. 部署：GitHub Actions → Cloudflare Pages（已配置完成）
 
-**是的，先推 GitHub，再让 Cloudflare 对接，之后每次 push 自动上线。**
+**实际架构（已验证跑通）：**
 
-### 5.1 推到 GitHub
-
-```bash
-cd image-size-increaser
-git init
-git add .
-git commit -m "Initial site: image size increaser"
-git branch -M main
-git remote add origin https://github.com/<你的账号>/image-size-increaser.git
-git push -u origin main
+```
+git push → GitHub Actions → node tools/build.mjs → wrangler pages deploy → Cloudflare Pages (production)
 ```
 
-仓库可以是 Public 或 Private，Cloudflare Pages 两种都支持。
+一次 push，22 秒后全站上线。工作流在 `.github/workflows/deploy.yml`，密钥在 GitHub 仓库 Secrets 里。
 
-### 5.2 在 Cloudflare 接上仓库
+### 5.1 为什么不用 Cloudflare 原生 Git 集成
 
-1. 登录 <https://dash.cloudflare.com/> → 左侧 **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-2. 授权 GitHub，选中刚才的仓库 → **Begin setup**
-3. 填构建参数：
+踩过的坑，记下来免得重复试：
 
-| 参数 | 值 |
+- Cloudflare Pages 项目分两种类型：**Direct Upload** 和 **Git 集成**。类型在创建时确定。
+- **Direct Upload 项目无法转换成 Git 集成项目**，API 会返回 `8000069: You cannot update the source object in a Direct Uploads project`。
+- 因此：项目最初是用 wrangler 上传创建的，就永久只能用 wrangler 推送。
+
+要改成 CF 原生 Git 集成（push 后由 CF 自己构建），必须**删除项目后重新用 "Connect to Git" 创建** —— 这会丢失现有的部署历史和域名绑定。当前方案用 GitHub Actions 达到同样效果，且额外带来一个好处：**部署前自动跑站点校验和算法测试**，坏提交不会上线。
+
+### 5.2 已配置的密钥
+
+仓库 → Settings → Secrets and variables → Actions：
+
+| Secret | 用途 |
 |---|---|
-| Project name | `image-size-increaser`（会得到 `image-size-increaser.pages.dev`） |
-| Production branch | `main` |
-| Framework preset | **None** |
-| Build command | `node tools/build.mjs` |
-| Build output directory | `dist` |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare 账户级 API Token（Pages:Edit + Zone:Edit + DNS:Edit） |
+| `CLOUDFLARE_ACCOUNT_ID` | 账户 ID |
 
-4. **Save and Deploy**。首次约 30 秒完成。
+> 这两个 Token 存在 GitHub Secrets 里，长期有效。**建议每 90 天在 Cloudflare 重新生成一次并更新**，旧的立即删除。
 
-> 不想跑构建也可以：Build command 留空，输出目录填 `/`，此时根目录的 `.assetsignore` 负责把 `test/ tools/ README.md` 排除掉。但推荐上面的 `dist` 方式，产物更干净。
+### 5.3 工作流做了什么
 
-### 5.3 每次更新
+`.github/workflows/deploy.yml` 在 push 到 `main` 时触发：
 
-```bash
-git add .
-git commit -m "update"
-git push
-```
+1. `node tools/validate.mjs` —— 校验 H1/Title/Canonical/JSON-LD/死链
+2. `node test/pad.test.mjs` —— 60 项字节级算法测试
+3. `node tools/build.mjs` —— 生成 `dist/`
+4. `wrangler pages deploy dist` —— 推送生产环境
 
-Cloudflare 自动构建 + 全球 CDN 刷新，几十秒生效。PR 还会自动生成预览域名。
+**任何一步失败，部署中止，线上保持上一个正常版本。** 这就是把它放在 GitHub Actions 而不是 CF 原生构建里的实际收益 —— 原生构建只会构建，不会跑测试。
 
-### 5.4 备选：wrangler 直传（不走 Git）
+### 5.4 手动部署（应急）
+
+CI 挂掉或要绕过流程时：
 
 ```bash
 node tools/build.mjs
-npx wrangler pages deploy dist --project-name image-size-increaser
+CLOUDFLARE_API_TOKEN=xxx CLOUDFLARE_ACCOUNT_ID=yyy \
+  npx wrangler pages deploy dist --project-name=image-size-increaser --branch=main
 ```
 
-首次会要求浏览器登录 Cloudflare 账号。
+也可以本地跑 `npx wrangler login` 走浏览器授权，但该路径在部分浏览器环境下会报 `request_forbidden`（CSRF cookie 问题），用 API Token 更稳。
 
-## 6. 绑定自定义域名
+## 6. 自定义域名
 
-1. Pages 项目 → **Custom domains** → **Set up a custom domain**
-2. 输入你的域名（如 `increaserimagesize.online`）
-3. 域名 DNS 已在 Cloudflare 托管 → 自动写入 CNAME，1–2 分钟生效；在别处注册 → 按提示把 CNAME 指到 `<项目名>.pages.dev`
-4. 同时添加 `www` 子域，Cloudflare 会自动做 301 到主域
-5. **SSL 自动签发**，无需操作。建议在 SSL/TLS 里把加密模式设为 **Full (strict)**
+目标域名：`increaserimagesize.online`（裸域，无 `www`）。
 
-**域名替换务必在绑定之前做完**（见第 4 节），否则 canonical 指向错误域名会影响收录。
+**当前状态：尚未接入 Cloudflare（zone 还没有创建）。**
+
+### 6.1 先把域名加进 Cloudflare
+
+API Token 里的 `Zone:Edit` 只能改**已有**域名，不能新建。所以这一步要在 Dashboard 做：
+
+1. https://dash.cloudflare.com/ → **Add a site**
+2. 输入 `increaserimagesize.online` → 选 **Free** 计划
+3. 记下页面给出的**两个 nameserver**（形如 `xxx.ns.cloudflare.com`）
+
+### 6.2 到注册商替换 NS
+
+在域名注册商后台找到 Nameserver / DNS 服务器设置，把原有两条替换成 Cloudflare 给的那两条。生效时间通常几分钟到几小时。
+
+### 6.3 绑定到 Pages 项目
+
+NS 生效、zone 状态变成 **Active** 之后：
+
+- Dashboard：Pages 项目 → **Custom domains** → 添加 `increaserimagesize.online` 和 `www.increaserimagesize.online`
+- 或用 API：
+
+```bash
+curl -X POST -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+  --data '{"name":"increaserimagesize.online"}' \
+  "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/image-size-increaser/domains"
+```
+
+Cloudflare 会自动写入 CNAME、签发 SSL、并把 `www` 301 到主域。
+
+### 6.4 裸域为什么不建议 CNAME
+
+`increaserimagesize.online` 是 apex 域名。多数注册商不允许在裸域上设 CNAME（RFC 限制），只有 Namecheap 的 ALIAS、某些商的 ANAME 能绕过。迁 NS 到 Cloudflare 是最省事的路 —— 之后所有解析、证书、CDN 都由 Cloudflare 托管，不需要再回去改任何东西。
 
 ## 7. 上线后必做（按顺序）
 
