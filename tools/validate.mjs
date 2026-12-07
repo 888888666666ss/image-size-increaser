@@ -92,8 +92,16 @@ for (const f of files) {
 
 // sitemap coverage
 const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-const locs = [...sitemap.matchAll(/<loc>https:\/\/imagesizeincreaser\.com\/([^<]*)<\/loc>/g)].map((m) => m[1]);
+const locs = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+\/([^<]*)<\/loc>/g)].map((m) => m[1]);
+
+// every URL in the sitemap must use the same domain as the canonical tag
+const canonicalSite = (readFileSync(join(ROOT, 'index.html'), 'utf8')
+  .match(/<link\s+rel="canonical"\s+href="https?:\/\/([^/"]+)/) || [])[1];
+const sitemapSite = (sitemap.match(/<loc>https?:\/\/([^/]+)\//) || [])[1];
 console.log('\nSitemap');
+if (canonicalSite !== sitemapSite) {
+  err('sitemap.xml', `domain mismatch: canonical uses ${canonicalSite}, sitemap uses ${sitemapSite}`);
+}
 for (const loc of locs) {
   const p = loc === '' ? 'index.html' : loc;
   if (!existsSync(join(ROOT, p))) err('sitemap.xml', `listed page does not exist: ${loc}`);

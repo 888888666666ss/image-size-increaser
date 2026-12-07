@@ -11,7 +11,16 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const OLD = 'imagesizeincreaser.com';
+
+/** Read the domain currently used by the site, straight from the canonical tag. */
+function currentDomain() {
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const m = html.match(/<link\s+rel="canonical"\s+href="https?:\/\/([^/"]+)/);
+  if (!m) throw new Error('could not detect the current domain from index.html canonical');
+  return m[1];
+}
+
+const OLD = currentDomain();
 
 const raw = process.argv[2] || '';
 const NEW = raw.replace(/^https?:\/\//, '').replace(/\/+$/, '');
@@ -20,8 +29,9 @@ if (!NEW || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(NEW)) {
   console.error('Usage: node tools/set-domain.mjs yourdomain.com');
   process.exit(1);
 }
+console.log(`Current domain: ${OLD}`);
 if (NEW === OLD) {
-  console.log('Domain already set to', OLD, '— nothing to do.');
+  console.log('Already set — nothing to do.');
   process.exit(0);
 }
 

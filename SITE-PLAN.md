@@ -1,4 +1,4 @@
-# imagesizeincreaser.com — 做站 / 部署 / SEO / GEO 方案
+# increaserimagesize.online — 做站 / 部署 / SEO / GEO 方案
 
 > 状态：站点已开发完成并通过测试，可直接部署。
 > 文档日期：2026-12-06
@@ -120,7 +120,7 @@ Workers & Pages → Create → Pages → Connect to Git → 选仓库 → 填参
 
 **③ 绑定域名**
 
-Pages → Custom domains → 添加 `imagesizeincreaser.com` 和 `www`。
+Pages → Custom domains → 添加 `increaserimagesize.online` 和 `www`。
 - 域名在 Cloudflare 托管 → DNS 自动写入，1–2 分钟生效
 - 域名在别处 → 按提示 CNAME 到 `<项目>.pages.dev`
 - SSL 自动签发；SSL/TLS 模式建议设为 **Full (strict)**
@@ -275,7 +275,7 @@ npx wrangler pages deploy dist --project-name image-size-increaser
 | 竞品是红海，A 池短期难排 | 主打"场景长尾 + 精确命中目标 KB"差异化，不硬刚主词 |
 | 放大功能被质疑不如 AI | 已在文案中主动说明边界并做对比表 —— 诚实是这座站的定位，不是短板 |
 | 无后端 → 无用户数据 | 反而是合规优势：无需 cookie 横幅，隐私政策可写得极简且可信 |
-| 域名未注册 | `imagesizeincreaser.com` 需你自行核验可注册性；不可用时用 `node tools/set-domain.mjs` 一键替换全站 |
+| 域名未注册 | `increaserimagesize.online` 需你自行核验可注册性；不可用时用 `node tools/set-domain.mjs` 一键替换全站 |
 
 ---
 

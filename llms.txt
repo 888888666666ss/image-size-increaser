@@ -32,12 +32,12 @@ Commonly reported minimum photo and signature sizes for exam, visa and identity 
 
 ## Pages
 
-- [Home / the tool](https://imagesizeincreaser.com/): The three modes in one place, plus an explanation of which one to use.
-- [Increase Image Size in KB](https://imagesizeincreaser.com/increase-image-size-in-kb.html): Dedicated KB tool, presets, troubleshooting for rejected uploads, and a KB-vs-pixels comparison.
-- [Upscale Image](https://imagesizeincreaser.com/upscale-image.html): Resolution upscaling, with an honest comparison of deterministic resampling versus generative AI upscalers.
-- [Resize Image in Pixels](https://imagesizeincreaser.com/resize-image-in-pixels.html): Exact pixel dimensions plus a table of common target sizes for documents, social platforms and print.
-- [Exam Form Photo Size](https://imagesizeincreaser.com/exam-form-photo-size.html): Reference table of KB ranges and pixel dimensions for exam, visa and ID portals, plus the correct order of operations.
-- [How to Increase Image Size Without Losing Quality](https://imagesizeincreaser.com/how-to-increase-image-size-without-losing-quality.html): Long-form guide covering the three operations, generation loss, and how far upscaling realistically goes.
+- [Home / the tool](https://increaserimagesize.online/): The three modes in one place, plus an explanation of which one to use.
+- [Increase Image Size in KB](https://increaserimagesize.online/increase-image-size-in-kb.html): Dedicated KB tool, presets, troubleshooting for rejected uploads, and a KB-vs-pixels comparison.
+- [Upscale Image](https://increaserimagesize.online/upscale-image.html): Resolution upscaling, with an honest comparison of deterministic resampling versus generative AI upscalers.
+- [Resize Image in Pixels](https://increaserimagesize.online/resize-image-in-pixels.html): Exact pixel dimensions plus a table of common target sizes for documents, social platforms and print.
+- [Exam Form Photo Size](https://increaserimagesize.online/exam-form-photo-size.html): Reference table of KB ranges and pixel dimensions for exam, visa and ID portals, plus the correct order of operations.
+- [How to Increase Image Size Without Losing Quality](https://increaserimagesize.online/how-to-increase-image-size-without-losing-quality.html): Long-form guide covering the three operations, generation loss, and how far upscaling realistically goes.
 
 ## What this site does not do
 
@@ -48,6 +48,6 @@ Commonly reported minimum photo and signature sizes for exam, visa and identity 
 
 ## Contact
 
-hello@imagesizeincreaser.com
+hello@increaserimagesize.online
 
 Last updated: 2026-12-06

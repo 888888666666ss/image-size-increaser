@@ -57,15 +57,17 @@ node tools/make-og.mjs      # 重新生成 og.png
 node tools/bcheck.mjs
 ```
 
-## 4. 换域名（重要）
+## 4. 域名配置
 
-代码里统一使用占位域名 `imagesizeincreaser.com`。买了别的域名后，一条命令全量替换：
+**当前域名：`increaserimagesize.online`**（已在全站 14 个文件、70 处完成替换，含 canonical / og:url / JSON-LD `@id` / sitemap / robots / llms.txt）。
+
+日后若再换域名，一条命令全量替换（脚本会自动读取当前域名，无需改代码）：
 
 ```bash
-node tools/set-domain.mjs yourdomain.com
+node tools/set-domain.mjs 新域名.com
 ```
 
-会同步更新：`canonical`、`og:url`、`og:image`、JSON-LD 里的 `@id`/`url`、`sitemap.xml`、`robots.txt`、`llms.txt`、页脚联系邮箱。
+替换后跑 `node tools/validate.mjs`，它会校验 canonical 与 sitemap 的域名是否一致。
 
 ## 5. 部署：GitHub → Cloudflare Pages（推荐，自动部署）
 
@@ -125,7 +127,7 @@ npx wrangler pages deploy dist --project-name image-size-increaser
 ## 6. 绑定自定义域名
 
 1. Pages 项目 → **Custom domains** → **Set up a custom domain**
-2. 输入你的域名（如 `imagesizeincreaser.com`）
+2. 输入你的域名（如 `increaserimagesize.online`）
 3. 域名 DNS 已在 Cloudflare 托管 → 自动写入 CNAME，1–2 分钟生效；在别处注册 → 按提示把 CNAME 指到 `<项目名>.pages.dev`
 4. 同时添加 `www` 子域，Cloudflare 会自动做 301 到主域
 5. **SSL 自动签发**，无需操作。建议在 SSL/TLS 里把加密模式设为 **Full (strict)**
