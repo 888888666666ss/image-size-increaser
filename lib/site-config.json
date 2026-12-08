@@ -556,7 +556,7 @@
             },
             {
               "kind": "contains",
-              "value": "达标"
+              "value": "Target met"
             }
           ],
           "files": {
@@ -579,11 +579,11 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "80000 B 至 120000 B"
+              "value": "80000 B to 120000 B"
             },
             {
               "kind": "contains",
-              "value": "达标"
+              "value": "Target met"
             },
             {
               "kind": "contains",
@@ -610,7 +610,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "请选择有效的 JPG、PNG 或 WebP 静态图片"
+              "value": "Choose a valid static JPG, PNG, or WebP image"
             }
           ],
           "files": {

@@ -18,7 +18,7 @@ _(none yet)_
 - 2026-12-07 · 本项目是浏览器内处理图片文件体积的工具，不是商品商城；设计与页面应采用工具首屏和订阅定价，而非商品目录与商品详情。 — why: PRD 明确排除商品商城，首页任务是按指定 KB/MB 处理并核对文件；收费仅解锁批量、规格复用与打包。 (from run_7bc108e7-3e5-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-08 · QA keeps finding: real-use-run:increase-image-file-bytes: the tool showed its error state 0.1 s after the start with water-lilies.jpg (6.2 MB) ("请输入大于当前文件体积的目标大小"), in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_b7514979-c3f-infra-qa)
 
 ## Lessons
 _(none yet)_

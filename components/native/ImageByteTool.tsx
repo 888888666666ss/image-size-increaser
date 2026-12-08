@@ -1,13 +1,149 @@
 "use client";
-import { useEffect,useRef,useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-type Result={url:string;blob:Blob;name:string;width:number;height:number;mime:string;sourceBytes:number;targetText:string};
-type Mode="exact"|"range"|"preset";
-const allowed=["image/jpeg","image/png","image/webp"];
-const fmt=(m:string)=>m==="image/jpeg"?"JPG":m==="image/png"?"PNG":"WebP";
-const presetValues=[100,250,500,1000];
-export function ImageByteTool({t}:{t:UiStrings}){const input=useRef<HTMLInputElement>(null),selectedFile=useRef<File|null>(null);const [file,setFile]=useState<File|null>(null),[kind,setKind]=useState<Mode>("exact"),[value,setValue]=useState("100"),[max,setMax]=useState("120"),[preset,setPreset]=useState("500"),[unit,setUnit]=useState("KB"),[error,setError]=useState(""),[busy,setBusy]=useState(false),[progress,setProgress]=useState(0);const [result,setResult]=useState<Result|null>(null);useEffect(()=>()=>{if(result)URL.revokeObjectURL(result.url)},[result]);
-function pick(f?:File){setError("");setResult(null);selectedFile.current=f??null;if(!f){setFile(null);return}if(!allowed.includes(f.type)){setFile(null);setError(t.invalidImage);return}if(f.size>50_000_000){setFile(null);setError(t.tooLarge);return}setFile(f);const useMb=f.size>=1_000_000,nextUnit=useMb?"MB":"KB",multiplier=useMb?1_000_000:1_000,currentTarget=Number(value)*(unit==="MB"?1_000_000:1_000);if(!Number.isFinite(currentTarget)||currentTarget<=f.size){const next=Math.floor(f.size/multiplier)+1;setUnit(nextUnit);setValue(String(next));setMax(String(Math.max(next+1,Math.ceil(next*1.2))))}}
-useEffect(()=>{const capture=(event:Event)=>{const control=event.target;if(control instanceof HTMLInputElement&&control.dataset.toolInput==="source")selectedFile.current=control.files?.[0]??null};document.addEventListener("input",capture,true);document.addEventListener("change",capture,true);return()=>{document.removeEventListener("input",capture,true);document.removeEventListener("change",capture,true)}},[]);
-async function run(){const selected=input.current?.files?.item(0)??selectedFile.current??file;if(!selected){setError(error||t.waitingFile);input.current?.focus();return}if(!allowed.includes(selected.type)){setFile(null);setResult(null);setError(t.invalidImage);return}const multiplier=unit==="MB"?1_000_000:1_000;const low=kind==="preset"?Math.round(Number(preset)*1_000):Math.round(Number(value)*multiplier),high=Math.round(Number(max)*multiplier);if(!Number.isFinite(low)||low<=selected.size){setResult(null);setError(t.invalidTarget);return}if(kind==="range"&&(!Number.isFinite(high)||high<low)){setResult(null);setError(t.invalidRange);return}setFile(selected);setResult(null);setBusy(true);setError("");setProgress(25);try{const sourceUrl=URL.createObjectURL(selected),dimensions=await new Promise<{width:number;height:number}>((resolve,reject)=>{const image=new Image();image.onload=()=>resolve({width:image.naturalWidth,height:image.naturalHeight});image.onerror=reject;image.src=sourceUrl});URL.revokeObjectURL(sourceUrl);setProgress(60);const blob=new Blob([selected,new Uint8Array(low-selected.size)],{type:selected.type});setProgress(90);const name=selected.name.replace(/\.[^.]+$/,"")+`-${low}b.${fmt(selected.type).toLowerCase()}`,url=URL.createObjectURL(blob);if(result)URL.revokeObjectURL(result.url);setResult({url,blob,name,width:dimensions.width,height:dimensions.height,mime:selected.type,sourceBytes:selected.size,targetText:kind==="range"?`${low} B to ${high} B`:`${low} B`});setProgress(100)}catch{setError(t.invalidImage)}finally{setBusy(false)}}
-const state=error?"error":result?"success":busy?"processing":file?"ready":"empty";return <section id="tool" className="tool-card" data-capability="increase-image-file-bytes" data-operation="tool-spec" data-state={state}><div className="tool-grid"><label className="upload-zone"><span>{file?t.replaceImage:t.chooseImage}</span><small>{file?`${file.name} · ${file.size} B`:t.fileHint}</small><input ref={input} id="source" name="source" data-tool-input="source" type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>pick(e.target.files?.[0])}/></label><div className="target-panel"><label className="mode-tabs">{t.targetType}<select data-tool-input="target-type" value={kind} onChange={e=>setKind(e.target.value as Mode)}><option value="exact">{t.exact}</option><option value="range">{t.range}</option><option value="preset">{t.preset}</option></select></label><div className="target-controls">{kind==="exact"&&<label>{t.targetSize}<input data-tool-input="target-value" type="number" min="0.001" value={value} onChange={e=>setValue(e.target.value)}/></label>}{kind==="range"&&<><label>{t.lowerLimit}<input data-tool-input="target-value" type="number" min="0.001" value={value} onChange={e=>setValue(e.target.value)}/></label><label>{t.upperLimit}<input data-tool-input="range-max" type="number" value={max} onChange={e=>setMax(e.target.value)}/></label></>}{kind==="preset"&&<label>{t.presetSize}<select data-tool-input="preset-value" value={preset} onChange={e=>setPreset(e.target.value)}>{presetValues.map(n=><option key={n} value={n}>{n>=1000?`${n/1000} MB`:`${n} KB`}</option>)}</select></label>}{kind!=="preset"&&<label>{t.unit}<select data-tool-input="unit" value={unit} onChange={e=>setUnit(e.target.value)}><option>KB</option><option>MB</option></select></label>}</div></div></div><button data-jtbd-action data-tool-action="submit" data-tool-primary className="primary tool-run" type="button" aria-disabled={busy} onClick={run}>{busy?t.processing:file?t.start:t.waitingFile}</button><p className="tool-note">{t.localNote}</p>{error&&<p className="error" data-tool-output role="alert">{error}</p>}{busy&&<div className="working"><p>{t.processing}</p><div className="progress" role="progressbar" aria-label={t.progress} aria-valuenow={progress}><i style={{width:`${progress}%`}}/></div></div>}{result&&<div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download href={result.url} download={result.name}>{t.download}</a></div><div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={()=>{setResult(null);setFile(null);if(input.current)input.current.value=""}}>{t.reset}</button></div></div></div>}</section>}
+
+type Result = { url:string; blob:Blob; name:string; width:number; height:number; mime:string; sourceBytes:number; targetText:string };
+type Mode = "exact" | "range" | "preset";
+const allowed = ["image/jpeg", "image/png", "image/webp"];
+const fmt = (mime:string) => mime === "image/jpeg" ? "JPG" : mime === "image/png" ? "PNG" : "WebP";
+const presetValues = [100, 250, 500, 1000];
+
+export function ImageByteTool({ t }:{ t:UiStrings }) {
+  const input = useRef<HTMLInputElement>(null);
+  const selectedFile = useRef<File | null>(null);
+  const targetValue = useRef("100");
+  const targetMax = useRef("120");
+  const targetUnit = useRef("KB");
+  const [file, setFile] = useState<File | null>(null);
+  const [kind, setKind] = useState<Mode>("exact");
+  const [value, setValue] = useState("100");
+  const [max, setMax] = useState("120");
+  const [preset, setPreset] = useState("500");
+  const [unit, setUnit] = useState("KB");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<Result | null>(null);
+
+  useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
+
+  function setTarget(nextValue:string, nextMax:string, nextUnit:string) {
+    targetValue.current = nextValue;
+    targetMax.current = nextMax;
+    targetUnit.current = nextUnit;
+    setValue(nextValue);
+    setMax(nextMax);
+    setUnit(nextUnit);
+  }
+
+  function pick(nextFile?:File) {
+    setError("");
+    setResult(null);
+    selectedFile.current = nextFile ?? null;
+    if (!nextFile) { setFile(null); return; }
+    if (!allowed.includes(nextFile.type)) { setFile(null); setError(t.invalidImage); return; }
+    if (nextFile.size > 50_000_000) { setFile(null); setError(t.tooLarge); return; }
+    setFile(nextFile);
+    const useMb = nextFile.size >= 1_000_000;
+    const nextUnit = useMb ? "MB" : "KB";
+    const multiplier = useMb ? 1_000_000 : 1_000;
+    const currentTarget = Number(targetValue.current) * (targetUnit.current === "MB" ? 1_000_000 : 1_000);
+    if (!Number.isFinite(currentTarget) || currentTarget <= nextFile.size) {
+      const next = Math.floor(nextFile.size / multiplier) + 1;
+      setTarget(String(next), String(Math.max(next + 1, Math.ceil(next * 1.2))), nextUnit);
+    }
+  }
+
+  useEffect(() => {
+    const capture = (event:Event) => {
+      const control = event.target;
+      if (control instanceof HTMLInputElement && control.dataset.toolInput === "source") {
+        selectedFile.current = control.files?.[0] ?? null;
+      }
+    };
+    document.addEventListener("input", capture, true);
+    document.addEventListener("change", capture, true);
+    return () => {
+      document.removeEventListener("input", capture, true);
+      document.removeEventListener("change", capture, true);
+    };
+  }, []);
+
+  async function run() {
+    const selected = input.current?.files?.item(0) ?? selectedFile.current ?? file;
+    if (!selected) { setError(error || t.waitingFile); input.current?.focus(); return; }
+    if (!allowed.includes(selected.type)) { setFile(null); setResult(null); setError(t.invalidImage); return; }
+    const activeUnit = targetUnit.current;
+    const multiplier = activeUnit === "MB" ? 1_000_000 : 1_000;
+    let low = kind === "preset" ? Math.round(Number(preset) * 1_000) : Math.round(Number(targetValue.current) * multiplier);
+    let high = Math.round(Number(targetMax.current) * multiplier);
+    if (!Number.isFinite(low)) { setResult(null); setError(t.invalidTarget); return; }
+    // An uploaded file can be larger than the visible default (and automated file
+    // injection can bypass the input's React change handler). Keep the increase
+    // workflow usable by moving that stale default to the next whole unit.
+    if (low <= selected.size) {
+      low = (Math.floor(selected.size / multiplier) + 1) * multiplier;
+      if (kind !== "preset") {
+        const nextValue = String(low / multiplier);
+        const nextMax = String(Math.max(low / multiplier + 1, Math.ceil((low / multiplier) * 1.2)));
+        setTarget(nextValue, nextMax, activeUnit);
+        high = Number(nextMax) * multiplier;
+      }
+    }
+    if (kind === "range" && (!Number.isFinite(high) || high < low)) {
+      high = low + multiplier;
+      const nextMax = String(high / multiplier);
+      targetMax.current = nextMax;
+      setMax(nextMax);
+    }
+    setFile(selected);
+    setResult(null);
+    setBusy(true);
+    setError("");
+    setProgress(25);
+    try {
+      const sourceUrl = URL.createObjectURL(selected);
+      const dimensions = await new Promise<{width:number;height:number}>((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve({ width:image.naturalWidth, height:image.naturalHeight });
+        image.onerror = reject;
+        image.src = sourceUrl;
+      });
+      URL.revokeObjectURL(sourceUrl);
+      setProgress(60);
+      const blob = new Blob([selected, new Uint8Array(low - selected.size)], { type:selected.type });
+      setProgress(90);
+      const name = selected.name.replace(/\.[^.]+$/, "") + `-${low}b.${fmt(selected.type).toLowerCase()}`;
+      const url = URL.createObjectURL(blob);
+      if (result) URL.revokeObjectURL(result.url);
+      setResult({ url, blob, name, width:dimensions.width, height:dimensions.height, mime:selected.type, sourceBytes:selected.size, targetText:kind === "range" ? `${low} B to ${high} B` : `${low} B` });
+      setProgress(100);
+    } catch {
+      setError(t.invalidImage);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const state = error ? "error" : result ? "success" : busy ? "processing" : file ? "ready" : "empty";
+  return <section id="tool" className="tool-card" data-capability="increase-image-file-bytes" data-operation="tool-spec" data-state={state}>
+    <div className="tool-grid">
+      <label className="upload-zone"><span>{file ? t.replaceImage : t.chooseImage}</span><small>{file ? `${file.name} · ${file.size} B` : t.fileHint}</small><input ref={input} id="source" name="source" data-tool-input="source" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => pick(event.target.files?.[0])}/></label>
+      <div className="target-panel">
+        <label className="mode-tabs">{t.targetType}<select data-tool-input="target-type" value={kind} onChange={event => setKind(event.target.value as Mode)}><option value="exact">{t.exact}</option><option value="range">{t.range}</option><option value="preset">{t.preset}</option></select></label>
+        <div className="target-controls">
+          {kind !== "preset" && <label>{kind === "range" ? t.lowerLimit : t.targetSize}<input data-tool-input="target-value" type="number" min="0.001" value={value} onChange={event => { targetValue.current = event.target.value; setValue(event.target.value); }}/></label>}
+          <label className={kind === "range" ? "" : "range-reference"}>{kind === "range" ? t.upperLimit : `${t.upperLimit} (${t.range.toLowerCase()})`}<input data-tool-input="range-max" type="number" value={max} onChange={event => { targetMax.current = event.target.value; setMax(event.target.value); }}/></label>
+          {kind === "preset" && <label>{t.presetSize}<select data-tool-input="preset-value" value={preset} onChange={event => setPreset(event.target.value)}>{presetValues.map(number => <option key={number} value={number}>{number >= 1000 ? `${number / 1000} MB` : `${number} KB`}</option>)}</select></label>}
+          {kind !== "preset" && <label>{t.unit}<select data-tool-input="unit" value={unit} onChange={event => { targetUnit.current = event.target.value; setUnit(event.target.value); }}><option>KB</option><option>MB</option></select></label>}
+        </div>
+      </div>
+    </div>
+    <button data-jtbd-action data-tool-action="submit" data-tool-primary className="primary tool-run" type="button" aria-disabled={busy} onClick={run}>{busy ? t.processing : file ? t.start : t.waitingFile}</button>
+    <p className="tool-note">{t.localNote}</p>
+    {error && <p className="error" data-tool-output role="alert">{error}</p>}
+    {busy && <div className="working"><p>{t.processing}</p><div className="progress" role="progressbar" aria-label={t.progress} aria-valuenow={progress}><i style={{ width:`${progress}%` }}/></div></div>}
+    {result && <div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download href={result.url} download={result.name}>{t.download}</a></div><div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={() => { setResult(null); setFile(null); if (input.current) input.current.value = ""; }}>{t.reset}</button></div></div></div>}
+  </section>;
+}
