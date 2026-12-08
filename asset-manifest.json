@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/entities/unit-50-kb.svg",
+    "/images/entities/unit-100-kb.svg",
+    "/images/entities/unit-1-mb.svg",
+    "/images/entities/plan-audience.svg",
+    "/images/entities/batch-limit.svg",
+    "/images/entities/upload-limit.svg",
+    "/images/entities/monthly-usage.svg",
+    "/images/entities/saved-specs.svg"
+  ],
+  "missing": []
+}
