@@ -1,19 +1,19 @@
 {
-  "title": "图片文件增大｜按指定 KB 或 MB 核对并导出",
-  "description": "在浏览器本地把 JPG、PNG 或 WebP 图片文件增大到指定体积或区间，下载前核对实际字节、像素、格式与达标状态。",
-  "brandName": "图片文件增大",
+  "title": "Increase Image Size to Exact KB or MB",
+  "description": "Increase JPG, PNG, or WebP file size to an exact target or range in your browser.",
+  "brandName": "Increase Image Size",
   "domain": "increaserimagesize.online",
-  "language": "zh",
+  "language": "en",
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "图片文件增大｜按指定 KB 或 MB 核对并导出",
-      "description": "免费增大图片文件体积到指定 KB 或 MB，处理后核对实际字节、像素与目标区间。单张免登录，在浏览器内完成并导出。",
+      "title": "Increase Image Size to Exact KB or MB",
+      "description": "Increase an image to a specified KB or MB target and verify actual bytes.",
       "index": true,
       "canonical": "/",
-      "navLabel": "图片文件增大",
+      "navLabel": "Increase Image Size",
       "role": "tool",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -47,11 +47,11 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "图片文件增大价格",
-      "description": "比较免费版、专业版与工作室版的月付和年付价格、批量上限、上传上限、每月用量及已保存规格。",
+      "title": "Pricing | Increase Image Size",
+      "description": "Compare free and planned image processing tiers.",
       "index": false,
       "canonical": "/pricing/",
-      "navLabel": "价格",
+      "navLabel": "Pricing",
       "role": "pricing",
       "routeArchetype": "pricing",
       "indexPolicy": "noindex",
@@ -76,11 +76,11 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "隐私政策",
-      "description": "了解图片处理隐私、浏览器本地处理方式，以及联系支持时需要提供和避免提供的信息。",
+      "title": "Privacy Policy | Increase Image Size",
+      "description": "Learn how local image processing protects your files.",
       "index": false,
       "canonical": "/privacy/",
-      "navLabel": "隐私",
+      "navLabel": "Privacy",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -104,11 +104,11 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "使用条款",
-      "description": "阅读图片文件增大工具的使用条件、用户责任、付费订阅规则、禁止行为与服务边界。",
+      "title": "Terms of Use | Increase Image Size",
+      "description": "Read the terms for using this image tool.",
       "index": false,
       "canonical": "/terms/",
-      "navLabel": "条款",
+      "navLabel": "Terms",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -132,11 +132,11 @@
     {
       "path": "/refunds/",
       "contentKey": "refunds",
-      "title": "取消与退款",
-      "description": "了解如何取消专业版或工作室版订阅、停止续费、提交退款申请，以及需要提供哪些付款信息。",
+      "title": "Cancellation and Refund Policy | Increase Image Size",
+      "description": "Information for future paid plans.",
       "index": false,
       "canonical": "/refunds/",
-      "navLabel": "退款",
+      "navLabel": "Refunds",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -160,11 +160,11 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "联系支持｜图片文件增大",
-      "description": "通过联系表单反馈图片文件增大结果、功能问题、专业版或工作室版账单，以及隐私和删除请求。请附上必要信息，便于核查。",
+      "title": "Contact Support | Increase Image Size",
+      "description": "Contact support about results, features, or privacy.",
       "index": false,
       "canonical": "/contact/",
-      "navLabel": "联系",
+      "navLabel": "Contact",
       "role": "contact",
       "routeArchetype": "article_guide",
       "indexPolicy": "noindex",
@@ -188,11 +188,11 @@
   ],
   "nav": [
     {
-      "label": "工具",
+      "label": "Tool",
       "href": "/"
     },
     {
-      "label": "价格",
+      "label": "Pricing",
       "href": "/pricing/"
     }
   ],
@@ -806,46 +806,46 @@
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "产品",
+      "title": "Product",
       "links": [
         {
-          "label": "图片文件增大",
+          "label": "Image tool",
           "href": "/"
         },
         {
-          "label": "价格",
+          "label": "Pricing",
           "href": "/pricing/"
         }
       ]
     },
     {
-      "title": "支持",
+      "title": "Support",
       "links": [
         {
-          "label": "联系支持",
+          "label": "Contact",
           "href": "/contact/"
         },
         {
-          "label": "取消与退款",
+          "label": "Refunds",
           "href": "/refunds/"
         }
       ]
     },
     {
-      "title": "信任",
+      "title": "Trust",
       "links": [
         {
-          "label": "隐私",
+          "label": "Privacy",
           "href": "/privacy/"
         },
         {
-          "label": "条款",
+          "label": "Terms",
           "href": "/terms/"
         }
       ]
     }
   ],
-  "footerNote": "本站由站长独立运营。图片处理在你的设备上完成；结果是否被第三方表单接受，仍以该表单规则为准。",
+  "footerNote": "Independently operated. Images are processed on your device; acceptance depends on the destination platform’s rules.",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

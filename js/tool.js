@@ -393,7 +393,7 @@ export function initTool(root, options = {}) {
       if (r.blob.type !== 'image/jpeg' || r.after < 8 * 1024 * 1024) {
         const im = document.createElement('img');
         im.src = r.url;
-        im.alt = '';
+        im.alt = `Processed preview of ${r.name}`;
         im.loading = 'lazy';
         thumb.appendChild(im);
       }

@@ -1,11 +1,11 @@
 {
-  "title": "图片文件增大隐私政策｜本地处理说明",
-  "description": "了解图片处理隐私、浏览器本地处理方式，以及联系支持时需要提供和避免提供的信息。",
-  "h1": "隐私政策",
-  "heroText": "本政策说明图片处理隐私如何受到保护。图片的像素尺寸、文件体积和画面内容在浏览器本地处理；需要支持时，请只发送排查问题所必需的信息。",
+  "title": "Privacy Policy | Increase Image Size",
+  "description": "Privacy Policy for the Increase Image Size tool.",
+  "h1": "Privacy Policy",
+  "heroText": "Image content, dimensions, and file size are processed locally in your browser. If you contact support, send only what is needed.",
   "ctas": [
     {
-      "label": "返回图片文件增大工具",
+      "label": "Return to the image tool",
       "href": "/",
       "primary": true
     }
@@ -13,49 +13,44 @@
   "sections": [
     {
       "id": "your-files",
-      "title": "你的文件",
-      "body": "在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
+      "title": "Your files",
+      "body": "Core processing does not upload your image. Anonymous operational events may record duration, format, and success, but not image content or filenames."
     },
     {
       "id": "local-processing",
-      "title": "本地处理范围",
-      "body": "用于重新编码的 JPG、PNG 或 WebP 图片留在当前浏览器中处理，不会因使用核心工具而上传到本站服务器。导出的文件由你决定保存位置。",
+      "title": "Local processing",
+      "body": "JPG, PNG, and WebP processing happens in the current browser. You choose where to save the output.",
       "items": [
         {
-          "title": "设备数据",
-          "body": "处理过程会读取所选文件的实际字节、格式和像素尺寸，用于核对目标大小与允许区间。"
+          "title": "Device data",
+          "body": "The tool reads actual bytes, format, and pixel dimensions to verify the target."
         },
         {
-          "title": "基础访问记录",
-          "body": "服务器可能接收浏览器通常发送的技术信息，用于安全、防滥用和故障排查；这些记录不应包含你的原始图片。"
+          "title": "Basic access logs",
+          "body": "The server may receive standard request data for security and troubleshooting, not your source image."
         }
       ]
     },
     {
       "id": "support-and-rights",
-      "title": "联系与选择",
-      "body": "若要查询、更正或删除与支持请求有关的信息，请通过[联系支持](/contact/)提交消息，并说明请求类型及可用于定位该消息的内容。",
+      "title": "Contact and choices",
+      "body": "To ask about, correct, or delete information connected to a support request, use [contact support](/contact/).",
       "items": [
         {
-          "title": "发送前检查",
-          "body": "不要提交身份证件、付款卡完整号码、账户密码或无关图片；问题与某张图片有关时，可提供格式、目标 KB 或 MB 和报错文字。"
+          "title": "Before sending",
+          "body": "Do not send identity documents, full card numbers, passwords, or unrelated images."
         },
         {
-          "title": "政策更新",
-          "body": "重要变更会在本页公布，并以页面显示的生效内容为准。"
+          "title": "Policy updates",
+          "body": "Material changes will be published on this page."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "隐私政策",
-    "mainEntityOfPage": "https://increaserimagesize.online/privacy/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "图片文件增大工具",
-      "url": "https://increaserimagesize.online/"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://increaserimagesize.online/privacy/"
   }
 }
