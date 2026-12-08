@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Image Size Increaser</title>
+<meta name="description" content="What this site is, how it processes images entirely in your browser, and the principles it is built on.">
+<link rel="canonical" href="https://increaserimagesize.online/about.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 21v-7h3v7zm5.5 0V9h3v12zm5.5 0v-9h3v9z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Image Size Increaser",
+  "url": "https://increaserimagesize.online/about.html",
+  "description": "A free, privacy-first image utility site where every tool runs locally in the browser.",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Image Size Increaser",
+    "url": "https://increaserimagesize.online/",
+    "email": "hello@increaserimagesize.online",
+    "description": "Publishes free browser-based image tools. No uploads, no accounts, no watermarks."
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="/"><span class="logo-mark">IS</span>Image Size Increaser</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" data-nav-toggle>☰</button>
+    <nav class="nav" data-nav>
+      <a href="/increase-image-size-in-kb.html">Increase KB</a>
+      <a href="/upscale-image.html">Upscale</a>
+      <a href="/resize-image-in-pixels.html">Resize</a>
+      <a href="/exam-form-photo-size.html">Form Photos</a>
+      <a class="cta" href="/#tool">Open tool</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>About</nav>
+  <div class="page-head">
+    <h1>About this site</h1>
+    <p class="lede">One narrow problem, solved properly: files that get rejected for being the wrong weight or the wrong size.</p>
+  </div>
+
+  <div class="prose" style="margin-top:30px">
+    <h2 style="margin-top:0">Why it exists</h2>
+    <p>Search for an image size increaser and you get a wall of near-identical tools that disagree about what “size” means. Some raise the byte count, some raise the resolution, a few quietly do both and let the result look worse than the input. Nobody explains the difference, so people download a tool, get an unusable result, and assume they did it wrong.</p>
+    <p>This site treats the two operations as two clearly labelled tools. Mode one raises the file's byte weight and leaves every pixel alone. Mode two raises the pixel dimensions and tells you honestly that it cannot add detail. They are adjacent because they are confused with each other, not because they are the same thing.</p>
+
+    <h2>How the processing works</h2>
+    <p>Everything runs in your browser. There is no upload endpoint, no worker queue, no server-side image pipeline. The tool decodes your file with the browser's own image decoder, manipulates it in memory using the HTML5 Canvas API, and writes out a new file for you to download. Bytes are edited directly in JavaScript where the operation is byte-level — the JPEG <code>COM</code> segment and the PNG <code>tEXt</code> chunk are constructed by hand, with CRC-32 checksums computed in-page.</p>
+    <p>The practical consequence: your photos never travel over a network. Turn off your connection once the page has loaded and the tools keep working.</p>
+
+    <h2>Principles</h2>
+    <div class="grid c3" style="margin-top:16px">
+      <div class="card">
+        <h3>No false promises</h3>
+        <p>Adding kilobytes does not make an image sharper. Upscaling does not recover lost detail. The copy on this site says so plainly, in the tool itself rather than only in a footnote.</p>
+      </div>
+      <div class="card">
+        <h3>No dark patterns</h3>
+        <p>No account wall, no “3 free files per day”, no watermark on the output, no fake progress bar that finishes only after an ad loads.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy by architecture</h3>
+        <p>Not “we delete your files after an hour” — there is nothing to delete, because nothing was ever sent anywhere.</p>
+      </div>
+    </div>
+
+    <h2>Limits worth knowing</h2>
+    <ul>
+      <li><strong>60 MB per file.</strong> Larger inputs strain browser memory more than they help.</li>
+      <li><strong>32 megapixels of output.</strong> Beyond that, canvas allocations start failing on ordinary laptops.</li>
+      <li><strong>Batch size is memory-bound.</strong> Thirty to fifty phone photos is comfortable; several hundred is not.</li>
+      <li><strong>No cloud storage.</strong> Close the tab and the work is gone, deliberately.</li>
+    </ul>
+
+    <h2>Corrections</h2>
+    <p>The reference tables on this site — form photo requirements, print dimensions, platform image sizes — are compiled from published guidelines and commonly reported portal behaviour. Requirements change. If you find a number that is out of date, or a check we have missed, tell us at <a href="mailto:hello@increaserimagesize.online">hello@increaserimagesize.online</a> and it will be corrected.</p>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:10px"><span class="logo-mark">IS</span>Image Size Increaser</a>
+        <p style="margin-top:12px; max-width:30em">Free browser-based image tools. Nothing is uploaded, nothing is stored, nothing is watermarked.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/increase-image-size-in-kb.html">Increase size in KB</a></li>
+          <li><a href="/upscale-image.html">Upscale image</a></li>
+          <li><a href="/resize-image-in-pixels.html">Resize in pixels</a></li>
+          <li><a href="/exam-form-photo-size.html">Exam form photos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/how-to-increase-image-size-without-losing-quality.html">Increase without losing quality</a></li>
+          <li><a href="/exam-form-photo-size.html">Photo size requirements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Image Size Increaser. All rights reserved.</span>
+      <span>All processing happens locally in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  document.querySelector('[data-nav-toggle]')?.addEventListener('click', (e) => {
+    const nav = document.querySelector('[data-nav]');
+    const open = nav.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+</body>
+</html>

@@ -637,14 +637,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -853,5 +845,13 @@
       ]
     }
   ],
-  "footerNote": "本站由站长独立运营。图片处理在你的设备上完成；结果是否被第三方表单接受，仍以该表单规则为准。"
+  "footerNote": "本站由站长独立运营。图片处理在你的设备上完成；结果是否被第三方表单接受，仍以该表单规则为准。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }
