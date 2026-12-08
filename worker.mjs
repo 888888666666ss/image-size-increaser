@@ -134,6 +134,25 @@ async function apiResponse(request, env, url) {
   if (path === "/api/pay/plan" && request.method === "GET") return json({ publicSalesAllowed: false, plans });
   if (path === "/api/pay/status" && request.method === "GET") return json({ keysBound: false, mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test" });
   if (path.startsWith("/api/pay")) return json({ checkout_url: null, order_id: null, error: "payments_not_connected", detail: "支付尚未设置" }, 503);
+  if (path === "/api/_site/events" && request.method === "POST") {
+    let body;
+    try { body = await request.json(); } catch { return json({ stored: false, error: "invalid_json" }, 400); }
+    const protectedPaymentEvents = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+    const name = String(body?.name ?? "");
+    const eventPath = String(body?.path ?? "").slice(0, 500);
+    const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name) || protectedPaymentEvents.has(name) || !eventPath.startsWith("/") || JSON.stringify(props).length > 10000) return json({ stored: false, error: "invalid_event" }, 400);
+    if (!env.DB) return json({ stored: false, error: "storage_unavailable" }, 503);
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    const id = `evt_${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+    const occurredAt = new Date().toISOString();
+    // Migrations provision deployed databases. Creating the same schema here keeps
+    // a newly bound/local D1 usable during its first request as well.
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL DEFAULT '{}', occurred_at TEXT NOT NULL)").run();
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)").bind(id, name, eventPath, JSON.stringify(props), occurredAt).run();
+    return json({ stored: true, id }, 201);
+  }
   if (path === "/api/_site/contact" && request.method === "POST") {
     let body;
     try { body = await request.json(); } catch { return json({ stored: false, error: "invalid_json", detail: "请提交有效内容" }, 400); }

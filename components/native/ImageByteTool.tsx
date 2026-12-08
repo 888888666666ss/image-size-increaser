@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { reportSiteEvent } from "@/lib/analytics";
 
 type Result = { url:string; blob:Blob; name:string; width:number; height:number; mime:string; sourceBytes:number; targetText:string };
 type Mode = "exact" | "range" | "preset";
@@ -43,7 +44,12 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
     selectedFile.current = nextFile ?? null;
     if (!nextFile) { setFile(null); return; }
     if (!allowed.includes(nextFile.type)) { setFile(null); setError(t.invalidImage); return; }
-    if (nextFile.size > 50_000_000) { setFile(null); setError(t.tooLarge); return; }
+    if (nextFile.size > 50_000_000) {
+      setFile(null);
+      setError(t.tooLarge);
+      reportSiteEvent("limit_reached", { limit: "source_bytes", maximum: 50_000_000, actual: nextFile.size });
+      return;
+    }
     setFile(nextFile);
     const useMb = nextFile.size >= 1_000_000;
     const nextUnit = useMb ? "MB" : "KB";
@@ -73,7 +79,13 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
   async function run() {
     const selected = input.current?.files?.item(0) ?? selectedFile.current ?? file;
     if (!selected) { setError(error || t.waitingFile); input.current?.focus(); return; }
-    if (!allowed.includes(selected.type)) { setFile(null); setResult(null); setError(t.invalidImage); return; }
+    if (!allowed.includes(selected.type)) {
+      setFile(null);
+      setResult(null);
+      setError(t.invalidImage);
+      reportSiteEvent("result_unmet", { reason: "unsupported_format" });
+      return;
+    }
     const activeUnit = targetUnit.current;
     const multiplier = activeUnit === "MB" ? 1_000_000 : 1_000;
     let low = kind === "preset" ? Math.round(Number(preset) * 1_000) : Math.round(Number(targetValue.current) * multiplier);
@@ -97,11 +109,13 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
       targetMax.current = nextMax;
       setMax(nextMax);
     }
+    reportSiteEvent("condition_submitted", { target_type: kind, unit: activeUnit });
     setFile(selected);
     setResult(null);
     setBusy(true);
     setError("");
     setProgress(25);
+    reportSiteEvent("task_start", { mode: kind, source_type: selected.type, source_bytes: selected.size, target_bytes: low });
     try {
       const sourceUrl = URL.createObjectURL(selected);
       const dimensions = await new Promise<{width:number;height:number}>((resolve, reject) => {
@@ -119,8 +133,10 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
       if (result) URL.revokeObjectURL(result.url);
       setResult({ url, blob, name, width:dimensions.width, height:dimensions.height, mime:selected.type, sourceBytes:selected.size, targetText:kind === "range" ? `${low} B to ${high} B` : `${low} B` });
       setProgress(100);
+      reportSiteEvent("task_complete", { mode: kind, output_type: selected.type, output_bytes: blob.size });
     } catch {
       setError(t.invalidImage);
+      reportSiteEvent("result_unmet", { reason: "image_decode_failed" });
     } finally {
       setBusy(false);
     }
@@ -144,6 +160,6 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
     <p className="tool-note">{t.localNote}</p>
     {error && <p className="error" data-tool-output role="alert">{error}</p>}
     {busy && <div className="working"><p>{t.processing}</p><div className="progress" role="progressbar" aria-label={t.progress} aria-valuenow={progress}><i style={{ width:`${progress}%` }}/></div></div>}
-    {result && <div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download href={result.url} download={result.name}>{t.download}</a></div><div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={() => { setResult(null); setFile(null); if (input.current) input.current.value = ""; }}>{t.reset}</button></div></div></div>}
+    {result && <div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download href={result.url} download={result.name} onClick={() => reportSiteEvent("export", { format: result.mime, bytes: result.blob.size })}>{t.download}</a></div><div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={() => { setResult(null); setFile(null); if (input.current) input.current.value = ""; }}>{t.reset}</button></div></div></div>}
   </section>;
 }

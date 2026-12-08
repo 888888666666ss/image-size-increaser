@@ -2,44 +2,44 @@
   "title": "Contact Support | Increase Image Size",
   "description": "Contact support about image results, features, privacy, or deletion requests.",
   "h1": "Contact Support",
-  "heroText": "Use this form for help. For an unexpected result, include the source format, original size, target size, actual result, and what you expected.",
+  "heroText": "Use this form to contact support. For an unexpected image result, include the source format, original size, target size, actual result, and what you expected. For privacy or deletion questions, describe only the relevant information and the action you want us to take.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-include",
       "title": "What to include",
-      "body": "Choose the closest topic and provide only what is needed. Never send a password, full card number, or other sensitive credential.",
+      "body": "Choose the topic closest to your question and provide only the information needed to investigate it. Clear steps and exact byte values help us reproduce tool issues. Never send a password, complete payment-card number, security code, private key, or another sensitive credential.",
       "items": [
         {
           "title": "Unexpected result",
-          "body": "Include the source format, original size, target KB or MB, actual output size, and expected result."
+          "body": "State whether the source is JPG, PNG, WebP, or another format, and include its original byte count or displayed size. Add the exact target or range, the actual output size and status, what you expected, and the steps that produced the result."
         },
         {
           "title": "Missing capability",
-          "body": "Describe your use case, destination requirement, and the step the current flow cannot complete."
+          "body": "Describe your use case, the destination’s written requirement, and the step the current flow cannot complete. Explain whether the missing need concerns an exact value, a range, a format, repeated files, or another concrete part of the task."
         },
         {
           "title": "Future billing",
-          "body": "Paid plans are not available yet. For an unexpected charge claiming to be from this site, include only its date and amount."
+          "body": "Paid plans and checkout are not available during the free-first launch. If you see an unexpected charge claiming to come from this site, provide only the date, amount, descriptor, and non-sensitive transaction identifier so the operator can investigate it."
         },
         {
           "title": "Privacy or deletion",
-          "body": "Describe the relevant data, request type, and only what is needed to identify it."
+          "body": "Describe the relevant data, the type of request, the result you want, and only the details needed to identify the request. Do not attach unrelated personal information. You can review how the site handles data in the [privacy policy](/privacy/)."
         }
       ]
     },
     {
       "id": "support-boundaries",
       "title": "Support scope",
-      "body": "We can investigate this site’s tool and features, but cannot interpret another platform’s review or guarantee acceptance.",
+      "body": "We can investigate this site’s image tool, content, contact process, and features. We cannot interpret another platform’s private review process, override its rules, or guarantee that it will accept a particular file. For another attempt, return to the [image size tool](/).",
       "items": [
         {
           "title": "Before sending",
-          "body": "Include the steps needed to reproduce the problem and the expected result."
+          "body": "Before sending, check that your message includes the inputs and expected result needed to reproduce the problem. Name the browser or device when relevant, list the steps in order, and say whether the issue repeats with the same file."
         },
         {
           "title": "Replies",
-          "body": "The site operator reviews submitted messages and replies to the email entered in the form."
+          "body": "The site operator reviews submitted messages and replies to the email entered in the form. A result that depends on a particular image or destination rule may require follow-up questions, so watch that address for the response."
         }
       ]
     }

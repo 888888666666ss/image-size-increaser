@@ -199,6 +199,9 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Provider tags are read by the site's measurement helper; an empty map
+   * keeps first-party event collection active without loading a provider. */
+  analyticsTags?: Record<string, string>;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

@@ -14,52 +14,52 @@
     {
       "id": "permitted-use",
       "title": "Permitted use",
-      "body": "You may adjust images you have the right to process and verify an exact target or range.",
+      "body": "You may use the tool to adjust the file size of an image you have the right to process and to verify an exact target or allowed range. You must still review the finished file and the destination’s complete requirements before submitting it.",
       "items": [
         {
           "title": "Your responsibility",
-          "body": "You are responsible for source files, target values, downloads, and later use."
+          "body": "You are responsible for the source files you select, the target values you enter, the downloaded results, and every later use of those results. This site verifies the size condition you provide but does not replace a destination platform’s final review."
         },
         {
           "title": "Prohibited conduct",
-          "body": "Do not process unlawful, infringing, or malicious content; bypass limits; disrupt service; probe vulnerabilities; or access another person’s data."
+          "body": "Do not process unlawful, infringing, or malicious content. Do not bypass access or usage limits, interfere with the service, automate vulnerability probing, attempt unauthorized access to another person’s data, or use the site in a way that harms other visitors."
         }
       ]
     },
     {
       "id": "paid-service",
       "title": "Future paid services",
-      "body": "Paid plans are not available yet. If launched, current prices and benefits will appear on the [pricing page](/pricing/) before purchase.",
+      "body": "Paid plans are not available during the current free-first launch. If they launch later, the price, billing period, and included benefits shown on the [pricing page](/pricing/) and hosted checkout at the time of purchase will govern that purchase. No current use creates a subscription.",
       "items": [
         {
           "title": "Accounts and payment",
-          "body": "No account or payment is required for the current free tool."
+          "body": "No account or payment is required for the current free tool. If accounts and payment become available later, you must provide accurate checkout information and protect access to your account. Never send a complete payment-card number through the support form."
         },
         {
           "title": "Cancellation and refunds",
-          "body": "Rules for future paid services are in the [cancellation and refund policy](/refunds/)."
+          "body": "There is no current subscription to cancel or payment to refund. The rules that would apply to a future paid service are described in the [cancellation and refund policy](/refunds/) and would be shown before a purchase."
         }
       ]
     },
     {
       "id": "service-boundaries",
       "title": "Service boundaries",
-      "body": "The service is provided as available. We do not guarantee every destination will accept an output or that service will always be error-free.",
+      "body": "The service is provided as available. We do not guarantee that every destination will accept an exported file, that every third-party rule has been identified, or that the service will always be uninterrupted, secure, or completely error-free.",
       "items": [
         {
           "title": "Reasonable changes",
-          "body": "Features may change for security, compliance, or maintenance."
+          "body": "Features may change when reasonably needed for security, compliance, maintenance, browser compatibility, or the clear operation of the free service. Material terms for any future paid period would be presented before purchase."
         },
         {
           "title": "Limitation of liability",
-          "body": "To the extent permitted by law, the site is not liable for indirect loss, interruption, or consequences of an incorrect submission."
+          "body": "To the fullest extent permitted by applicable law, the site is not liable for indirect loss, business interruption, rejected submissions, loss of opportunity, or consequences caused by an incorrect target or submission. Nothing here excludes rights that applicable law does not allow us to exclude."
         }
       ]
     },
     {
       "id": "operator-and-contact",
       "title": "Independent operation and contact",
-      "body": "This independent site is not affiliated with other image tools or upload destinations. Send questions through [contact support](/contact/)."
+      "body": "This is an independently operated site. It is not affiliated with other image-size tools, payment providers, or destinations that receive image uploads. Questions about these terms or the operation of this site can be sent through [contact support](/contact/)."
     }
   ],
   "schema": {

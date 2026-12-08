@@ -19,61 +19,61 @@
     {
       "id": "tool",
       "title": "Set the requirement, then verify",
-      "body": "Choose an image and enter the exact value or limits required by the destination. The result compares original and output bytes so rounded KB values cannot hide a missed boundary.",
+      "body": "Choose an image first, then enter the exact value or lower and upper limits required by the destination. The result compares the source and output side by side, including their exact byte counts, so a rounded KB display cannot hide a missed boundary. Check the result against every rule the destination gave you before saving it.",
       "steps": [
         {
           "title": "Read the source",
-          "body": "The tool reads format, dimensions, and actual bytes. Browser file sizes are measured in bytes; see [MDN Blob size](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size)."
+          "body": "The tool reads the file format, orientation-corrected width and height, and actual byte count. A browser reports file size as a number of bytes; see [MDN Blob size](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size). These source details remain visible so you can compare them with the finished file."
         },
         {
           "title": "Enter the requirement",
-          "body": "Use an exact value, a closed minimum-to-maximum range, or a common preset. File size is not the same as pixel dimensions."
+          "body": "Use an exact value or a closed range that includes both the minimum and maximum. Copy the destination’s written requirement carefully. File size describes an amount of data and is not the same as pixel dimensions, so do not enter a width or height here."
         },
         {
           "title": "Verify before download",
-          "body": "Check pass status, dimensions, format, and exact bytes. Download only after the result matches your requirement."
+          "body": "When processing finishes, read the pass status and compare the dimensions, format, and exact bytes. Confirm that the output meets your own submission requirement before saving it and uploading it to the destination form."
         }
       ]
     },
     {
       "id": "size-and-units",
       "title": "Understand file size and units",
-      "body": "File size measures data; width and height measure pixels. This tool uses decimal units: 1 KB = 1,000 bytes and 1 MB = 1,000,000 bytes.",
+      "body": "File size and picture dimensions describe different things: file size measures an amount of data, while width and height measure pixels. This site displays decimal units, so 1 KB is 1,000 bytes and 1 MB is 1,000,000 bytes. Keeping those definitions visible makes exact boundaries easier to check.",
       "items": [
         {
           "title": "Judge by actual bytes",
-          "body": "If a destination requires 100 KB, the exact boundary is 100,000 bytes. The result keeps the full integer visible."
+          "body": "For example, when a destination requires 100 KB, the exact boundary is 100,000 bytes. The result retains the full integer instead of showing only a rounded label, which lets you confirm whether a file on the boundary really passes."
         },
         {
           "title": "Keep the source format",
-          "body": "JPG, PNG, and WebP store data differently. The tool keeps the original format and pixel dimensions; it does not crop or resize."
+          "body": "JPG, PNG, and WebP use different storage structures. The tool keeps the source format and picture dimensions; it does not silently switch formats, crop the image, or remove a transparent background merely to reach the requested count."
         },
         {
-          "title": "When a smaller file is needed",
-          "body": "This tool only increases file size. If the source is already above a maximum, compress it before returning."
+          "title": "When the source is already too large",
+          "body": "This tool is designed to increase file size. If the source already exceeds a maximum, it cannot meet that limit by adding data. Compress or re-encode the image with an appropriate image editor, review any quality or metadata changes, and then return if you still need to satisfy a larger minimum."
         }
       ]
     },
     {
       "id": "examples-and-limits",
       "title": "Know the submission boundaries",
-      "body": "The tool verifies the file-size condition you enter. A destination may also inspect format, pixels, metadata, or reprocess the upload.",
+      "body": "This site verifies that the downloaded file meets the size condition you entered. A destination may still inspect format, pixels, color, metadata, filename, or other rules, and it may reprocess a file after upload. Final acceptance therefore depends on the destination form’s complete rules and response.",
       "items": [
         {
           "title": "Exact-size example",
-          "body": "For a 74,213-byte source and a 100 KB target, the output is checked against exactly 100,000 bytes."
+          "body": "For a source of 74,213 bytes and a 100 KB target, the output is checked against exactly 100,000 bytes rather than a rounded display. The original and finished counts stay visible so you can verify the change yourself."
         },
         {
           "title": "Range example",
-          "body": "For 80 KB to 120 KB, both boundaries pass. The output does not need to hit the midpoint."
+          "body": "For a requirement of 80 KB through 120 KB, both boundaries are included and pass. The output only needs to fall inside the closed range; it does not need to reach the midpoint or one preferred rounded value."
         },
         {
           "title": "Transparent images",
-          "body": "PNG and WebP may contain transparency. WebP can also store metadata and animation; see the [Google WebP specification](https://developers.google.com/speed/webp/docs/riff_container)."
+          "body": "PNG and WebP may contain transparency. A WebP container can also hold metadata, color profiles, and animation, as described in the [Google WebP container specification](https://developers.google.com/speed/webp/docs/riff_container). Check any additional destination rules that apply to those features."
         },
         {
           "title": "Batch work",
-          "body": "The free tool handles one image at a time. Future batch plans are on the [pricing page](/pricing/) as coming soon."
+          "body": "The free entry point handles one image at a time. If you repeatedly prepare application, registration, or document images, the [pricing page](/pricing/) lists planned batch tiers as coming soon. Those plans are not available for purchase during the free-first launch."
         }
       ],
       "table": {
@@ -123,15 +123,15 @@
   "faq": [
     {
       "question": "Does a larger file make an image sharper?",
-      "answer": "Not necessarily. This tool increases file data, not visual detail or pixel dimensions."
+      "answer": "Not necessarily. This tool increases the amount of file data; it does not create genuine visual detail or change pixel dimensions. If your task is to repair blur or enlarge width and height, use an image editor made for that different job."
     },
     {
       "question": "Why can a verified result still be rejected?",
-      "answer": "A destination may enforce pixel, color, filename, or metadata rules, or reprocess uploads."
+      "answer": "A destination may also enforce pixel dimensions, color, filename, or metadata rules, and it may reprocess an upload. Check every condition it lists. If the displayed result seems wrong, [contact support](/contact/) with the source details, requirement, actual result, and expected result."
     },
     {
       "question": "Can I use it on a phone or tablet?",
-      "answer": "Yes, although very large files depend on available device memory and browser limits."
+      "answer": "Yes, although very large files depend on available device memory and browser limits. If the page is reclaimed by the system or export fails, try a current desktop version of Chrome or Edge and close other memory-intensive tabs."
     },
     {
       "question": "Are images uploaded?",

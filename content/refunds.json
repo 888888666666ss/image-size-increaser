@@ -2,7 +2,7 @@
   "title": "Cancellation and Refund Policy | Increase Image Size",
   "description": "Cancellation and Refund Policy for the Increase Image Size tool.",
   "h1": "Cancellation and Refund Policy",
-  "heroText": "The site currently launches as a free service. No subscription or checkout is available, so there is nothing to cancel or refund today.",
+  "heroText": "The site currently launches as a free service. It has no subscription, account checkout, or card charge, so there is nothing to cancel or refund today. This page explains the current position and what visitors should verify if paid plans become available in the future.",
   "ctas": [
     {
       "label": "Return to the image tool",
@@ -14,37 +14,37 @@
     {
       "id": "cancel",
       "title": "Current free service",
-      "body": "The image tool requires no account, card, or recurring payment.",
+      "body": "The image tool currently requires no account, card, or recurring payment. Selecting an image and exporting a result does not enroll you in a trial, create a subscription, or authorize a later charge.",
       "items": [
         {
           "title": "No renewal",
-          "body": "The current service does not create a subscription or future charge."
+          "body": "The current free service has no billing period and does not renew. You do not need to submit a cancellation request after using it, and the site will not charge a stored payment method because it does not collect one."
         },
         {
           "title": "Future plans",
-          "body": "Any future paid plan will show billing and cancellation terms before purchase."
+          "body": "Any future paid plan will show its price, billing interval, renewal terms, included benefits, and cancellation method before purchase. A planned tier marked “Coming soon” is informational only and cannot be purchased now."
         }
       ]
     },
     {
       "id": "refund-request",
       "title": "Future refund requests",
-      "body": "If paid plans launch, requests will be reviewed against the purchase terms and applicable law.",
+      "body": "If paid plans launch later, a refund request will be reviewed against the terms displayed when the purchase was made, the service delivered, and any rights provided by applicable consumer law. The site will not invent a purchase record for free use.",
       "items": [
         {
           "title": "Duplicate or unusual charges",
-          "body": "Contact support with the date and amount, but never a full card number or password."
+          "body": "If you ever see a duplicate or unusual charge that identifies this site, contact support with the date, amount, plan name, and the transaction identifier shown on the receipt. Never send a full card number, password, security code, or other sensitive credential."
         },
         {
           "title": "Outcome",
-          "body": "Approved refunds would return to the original payment method."
+          "body": "For any future paid service, the review outcome would be sent using the contact details supplied with the request. An approved refund would return to the original payment method, and the payment provider would determine when it appears."
         }
       ]
     },
     {
       "id": "before-purchase",
       "title": "Before a future purchase",
-      "body": "Review the [pricing page](/pricing/) if sales become available."
+      "body": "Before any future purchase, review the [pricing page](/pricing/) for plan differences and confirm the amount, billing period, renewal information, and cancellation terms on the hosted checkout page. Today the pricing page marks paid tiers as coming soon and offers no checkout."
     }
   ],
   "schema": {

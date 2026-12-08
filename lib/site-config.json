@@ -846,6 +846,7 @@
     }
   ],
   "footerNote": "Independently operated. Images are processed on your device; acceptance depends on the destination platform’s rules.",
+  "analyticsTags": {},
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
