@@ -1,0 +1,16 @@
+{
+  "name": "图片文件增大",
+  "short_name": "图片文件增大",
+  "description": "在浏览器本地把 JPG、PNG 或 WebP 图片文件增大到指定体积或区间，下载前核对实际字节、像素、格式与达标状态。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#063b43",
+  "theme_color": "#063b43",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

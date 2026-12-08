@@ -1,0 +1,76 @@
+{
+  "title": "图片文件增大使用条款",
+  "description": "阅读图片文件增大工具的使用条件、用户责任、付费订阅规则、禁止行为与服务边界。",
+  "h1": "使用条款",
+  "heroText": "使用本站即表示你同意这些条款。你应有权处理所选图片，并确保导出结果符合接收平台的提交要求和适用法律。",
+  "ctas": [
+    {
+      "label": "返回图片处理工具",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "permitted-use",
+      "title": "允许使用方式",
+      "body": "你可以使用工具调整自己有权处理的图片文件体积，并核对目标大小或允许区间。你仍需在提交前检查结果。",
+      "items": [
+        {
+          "title": "你的责任",
+          "body": "你负责输入文件、目标数值、导出结果及其后续用途；本站不替代接收平台的最终验收。"
+        },
+        {
+          "title": "禁止行为",
+          "body": "不得上传或处理违法、侵权、恶意内容，不得规避访问限制、干扰服务、批量探测漏洞或未经授权访问他人数据。"
+        }
+      ]
+    },
+    {
+      "id": "paid-service",
+      "title": "付费服务",
+      "body": "付费方案的价格、周期和权益以[价格页面](/pricing/)及托管结账页在购买时显示的内容为准。订阅会按所选周期续费，直至取消。",
+      "items": [
+        {
+          "title": "账户与付款",
+          "body": "你应提供准确的结账信息并保护账户访问。付款由结账服务商处理；不要通过支持表单发送完整付款卡号码。"
+        },
+        {
+          "title": "取消与退款",
+          "body": "取消影响未来续费，不撤销已完成的处理。退款申请按照[取消与退款政策](/refunds/)处理。"
+        }
+      ]
+    },
+    {
+      "id": "service-boundaries",
+      "title": "服务边界",
+      "body": "本站按现状提供服务，不保证每个接收平台都会接受导出文件，也不承诺服务始终无中断或完全无错误。",
+      "items": [
+        {
+          "title": "合理变更",
+          "body": "为安全、合规或维护需要，功能可能调整；已经购买的周期按购买时展示的核心权益处理。"
+        },
+        {
+          "title": "责任限制",
+          "body": "在适用法律允许的范围内，本站对间接损失、业务中断或因错误提交造成的后果不承担责任。"
+        }
+      ]
+    },
+    {
+      "id": "operator-and-contact",
+      "title": "独立运营与联系",
+      "body": "本站是由其所有者运营的独立网站，不隶属于 Imagesizeincreaser.Net、Imagesizeincreaser.Com 或任何接收图片的平台。条款问题请通过[联系支持](/contact/)提交。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "使用条款",
+    "mainEntityOfPage": "https://increaserimagesize.online/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "图片放大关键词 ，已经有的网站是Imagesizeincreaser.Net和Imagesizeincreaser.Com，我购买的域名是：Increaseri",
+      "url": "https://increaserimagesize.online/"
+    }
+  }
+}

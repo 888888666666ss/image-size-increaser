@@ -1,0 +1,156 @@
+{
+  "title": "图片文件增大价格｜月付与年付方案",
+  "description": "比较免费版、专业版与工作室版的月付和年付价格、批量上限、上传上限、每月用量及已保存规格。",
+  "h1": "图片文件增大价格",
+  "heroText": "免费版适合先完成一次简单任务；专业版适合经常按提交要求处理图片的人；工作室版面向更大的批次与更高的月度用量。月付更灵活，年付的月均成本更低。",
+  "ctas": [
+    {
+      "label": "免费开始处理",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "专业版月付即将开放",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "专业版年付即将开放",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "工作室版月付即将开放",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "工作室版年付即将开放",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择方案",
+      "body": "默认显示月付。切换到年付时，价格以月均金额呈现，并标明实际年度扣款。",
+      "items": [
+        {
+          "title": "免费版｜$0",
+          "body": "适合偶尔处理图片。使用基础图片文件增大功能；无需先购买，直接开始。"
+        },
+        {
+          "title": "专业版｜$6.99/月",
+          "body": "每批 20 张，单张上传上限 50 MB，每月 2000 次，可保存 20 个规格。年付月均 $5，按年收取 $60，较月付节省 28%。"
+        },
+        {
+          "title": "工作室版｜$9.99/月｜推荐",
+          "body": "每批 100 张，单张上传上限 1024 MB，每月 10000 次，可保存 100 个规格。年付月均 $7.50，按年收取 $90，较月付节省 25%。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "方案对比",
+      "body": "差异集中在处理规模和可复用规格数量。",
+      "table": {
+        "caption": "免费版、专业版与工作室版差异",
+        "columns": [
+          "项目",
+          "免费版",
+          "专业版",
+          "工作室版"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "适合谁",
+              "偶尔处理",
+              "经常处理",
+              "大批量处理"
+            ],
+            "status": "working",
+            "recordKey": "plan-audience",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://increaserimagesize.online/pricing/"
+          },
+          {
+            "cells": [
+              "批量处理",
+              "基础使用",
+              "20 张/批",
+              "100 张/批"
+            ],
+            "status": "working",
+            "recordKey": "batch-limit",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://increaserimagesize.online/pricing/"
+          },
+          {
+            "cells": [
+              "上传上限",
+              "基础使用",
+              "50 MB",
+              "1024 MB"
+            ],
+            "status": "working",
+            "recordKey": "upload-limit",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://increaserimagesize.online/pricing/"
+          },
+          {
+            "cells": [
+              "每月用量",
+              "基础使用",
+              "2000 次",
+              "10000 次"
+            ],
+            "status": "working",
+            "recordKey": "monthly-usage",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://increaserimagesize.online/pricing/"
+          },
+          {
+            "cells": [
+              "已保存规格",
+              "基础使用",
+              "20 个",
+              "100 个"
+            ],
+            "status": "working",
+            "recordKey": "saved-specs",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://increaserimagesize.online/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "付款说明",
+      "body": "由 Stripe 提供安全托管结账；订阅可取消。退款条件见[取消与退款政策](/refunds/)。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "订阅何时续费？",
+      "answer": "所选月付或年付周期结束时会按相同周期续费，除非你在下一次扣款前取消。结账页会在付款前显示本次金额和周期。"
+    },
+    {
+      "question": "取消后还能使用多久？",
+      "answer": "取消会停止下一次续费；当前已付款周期内的访问不受影响。若你遇到取消问题，请通过[联系支持](/contact/)提供方案名称和扣款日期。"
+    },
+    {
+      "question": "可以申请退款吗？",
+      "answer": "可以提交申请，但是否符合条件取决于[取消与退款政策](/refunds/)及适用法律。请勿发送完整付款卡号码。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "图片文件增大价格",
+    "url": "https://increaserimagesize.online/pricing/"
+  }
+}

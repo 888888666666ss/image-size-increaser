@@ -1,0 +1,857 @@
+{
+  "title": "图片文件增大｜按指定 KB 或 MB 核对并导出",
+  "description": "在浏览器本地把 JPG、PNG 或 WebP 图片文件增大到指定体积或区间，下载前核对实际字节、像素、格式与达标状态。",
+  "brandName": "图片文件增大",
+  "domain": "increaserimagesize.online",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "图片文件增大｜按指定 KB 或 MB 核对并导出",
+      "description": "免费增大图片文件体积到指定 KB 或 MB，处理后核对实际字节、像素与目标区间。单张免登录，在浏览器内完成并导出。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "图片文件增大",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:e6ddbdb2c46093ea4942bafd8e17b2cd13d356416db45d52ee7276a9777b0e65",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "图片放大关键词 ，已经有的网站是Imagesizeincreaser.Net和Imagesizeincreaser.Com，我购买的域名是：",
+      "description": "比较免费版、专业版与工作室版的月付和年付价格、批量上限、上传上限、每月用量及已保存规格。",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d130c77b774e11b6d6e0488b2b1820a1309bc883bbe54a0c77a099dac0f8790b",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:ca4fb46798c18346f87fdfec1c3481f3947979de2d7f011d76413abad402aac2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "图片放大关键词 ，已经有的网站是Imagesizeincreaser.Net和Imagesizeincreaser.Com，我购买的域名是：",
+      "description": "了解图片处理隐私、浏览器本地处理方式，以及联系支持时需要提供和避免提供的信息。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8802f0fae29232231237cf5d6bb1eb56b99589ef07a90b74fdc8fbb53db0384d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cf2a3457c27d08c2c8612614451600ca5a53e6587c44881bd33500be1f375e71",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "图片放大关键词 ，已经有的网站是Imagesizeincreaser.Net和Imagesizeincreaser.Com，我购买的域名是：",
+      "description": "阅读图片文件增大工具的使用条件、用户责任、付费订阅规则、禁止行为与服务边界。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "14ba898b2bc4c939307f6db4b3c85e41c2155c136dbcc7e34aabb1694e502b5b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:95832ad79a63325104f60ea3283e5101216cec1869cd488970663aedd6360b05",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "图片放大关键词 ，已经有的网站是Imagesizeincreaser.Net和Imagesizeincreaser.Com，我购买的域名是：",
+      "description": "了解如何取消专业版或工作室版订阅、停止续费、提交退款申请，以及需要提供哪些付款信息。",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "退款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "30c4a75c240c7ac8666a1c42916e0da7310c19362c33bad79bf05d259fc11b33",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b6a0702de21c6c52a43da259be0c0ca2c26cec6f82eb6fc6c5a1edf18577bf2e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系支持｜图片文件增大",
+      "description": "通过联系表单反馈图片文件增大结果、功能问题、专业版或工作室版账单，以及隐私和删除请求。请附上必要信息，便于核查。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dd031b5eca30e6dd5ee589f57130626bded44172dbadd47bdbae8f19a7c764af",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1771112209c6561465842e4fbab718f844c3e58549c6a76e3e88f19630181bce",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    }
+  ],
+  "nav": [
+    {
+      "label": "工具",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#063b43",
+    "surface": "#f4faf7",
+    "text": "#082c31",
+    "accent": "#d8f238",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "首屏一体化字节工作台，后续以宽窄交替的问题与证据段落推进",
+    "navigationModel": "紧凑页眉直达工具、价格与联系，法律与信任信息归入页脚",
+    "heroComposition": "深青蓝整屏色场上，标题与一张近白工作台上下咬合；工作台是首屏最大对象",
+    "radiusFamily": "外层14px、内层10px的两级圆角，括号端保持直切",
+    "buttonGeometry": "52px高的平直圆角矩形，主动作仅用亮黄绿实心",
+    "surfaceTreatment": "近白实色工作面直接落在深青蓝色场，无常驻阴影",
+    "backgroundTexture": "无纹理；靠大色场与闭区间括号形成识别",
+    "dataDisplay": "整数实际字节为最大读数，十进制单位、像素和真实格式为次级；原图与结果同基线比较",
+    "iconLanguage": "2px圆头线条，只画文件、下载与括号，不用装饰图标瓦片",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "进度按读取、生成、复核从左向右填满闭区间",
+      "结果在主动作下方短距离落位"
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1240,
+    "colors": {
+      "background": "#063b43",
+      "surface": "#f4faf7",
+      "text": "#082c31",
+      "accent": "#d8f238",
+      "secondary": "#0b6670",
+      "gradient": {
+        "angle": 150,
+        "from": "#1f5142",
+        "to": "#457240"
+      },
+      "font": "'Noto Sans SC','Microsoft YaHei',sans-serif",
+      "headingFont": "'LXGW WenKai Screen','Noto Sans SC','Microsoft YaHei',sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "标题短而大，工具紧接其下，不放眉题或标签行",
+      "tool": "厚括号只在真实结果出现时包住目标和实际值",
+      "table": "桌面按共同基线对齐，手机转为带字段标签的行卡"
+    },
+    "aestheticDirection": "提交前的字节秤台",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1.05,
+        "section": 1.3
+      },
+      "displayFloorBoost": 1.12,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.7,
+        "distance": 0.8
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "下载前，把字节算准",
+      "lede": "在浏览器内把图片增大到准确 KB/MB 或闭区间，并核对实际字节、像素与真实格式。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "source": "tool",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "一张由厚闭区间括号收束结果的字节工作台",
+              "source": "tool",
+              "capability": "increase-image-file-bytes",
+              "motion": "文件读入后元数据淡入；运行时进度从左向右填充；结果在原位下移 12px 出现"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "size-and-units",
+              "span": 5
+            },
+            {
+              "type": "table",
+              "source": "examples-and-limits",
+              "span": 7,
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "variant": "四幅抽象文件切片横向组成从输入到核验的节奏",
+          "source": "examples-and-limits"
+        },
+        {
+          "type": "actions",
+          "source": "start-now",
+          "label": "处理一张图片"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "月付年付切换下的三档并排价格卡，专业版标记推荐",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "priority"
+          },
+          {
+            "type": "faq",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "local-processing"
+          },
+          {
+            "type": "prose",
+            "source": "local-processing"
+          },
+          {
+            "type": "prose",
+            "source": "support-and-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "permitted-use"
+          },
+          {
+            "type": "prose",
+            "source": "permitted-use"
+          },
+          {
+            "type": "prose",
+            "source": "paid-service"
+          },
+          {
+            "type": "prose",
+            "source": "service-boundaries"
+          },
+          {
+            "type": "prose",
+            "source": "operator-and-contact"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "cancel"
+          },
+          {
+            "type": "steps",
+            "source": "cancel"
+          },
+          {
+            "type": "prose",
+            "source": "refund-request"
+          },
+          {
+            "type": "actions",
+            "source": "before-purchase"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "support-boundaries"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "increase-image-file-bytes",
+      "title": "图片文件增大",
+      "jtbd": "在浏览器内读取一张静态 JPG、PNG 或 WebP，保持方向校正后的像素宽高并默认保持真实格式，按十进制字节把文件增大到访客给出的准确值或含边界闭区间；优先合法增容，必要时同尺寸重新编码，最后独立读取导出文件并显示原图与结果的实际字节、像素、格式和达标状态。",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "选择图片",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "一张 12 MP 手机 JPG、PNG 或 WebP 静态图片，约 3–8 MB，最大 50 MB"
+          }
+        },
+        {
+          "id": "target-type",
+          "kind": "select",
+          "label": "目标类型",
+          "required": true,
+          "options": [
+            {
+              "value": "exact",
+              "label": "准确值"
+            },
+            {
+              "value": "range",
+              "label": "闭区间"
+            }
+          ]
+        },
+        {
+          "id": "target-value",
+          "kind": "number",
+          "label": "目标大小",
+          "placeholder": "例如 100",
+          "required": true
+        },
+        {
+          "id": "range-max",
+          "kind": "number",
+          "label": "上限",
+          "placeholder": "例如 120"
+        },
+        {
+          "id": "unit",
+          "kind": "select",
+          "label": "单位",
+          "required": true,
+          "options": [
+            {
+              "value": "KB",
+              "label": "KB"
+            },
+            {
+              "value": "MB",
+              "label": "MB"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "核对与下载",
+        "description": "显示原图与导出文件的实际整数字节、十进制 KB/MB、方向校正后的像素、真实 MIME 格式、目标准确值或闭区间、达标/未达标与原因；复核通过时提供扩展名和真实格式一致的下载。"
+      },
+      "acceptance": [
+        {
+          "id": "exact-png",
+          "given": {
+            "target-type": "exact",
+            "target-value": "100",
+            "range-max": "120",
+            "unit": "KB"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "100000 B"
+            },
+            {
+              "kind": "contains",
+              "value": "PNG"
+            },
+            {
+              "kind": "contains",
+              "value": "1 × 1"
+            },
+            {
+              "kind": "contains",
+              "value": "达标"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "sample.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          },
+          "expectedState": "success"
+        },
+        {
+          "id": "closed-range",
+          "given": {
+            "target-type": "range",
+            "target-value": "80",
+            "range-max": "120",
+            "unit": "KB"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "80000 B 至 120000 B"
+            },
+            {
+              "kind": "contains",
+              "value": "达标"
+            },
+            {
+              "kind": "contains",
+              "value": "PNG"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "range.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
+          },
+          "expectedState": "success"
+        },
+        {
+          "id": "invalid-text",
+          "given": {
+            "target-type": "exact",
+            "target-value": "100",
+            "range-max": "120",
+            "unit": "KB"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请选择有效的 JPG、PNG 或 WebP 静态图片"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "bm90IGFuIGltYWdl"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "原图、结果、文件名和图片元数据均不离开当前浏览器；对象地址在替换、完成与关页时释放。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "566b11329a7ed17cce58a5c2d7c7427eb821da225092fc2c7eee34926cb19988",
+  "assetPlan": [
+    {
+      "path": "/images/entities/unit-50-kb.svg",
+      "subject": "50 KB",
+      "purpose": "",
+      "alt": "50 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "unit-50-kb",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unit-100-kb.svg",
+      "subject": "100 KB",
+      "purpose": "",
+      "alt": "100 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "unit-100-kb",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unit-1-mb.svg",
+      "subject": "1 MB",
+      "purpose": "",
+      "alt": "1 MB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "unit-1-mb",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-audience.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-audience",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-limit.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch-limit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/upload-limit.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "upload-limit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/monthly-usage.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "monthly-usage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-specs.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-specs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#063B43;--surface:#F4FAF7;--text:#082C31;--accent:#D8F238;--secondary:#0B6670;--muted:#C9DAD6;--danger:#A52A2A;--ok:#12633A;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:72px;--radius:14px;--max:1240px;--font:'Noto Sans SC','Microsoft YaHei',sans-serif;--heading:'LXGW WenKai Screen','Noto Sans SC',sans-serif}*{box-sizing:border-box}html{background:var(--background);scroll-behavior:smooth}body{margin:0;background:var(--background);color:#F4FAF7;font:18px/1.75 var(--font)}main{min-width:0}.container{width:min(calc(100% - 40px),var(--max));margin-inline:auto}h1,h2,h3,.lead{font-family:var(--heading);text-wrap:balance;letter-spacing:0}p,li,figcaption{text-wrap:pretty}.tool-card{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:24px}.dropzone,input,select,textarea{border:2px solid #397279;background:#fff;color:var(--text);border-radius:10px;min-height:48px}.dropzone{padding:24px}.dropzone.is-dragover{border-color:#082C31;background:#E4F1ED}button,.button{min-height:48px;border:0;border-radius:10px;padding:12px 22px;font:700 17px/1.3 var(--font)}.primary{background:var(--accent);color:#173000}.primary:hover{background:#C5DD2B}.primary:active{background:#ADC51C;transform:translateY(2px)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #D8F238;outline-offset:3px}.primary[aria-disabled='true'],button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:transparent;color:inherit;border:2px solid currentColor}.progress{height:12px;background:#C9DAD6;border-radius:8px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--secondary);transition:width .45s cubic-bezier(.2,.8,.2,1)}.result{animation:result-in .45s cubic-bezier(.2,.8,.2,1) both}@keyframes result-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(max-width:899px){.container{width:min(calc(100% - 24px),var(--max))}.tool-card{padding:16px}body{font-size:16px;line-height:1.75}button,.button,input,select{min-height:48px}.result-grid{display:grid;grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress>i,.result{transition:none;animation:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "increase-image-file-bytes"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=LXGW+WenKai+Screen:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "产品",
+      "links": [
+        {
+          "label": "图片文件增大",
+          "href": "/"
+        },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "支持",
+      "links": [
+        {
+          "label": "联系支持",
+          "href": "/contact/"
+        },
+        {
+          "label": "取消与退款",
+          "href": "/refunds/"
+        }
+      ]
+    },
+    {
+      "title": "信任",
+      "links": [
+        {
+          "label": "隐私",
+          "href": "/privacy/"
+        },
+        {
+          "label": "条款",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站由站长独立运营。图片处理在你的设备上完成；结果是否被第三方表单接受，仍以该表单规则为准。"
+}

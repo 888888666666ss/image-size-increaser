@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# No crawling restrictions. Nothing on this site is private or gated.
-Sitemap: https://increaserimagesize.online/sitemap.xml
