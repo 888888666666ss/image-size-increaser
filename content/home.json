@@ -1,16 +1,16 @@
 {
-  "title": "图片文件增大｜按指定 KB 或 MB 核对并导出",
-  "description": "免费增大图片文件体积到指定 KB 或 MB，处理后核对实际字节、像素与目标区间。单张免登录，在浏览器内完成并导出。",
-  "h1": "按指定 KB 或 MB 增大图片文件体积",
-  "heroText": "选择一张 JPG、PNG 或 WebP，填写准确的目标大小或允许区间；工具会在浏览器内处理，并在下载前列出原图与结果的实际字节、像素和达标状态。单张免费、免登录，每张最多 50 MB，图片不会上传。",
+  "title": "Increase Image Size to Exact KB or MB",
+  "description": "Increase an image file to a specified KB or MB target, verify its actual bytes and dimensions, and download it free in your browser.",
+  "h1": "Increase Image Size to an Exact KB or MB",
+  "heroText": "Choose a JPG, PNG, or WebP, then enter an exact target, an allowed range, or a common preset. The tool works in your browser and shows actual bytes, dimensions, format, and pass status before download. Free for one image at a time, with no account and a 50 MB limit.",
   "ctas": [
     {
-      "label": "选择图片开始处理",
+      "label": "Choose an image",
       "href": "/",
       "primary": true
     },
     {
-      "label": "查看批量方案",
+      "label": "View planned batch tiers",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,207 +18,130 @@
   "sections": [
     {
       "id": "tool",
-      "title": "按条件处理并核对",
-      "body": "先选图片，再给出接收方要求的准确数值或上下限。结果区把原文件和导出文件并排核对，避免只看四舍五入后的 KB 就误判。",
+      "title": "Set the requirement, then verify",
+      "body": "Choose an image and enter the exact value or limits required by the destination. The result compares original and output bytes so rounded KB values cannot hide a missed boundary.",
       "steps": [
         {
-          "title": "读入原图",
-          "body": "工具识别文件格式、方向校正后的宽高和实际字节。浏览器的文件大小属性按字节返回数值，可参阅 [MDN 文件大小说明](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size)。"
+          "title": "Read the source",
+          "body": "The tool reads format, dimensions, and actual bytes. Browser file sizes are measured in bytes; see [MDN Blob size](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size)."
         },
         {
-          "title": "填写提交条件",
-          "body": "目标可以是一个准确值，也可以是包含上下限的闭区间。请照接收方文字填写，不要把像素尺寸当成文件体积。"
+          "title": "Enter the requirement",
+          "body": "Use an exact value, a closed minimum-to-maximum range, or a common preset. File size is not the same as pixel dimensions."
         },
         {
-          "title": "检查再导出",
-          "body": "处理完成后查看是否落入区间，同时比较像素与格式。确认符合自己的提交要求后，再保存结果并上传到目标表单。"
+          "title": "Verify before download",
+          "body": "Check pass status, dimensions, format, and exact bytes. Download only after the result matches your requirement."
         }
       ]
     },
     {
       "id": "size-and-units",
-      "title": "看懂大小与单位",
-      "body": "文件体积和画面宽高是两件事：前者描述数据量，后者描述像素。本站按十进制口径显示，1 KB＝1000 B，1 MB＝1000000 B。",
+      "title": "Understand file size and units",
+      "body": "File size measures data; width and height measure pixels. This tool uses decimal units: 1 KB = 1,000 bytes and 1 MB = 1,000,000 bytes.",
       "items": [
         {
-          "title": "以实际字节判定",
-          "body": "例如接收方要求 100 KB，判定基准是 100000 B；界面同时保留精确整数，方便确认边界。"
+          "title": "Judge by actual bytes",
+          "body": "If a destination requires 100 KB, the exact boundary is 100,000 bytes. The result keeps the full integer visible."
         },
         {
-          "title": "格式默认不变",
-          "body": "JPG、PNG 与 WebP 的存储结构不同。工具优先保留原格式和画面尺寸，不会为了凑数而暗中换格式、裁剪或去掉透明背景。"
+          "title": "Keep the source format",
+          "body": "JPG, PNG, and WebP store data differently. The tool keeps the original format and pixel dimensions; it does not crop or resize."
         },
         {
-          "title": "必要时重新编码",
-          "body": "原图大于上限时，可能需要在像素不变的前提下重新编码；这会影响画质或元数据，工具会先提示，再让你决定是否采用结果。"
+          "title": "When a smaller file is needed",
+          "body": "This tool only increases file size. If the source is already above a maximum, compress it before returning."
         }
       ]
     },
     {
       "id": "examples-and-limits",
-      "title": "提交前要知道的边界",
-      "body": "本站证明下载文件符合你填写的体积条件，但接收方仍可能检查格式、像素、元数据或重新处理文件。最终是否接收，以目标表单的规则和反馈为准。",
+      "title": "Know the submission boundaries",
+      "body": "The tool verifies the file-size condition you enter. A destination may also inspect format, pixels, metadata, or reprocess the upload.",
       "items": [
         {
-          "title": "准确值示例",
-          "body": "原文件为 74213 B，目标为 100 KB 时，结果应按 100000 B 核对，而不是只显示一个约数。"
+          "title": "Exact-size example",
+          "body": "For a 74,213-byte source and a 100 KB target, the output is checked against exactly 100,000 bytes."
         },
         {
-          "title": "区间示例",
-          "body": "要求 80 KB 至 120 KB 时，上下边界都计入合格范围；结果只需落在区间内，不必追到中间值。"
+          "title": "Range example",
+          "body": "For 80 KB to 120 KB, both boundaries pass. The output does not need to hit the midpoint."
         },
         {
-          "title": "透明图片",
-          "body": "PNG 或 WebP 可能带透明信息；WebP 容器也可保存元数据、色彩配置和动画，详见 [Google WebP 容器规范](https://developers.google.com/speed/webp/docs/riff_container)。"
+          "title": "Transparent images",
+          "body": "PNG and WebP may contain transparency. WebP can also store metadata and animation; see the [Google WebP specification](https://developers.google.com/speed/webp/docs/riff_container)."
         },
         {
-          "title": "批量任务",
-          "body": "免费入口先完成单张处理。反复整理报名、申请或资料图片时，可在 [价格页比较批量方案](/pricing/)；收费保留，但改为在设备上完成批量核对与打包。"
+          "title": "Batch work",
+          "body": "The free tool handles one image at a time. Future batch plans are on the [pricing page](/pricing/) as coming soon."
         }
       ],
       "table": {
-        "caption": "常用目标写法与精确换算",
+        "caption": "Common targets and decimal conversion",
         "columns": [
-          "目标写法",
-          "精确字节",
-          "适用判定"
+          "Target",
+          "Exact bytes",
+          "Use"
         ],
         "rows": [
           {
             "cells": [
               "50 KB",
-              "50000 B",
-              "准确值或区间边界"
-            ],
-            "status": "working",
-            "recordKey": "unit-50-kb",
-            "evidenceRefs": [
-              "ev_009"
-            ],
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Blob/size"
+              "50,000 B",
+              "Target or boundary"
+            ]
           },
           {
             "cells": [
               "100 KB",
-              "100000 B",
-              "准确值或区间边界"
-            ],
-            "status": "working",
-            "recordKey": "unit-100-kb",
-            "evidenceRefs": [
-              "ev_009"
-            ],
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Blob/size"
+              "100,000 B",
+              "Target or boundary"
+            ]
           },
           {
             "cells": [
               "1 MB",
-              "1000000 B",
-              "准确值或区间边界"
-            ],
-            "status": "working",
-            "recordKey": "unit-1-mb",
-            "evidenceRefs": [
-              "ev_009"
-            ],
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Blob/size"
+              "1,000,000 B",
+              "Target or boundary"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-06"
+        ]
       }
     },
     {
       "id": "start-now",
-      "title": "现在处理一张图片",
-      "body": "回到页面顶部，填写接收方给出的体积条件并核对导出结果。",
+      "title": "Increase an image now",
+      "body": "Return to the tool, enter the destination requirement, and verify the download.",
       "items": [
         {
-          "title": "开始处理",
-          "body": "选择图片后即可开始，无需先注册账户。"
+          "title": "Start free",
+          "body": "Choose an image without creating an account."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "增大文件体积会让图片更清晰吗？",
-      "answer": "不会必然变清晰。这个工具处理的是文件数据量，不是增加真实画面细节；如果你的任务是修复模糊或放大像素尺寸，应使用对应的图像编辑工具。"
+      "question": "Does a larger file make an image sharper?",
+      "answer": "Not necessarily. This tool increases file data, not visual detail or pixel dimensions."
     },
     {
-      "question": "为什么结果合格，上传后仍可能被拒绝？",
-      "answer": "目标网站可能还有像素、色彩、文件名或元数据规则，也可能在上传时重新处理图片。请同时检查它列出的全部条件；若结果看起来不对，可通过 [联系支持](/contact/) 提交原始条件、显示结果与预期结果。"
+      "question": "Why can a verified result still be rejected?",
+      "answer": "A destination may enforce pixel, color, filename, or metadata rules, or reprocess uploads."
     },
     {
-      "question": "手机和平板可以使用吗？",
-      "answer": "可以尝试，但大文件处理受设备内存和浏览器能力影响。若页面被系统回收或导出失败，请改用近期版本的桌面 Chrome 或 Edge，并关闭占用大量内存的页面。"
+      "question": "Can I use it on a phone or tablet?",
+      "answer": "Yes, although very large files depend on available device memory and browser limits."
     },
     {
-      "question": "付费后图片会传到服务器吗？",
-      "answer": "不会因为购买方案而改变处理位置。付费解锁批量核对、规格保存与打包能力；图片处理仍在你的设备上完成，具体权益与收费见 [价格页](/pricing/)。"
+      "question": "Are images uploaded?",
+      "answer": "No. The free tool processes the selected image in your browser."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://increaserimagesize.online/#webpage",
-        "url": "https://increaserimagesize.online/",
-        "name": "图片文件增大到指定 KB 或 MB"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://increaserimagesize.online/#app",
-        "name": "图片文件增大",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "支持近期浏览器的设备",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://increaserimagesize.online/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "增大文件体积会让图片更清晰吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不会必然变清晰。这个工具处理的是文件数据量，不是增加真实画面细节。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "为什么结果合格，上传后仍可能被拒绝？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "目标网站可能还有像素、色彩、文件名或元数据规则，也可能在上传时重新处理图片。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "手机和平板可以使用吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "可以尝试，但大文件处理受设备内存和浏览器能力影响。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "付费后图片会传到服务器吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不会因为购买方案而改变处理位置；图片处理仍在你的设备上完成。"
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Increase Image Size to an Exact KB or MB",
+    "url": "https://increaserimagesize.online/"
   }
 }

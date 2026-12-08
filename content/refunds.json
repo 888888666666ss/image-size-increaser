@@ -1,61 +1,56 @@
 {
-  "title": "图片文件增大取消与退款政策",
-  "description": "了解如何取消专业版或工作室版订阅、停止续费、提交退款申请，以及需要提供哪些付款信息。",
-  "h1": "取消与退款",
-  "heroText": "你可以取消付费订阅以停止下一次续费。退款申请会根据购买时展示的条件、实际使用情况和适用法律逐项核查。",
+  "title": "Cancellation and Refund Policy | Increase Image Size",
+  "description": "Cancellation and Refund Policy for the Increase Image Size tool.",
+  "h1": "Cancellation and Refund Policy",
+  "heroText": "The site currently launches as a free service. No subscription or checkout is available, so there is nothing to cancel or refund today.",
   "ctas": [
     {
-      "label": "联系支持处理账单",
-      "href": "/contact/",
+      "label": "Return to the image tool",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "cancel",
-      "title": "取消订阅",
-      "body": "请在下一次扣款前通过账户中的订阅管理入口取消。完成后，当前已付款周期内的方案访问会保留，到期后不再续费。",
+      "title": "Current free service",
+      "body": "The image tool requires no account, card, or recurring payment.",
       "items": [
         {
-          "title": "找不到订阅",
-          "body": "通过联系表单提供购买方案、付款日期、付款凭证上的交易识别信息，以及用于购买的地址；不要提供完整付款卡号码。"
+          "title": "No renewal",
+          "body": "The current service does not create a subscription or future charge."
         },
         {
-          "title": "核对状态",
-          "body": "取消后请保留确认记录。如仍发生新扣款，请把扣款日期与取消确认一并提交支持。"
+          "title": "Future plans",
+          "body": "Any future paid plan will show billing and cancellation terms before purchase."
         }
       ]
     },
     {
       "id": "refund-request",
-      "title": "申请退款",
-      "body": "通过[联系支持](/contact/)说明购买方案、付款日期、申请原因和相关故障经过。每笔申请会结合交付情况与法定消费者权利审查。",
+      "title": "Future refund requests",
+      "body": "If paid plans launch, requests will be reviewed against the purchase terms and applicable law.",
       "items": [
         {
-          "title": "重复或异常扣款",
-          "body": "请标明每笔扣款的日期与金额，便于核对是否重复；支持人员不会索取完整付款卡号码或密码。"
+          "title": "Duplicate or unusual charges",
+          "body": "Contact support with the date and amount, but never a full card number or password."
         },
         {
-          "title": "处理结果",
-          "body": "审核结果会通过你提交请求时提供的联系方式回复；获批款项退回原付款方式，到账时间由付款机构决定。"
+          "title": "Outcome",
+          "body": "Approved refunds would return to the original payment method."
         }
       ]
     },
     {
       "id": "before-purchase",
-      "title": "购买前确认",
-      "body": "购买前请在[价格页面查看方案差异](/pricing/)，并在托管结账页确认本次金额、计费周期和续费信息。"
+      "title": "Before a future purchase",
+      "body": "Review the [pricing page](/pricing/) if sales become available."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "取消与退款",
-    "mainEntityOfPage": "https://increaserimagesize.online/refunds/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "图片文件增大工具",
-      "url": "https://increaserimagesize.online/"
-    }
+    "@type": "WebPage",
+    "name": "Cancellation and Refund Policy",
+    "url": "https://increaserimagesize.online/refunds/"
   }
 }

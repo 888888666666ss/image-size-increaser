@@ -1,11 +1,11 @@
 {
-  "title": "图片文件增大使用条款",
-  "description": "阅读图片文件增大工具的使用条件、用户责任、付费订阅规则、禁止行为与服务边界。",
-  "h1": "使用条款",
-  "heroText": "使用本站即表示你同意这些条款。你应有权处理所选图片，并确保导出结果符合接收平台的提交要求和适用法律。",
+  "title": "Terms of Use | Increase Image Size",
+  "description": "Terms of Use for the Increase Image Size tool.",
+  "h1": "Terms of Use",
+  "heroText": "By using this site, you agree to these terms. You must have the right to process the selected image and remain responsible for meeting applicable rules and law.",
   "ctas": [
     {
-      "label": "返回图片处理工具",
+      "label": "Return to the image tool",
       "href": "/",
       "primary": true
     }
@@ -13,64 +13,59 @@
   "sections": [
     {
       "id": "permitted-use",
-      "title": "允许使用方式",
-      "body": "你可以使用工具调整自己有权处理的图片文件体积，并核对目标大小或允许区间。你仍需在提交前检查结果。",
+      "title": "Permitted use",
+      "body": "You may adjust images you have the right to process and verify an exact target or range.",
       "items": [
         {
-          "title": "你的责任",
-          "body": "你负责输入文件、目标数值、导出结果及其后续用途；本站不替代接收平台的最终验收。"
+          "title": "Your responsibility",
+          "body": "You are responsible for source files, target values, downloads, and later use."
         },
         {
-          "title": "禁止行为",
-          "body": "不得上传或处理违法、侵权、恶意内容，不得规避访问限制、干扰服务、批量探测漏洞或未经授权访问他人数据。"
+          "title": "Prohibited conduct",
+          "body": "Do not process unlawful, infringing, or malicious content; bypass limits; disrupt service; probe vulnerabilities; or access another person’s data."
         }
       ]
     },
     {
       "id": "paid-service",
-      "title": "付费服务",
-      "body": "付费方案的价格、周期和权益以[价格页面](/pricing/)及托管结账页在购买时显示的内容为准。订阅会按所选周期续费，直至取消。",
+      "title": "Future paid services",
+      "body": "Paid plans are not available yet. If launched, current prices and benefits will appear on the [pricing page](/pricing/) before purchase.",
       "items": [
         {
-          "title": "账户与付款",
-          "body": "你应提供准确的结账信息并保护账户访问。付款由结账服务商处理；不要通过支持表单发送完整付款卡号码。"
+          "title": "Accounts and payment",
+          "body": "No account or payment is required for the current free tool."
         },
         {
-          "title": "取消与退款",
-          "body": "取消影响未来续费，不撤销已完成的处理。退款申请按照[取消与退款政策](/refunds/)处理。"
+          "title": "Cancellation and refunds",
+          "body": "Rules for future paid services are in the [cancellation and refund policy](/refunds/)."
         }
       ]
     },
     {
       "id": "service-boundaries",
-      "title": "服务边界",
-      "body": "本站按现状提供服务，不保证每个接收平台都会接受导出文件，也不承诺服务始终无中断或完全无错误。",
+      "title": "Service boundaries",
+      "body": "The service is provided as available. We do not guarantee every destination will accept an output or that service will always be error-free.",
       "items": [
         {
-          "title": "合理变更",
-          "body": "为安全、合规或维护需要，功能可能调整；已经购买的周期按购买时展示的核心权益处理。"
+          "title": "Reasonable changes",
+          "body": "Features may change for security, compliance, or maintenance."
         },
         {
-          "title": "责任限制",
-          "body": "在适用法律允许的范围内，本站对间接损失、业务中断或因错误提交造成的后果不承担责任。"
+          "title": "Limitation of liability",
+          "body": "To the extent permitted by law, the site is not liable for indirect loss, interruption, or consequences of an incorrect submission."
         }
       ]
     },
     {
       "id": "operator-and-contact",
-      "title": "独立运营与联系",
-      "body": "本站是由其所有者运营的独立网站，不隶属于 Imagesizeincreaser.Net、Imagesizeincreaser.Com 或任何接收图片的平台。条款问题请通过[联系支持](/contact/)提交。"
+      "title": "Independent operation and contact",
+      "body": "This independent site is not affiliated with other image tools or upload destinations. Send questions through [contact support](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "使用条款",
-    "mainEntityOfPage": "https://increaserimagesize.online/terms/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "图片文件增大工具",
-      "url": "https://increaserimagesize.online/"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://increaserimagesize.online/terms/"
   }
 }
