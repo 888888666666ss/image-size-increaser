@@ -853,8 +853,12 @@
       "payment_platform"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
-    "ga4": "G-Q1QQN3TPY",
-    "clarity": "zpwm30h7hb"
+    "ga4": "G-Q1QQN3TPY2",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "increaserimagesize.online"
+    }
   }
 }
