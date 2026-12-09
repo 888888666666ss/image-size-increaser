@@ -49,12 +49,12 @@
       "contentKey": "pricing",
       "title": "Pricing | Increase Image Size",
       "description": "Compare free and planned image processing tiers.",
-      "index": false,
+      "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
       "role": "pricing",
       "routeArchetype": "pricing",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
@@ -847,11 +847,13 @@
   ],
   "footerNote": "Independently operated. Images are processed on your device; acceptance depends on the destination platform’s rules.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-Q1QQN3TPY2"
   }
 }

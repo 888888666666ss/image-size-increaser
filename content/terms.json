@@ -2,7 +2,7 @@
   "title": "Terms of Use | Increase Image Size",
   "description": "Terms of Use for the Increase Image Size tool.",
   "h1": "Terms of Use",
-  "heroText": "By using this site, you agree to these terms. You must have the right to process the selected image and remain responsible for meeting applicable rules and law.",
+  "heroText": "By using this site, you agree to these terms. You must have the right to process the selected image and remain responsible for meeting applicable rules and law. Stop using the service if you do not agree.",
   "ctas": [
     {
       "label": "Return to the image tool",
@@ -14,52 +14,52 @@
     {
       "id": "permitted-use",
       "title": "Permitted use",
-      "body": "You may adjust images you have the right to process and verify an exact target or range.",
+      "body": "You may adjust images you have the right to process and verify an exact target or range. You must also comply with the rules of any destination where you later submit the file.",
       "items": [
         {
           "title": "Your responsibility",
-          "body": "You are responsible for source files, target values, downloads, and later use."
+          "body": "You are responsible for source files, target values, downloads, later use, and keeping your own copy of any file you need. Check the output before relying on it."
         },
         {
           "title": "Prohibited conduct",
-          "body": "Do not process unlawful, infringing, or malicious content; bypass limits; disrupt service; probe vulnerabilities; or access another person’s data."
+          "body": "Do not process unlawful, infringing, or malicious content; bypass limits; disrupt service; probe vulnerabilities; automate abusive traffic; or access another person’s data. Do not use the service in a way that harms the site or other visitors."
         }
       ]
     },
     {
       "id": "paid-service",
       "title": "Future paid services",
-      "body": "Paid plans are not available yet. If launched, current prices and benefits will appear on the [pricing page](/pricing/) before purchase.",
+      "body": "Paid plans are not available yet. If launched, current prices and benefits will appear on the [pricing page](/pricing/) before purchase, together with the billing period and the features included.",
       "items": [
         {
           "title": "Accounts and payment",
-          "body": "No account or payment is required for the current free tool."
+          "body": "No account or payment is required for the current free tool. If accounts are introduced later, you will be responsible for keeping access credentials secure and for activity under your account."
         },
         {
           "title": "Cancellation and refunds",
-          "body": "Rules for future paid services are in the [cancellation and refund policy](/refunds/)."
+          "body": "Rules for future paid services are in the [cancellation and refund policy](/refunds/). Any hosted checkout will show the amount and billing terms before a purchase is completed."
         }
       ]
     },
     {
       "id": "service-boundaries",
       "title": "Service boundaries",
-      "body": "The service is provided as available. We do not guarantee every destination will accept an output or that service will always be error-free.",
+      "body": "The service is provided as available. We do not guarantee every destination will accept an output or that service will always be error-free, uninterrupted, or suitable for a particular submission.",
       "items": [
         {
           "title": "Reasonable changes",
-          "body": "Features may change for security, compliance, or maintenance."
+          "body": "Features may change for security, compliance, maintenance, or to improve the service. Material terms for any future paid service will be presented before purchase."
         },
         {
           "title": "Limitation of liability",
-          "body": "To the extent permitted by law, the site is not liable for indirect loss, interruption, or consequences of an incorrect submission."
+          "body": "To the extent permitted by law, the site is not liable for indirect loss, interruption, lost files, missed submissions, or consequences of an incorrect submission. Nothing in these terms excludes rights that cannot lawfully be excluded."
         }
       ]
     },
     {
       "id": "operator-and-contact",
       "title": "Independent operation and contact",
-      "body": "This independent site is not affiliated with other image tools or upload destinations. Send questions through [contact support](/contact/)."
+      "body": "This independent site is not affiliated with other image tools or upload destinations. Their names and requirements remain their own. Send questions about these terms or this service through [contact support](/contact/)."
     }
   ],
   "schema": {
