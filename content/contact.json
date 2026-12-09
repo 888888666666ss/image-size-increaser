@@ -2,44 +2,44 @@
   "title": "Contact Support | Increase Image Size",
   "description": "Contact support about image results, features, privacy, or deletion requests.",
   "h1": "Contact Support",
-  "heroText": "Use this form for help. For an unexpected result, include the source format, original size, target size, actual result, and what you expected.",
+  "heroText": "Use this form for help. For an unexpected result, include the source format, original size, target size, actual result, and what you expected. For a privacy or deletion request, describe only the information that needs attention.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-include",
       "title": "What to include",
-      "body": "Choose the closest topic and provide only what is needed. Never send a password, full card number, or other sensitive credential.",
+      "body": "Choose the closest topic and provide only what is needed to investigate it. Never send a password, full card number, security code, or other sensitive credential. A clear sequence of steps helps support reproduce a problem.",
       "items": [
         {
           "title": "Unexpected result",
-          "body": "Include the source format, original size, target KB or MB, actual output size, and expected result."
+          "body": "Include the source format, original size, target KB or MB, actual output size, and expected result. Say which step produced the unexpected result and whether the destination displayed an error."
         },
         {
           "title": "Missing capability",
-          "body": "Describe your use case, destination requirement, and the step the current flow cannot complete."
+          "body": "Describe your use case, destination requirement, and the step the current flow cannot complete. Include the required format, size condition, and device or browser when relevant."
         },
         {
           "title": "Future billing",
-          "body": "Paid plans are not available yet. For an unexpected charge claiming to be from this site, include only its date and amount."
+          "body": "Paid plans are not available yet. For an unexpected charge claiming to be from this site, include only its date, amount, and any non-sensitive reference. Review the [cancellation and refund policy](/refunds/) before sending a request."
         },
         {
           "title": "Privacy or deletion",
-          "body": "Describe the relevant data, request type, and only what is needed to identify it."
+          "body": "Describe the relevant data, request type, and only what is needed to identify it. Explain whether you want access, correction, or deletion, and review the [privacy policy](/privacy/) for how the site handles information."
         }
       ]
     },
     {
       "id": "support-boundaries",
       "title": "Support scope",
-      "body": "We can investigate this site’s tool and features, but cannot interpret another platform’s review or guarantee acceptance.",
+      "body": "We can investigate this site’s tool and features, but cannot interpret another platform’s review or guarantee acceptance. For another attempt, return to the [image size tool](/) and check that platform’s own requirements.",
       "items": [
         {
           "title": "Before sending",
-          "body": "Include the steps needed to reproduce the problem and the expected result."
+          "body": "Include the steps needed to reproduce the problem and the expected result. Confirm that the message contains enough input information to investigate without attaching confidential material."
         },
         {
           "title": "Replies",
-          "body": "The site operator reviews submitted messages and replies to the email entered in the form."
+          "body": "The site operator reviews submitted messages and replies to the email entered in the form. A complex result, privacy request, or claimed charge may require follow-up details before it can be resolved."
         }
       ]
     }

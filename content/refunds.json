@@ -2,7 +2,7 @@
   "title": "Cancellation and Refund Policy | Increase Image Size",
   "description": "Cancellation and Refund Policy for the Increase Image Size tool.",
   "h1": "Cancellation and Refund Policy",
-  "heroText": "The site currently launches as a free service. No subscription or checkout is available, so there is nothing to cancel or refund today.",
+  "heroText": "The site currently launches as a free service. No subscription or checkout is available, so there is nothing to cancel or refund today. This policy also explains how requests would work if paid plans launch later.",
   "ctas": [
     {
       "label": "Return to the image tool",
@@ -14,37 +14,37 @@
     {
       "id": "cancel",
       "title": "Current free service",
-      "body": "The image tool requires no account, card, or recurring payment.",
+      "body": "The image tool requires no account, card, or recurring payment. Using it today does not enroll you in a trial or create a billing agreement.",
       "items": [
         {
           "title": "No renewal",
-          "body": "The current service does not create a subscription or future charge."
+          "body": "The current service does not create a subscription or future charge. Closing the page or stopping use is all that is required."
         },
         {
           "title": "Future plans",
-          "body": "Any future paid plan will show billing and cancellation terms before purchase."
+          "body": "Any future paid plan will show its price, billing period, included features, renewal terms, and cancellation method before purchase. A visitor would choose that plan deliberately at checkout."
         }
       ]
     },
     {
       "id": "refund-request",
       "title": "Future refund requests",
-      "body": "If paid plans launch, requests will be reviewed against the purchase terms and applicable law.",
+      "body": "If paid plans launch, requests will be reviewed against the purchase terms, the service delivered, and applicable consumer law. Contact support promptly after noticing a billing problem.",
       "items": [
         {
           "title": "Duplicate or unusual charges",
-          "body": "Contact support with the date and amount, but never a full card number or password."
+          "body": "Contact support with the plan, payment date, amount, reason for the request, and relevant problem details, but never a full card number or password. Listing each date and amount helps identify a duplicate charge."
         },
         {
           "title": "Outcome",
-          "body": "Approved refunds would return to the original payment method."
+          "body": "The review outcome would be sent using the contact details supplied with the request. Approved refunds would return to the original payment method, and the payment provider would determine when funds arrive."
         }
       ]
     },
     {
       "id": "before-purchase",
       "title": "Before a future purchase",
-      "body": "Review the [pricing page](/pricing/) if sales become available."
+      "body": "Review the [pricing page](/pricing/) if sales become available. Before completing a hosted checkout, confirm the amount due now, billing period, included features, renewal information, and cancellation terms."
     }
   ],
   "schema": {

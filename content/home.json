@@ -2,7 +2,7 @@
   "title": "Increase Image Size to Exact KB or MB",
   "description": "Increase an image file to a specified KB or MB target, verify its actual bytes and dimensions, and download it free in your browser.",
   "h1": "Increase Image Size to an Exact KB or MB",
-  "heroText": "Choose a JPG, PNG, or WebP, then enter an exact target, an allowed range, or a common preset. The tool works in your browser and shows actual bytes, dimensions, format, and pass status before download. Free for one image at a time, with no account and a 50 MB limit.",
+  "heroText": "Choose a JPG, PNG, or WebP, then enter an exact target, an allowed range, or a common preset. The tool works in your browser and shows actual bytes, dimensions, format, and pass status before download. Free for one image at a time, with no account and a 50 MB limit. Your image stays on your device rather than being uploaded.",
   "ctas": [
     {
       "label": "Choose an image",
@@ -19,57 +19,57 @@
     {
       "id": "tool",
       "title": "Set the requirement, then verify",
-      "body": "Choose an image and enter the exact value or limits required by the destination. The result compares original and output bytes so rounded KB values cannot hide a missed boundary.",
+      "body": "Choose an image and enter the exact value or limits required by the destination. The result compares original and output bytes so rounded KB values cannot hide a missed boundary. It places the source and exported file details together, making the final check easier before you submit the download elsewhere.",
       "steps": [
         {
           "title": "Read the source",
-          "body": "The tool reads format, dimensions, and actual bytes. Browser file sizes are measured in bytes; see [MDN Blob size](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size)."
+          "body": "The tool reads format, orientation-corrected dimensions, and actual bytes. Browser file sizes are measured in bytes; see [MDN Blob size](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size)."
         },
         {
           "title": "Enter the requirement",
-          "body": "Use an exact value, a closed minimum-to-maximum range, or a common preset. File size is not the same as pixel dimensions."
+          "body": "Use an exact value, a closed minimum-to-maximum range, or a common preset. Follow the destination’s written requirement, and remember that file size is not the same as pixel dimensions."
         },
         {
           "title": "Verify before download",
-          "body": "Check pass status, dimensions, format, and exact bytes. Download only after the result matches your requirement."
+          "body": "Check pass status, dimensions, format, and exact bytes. Download only after the result matches your requirement, then use that saved file in the destination form."
         }
       ]
     },
     {
       "id": "size-and-units",
       "title": "Understand file size and units",
-      "body": "File size measures data; width and height measure pixels. This tool uses decimal units: 1 KB = 1,000 bytes and 1 MB = 1,000,000 bytes.",
+      "body": "File size measures data; width and height measure pixels. This tool uses decimal units: 1 KB = 1,000 bytes and 1 MB = 1,000,000 bytes. Keeping those measures separate prevents a pixel requirement from being mistaken for a file-size requirement.",
       "items": [
         {
           "title": "Judge by actual bytes",
-          "body": "If a destination requires 100 KB, the exact boundary is 100,000 bytes. The result keeps the full integer visible."
+          "body": "If a destination requires 100 KB, the exact boundary is 100,000 bytes. The result keeps the full integer visible so you can check a boundary without relying on a rounded display."
         },
         {
           "title": "Keep the source format",
-          "body": "JPG, PNG, and WebP store data differently. The tool keeps the original format and pixel dimensions; it does not crop or resize."
+          "body": "JPG, PNG, and WebP store data differently. The tool keeps the original format and pixel dimensions; it does not crop, resize, silently change format, or remove a transparent background."
         },
         {
           "title": "When a smaller file is needed",
-          "body": "This tool only increases file size. If the source is already above a maximum, compress it before returning."
+          "body": "This tool only increases file size. If the source is already above a maximum, compress it before returning. Re-encoding can affect quality or metadata, so review any compressed source before using it here."
         }
       ]
     },
     {
       "id": "examples-and-limits",
       "title": "Know the submission boundaries",
-      "body": "The tool verifies the file-size condition you enter. A destination may also inspect format, pixels, metadata, or reprocess the upload.",
+      "body": "The tool verifies the file-size condition you enter. A destination may also inspect format, pixels, metadata, or reprocess the upload. Final acceptance therefore depends on that destination’s own rules and feedback.",
       "items": [
         {
           "title": "Exact-size example",
-          "body": "For a 74,213-byte source and a 100 KB target, the output is checked against exactly 100,000 bytes."
+          "body": "For a 74,213-byte source and a 100 KB target, the output is checked against exactly 100,000 bytes instead of only showing an approximate rounded value."
         },
         {
           "title": "Range example",
-          "body": "For 80 KB to 120 KB, both boundaries pass. The output does not need to hit the midpoint."
+          "body": "For 80 KB to 120 KB, both boundaries pass. The output only needs to fall inside the closed range; it does not need to hit the midpoint."
         },
         {
           "title": "Transparent images",
-          "body": "PNG and WebP may contain transparency. WebP can also store metadata and animation; see the [Google WebP specification](https://developers.google.com/speed/webp/docs/riff_container)."
+          "body": "PNG and WebP may contain transparency. WebP can also store metadata, color profiles, and animation; see the [Google WebP specification](https://developers.google.com/speed/webp/docs/riff_container)."
         },
         {
           "title": "Batch work",
@@ -111,7 +111,7 @@
     {
       "id": "start-now",
       "title": "Increase an image now",
-      "body": "Return to the tool, enter the destination requirement, and verify the download.",
+      "body": "Return to the tool, enter the destination requirement, and verify the download. Compare the exact output bytes with the requirement before submitting the file.",
       "items": [
         {
           "title": "Start free",
@@ -123,19 +123,19 @@
   "faq": [
     {
       "question": "Does a larger file make an image sharper?",
-      "answer": "Not necessarily. This tool increases file data, not visual detail or pixel dimensions."
+      "answer": "Not necessarily. This tool increases file data, not visual detail or pixel dimensions. If the job is to repair blur or enlarge pixel dimensions, use an image editor made for that task."
     },
     {
       "question": "Why can a verified result still be rejected?",
-      "answer": "A destination may enforce pixel, color, filename, or metadata rules, or reprocess uploads."
+      "answer": "A destination may enforce pixel, color, filename, or metadata rules, or reprocess uploads. Check its own instructions and the feedback it gives after submission."
     },
     {
       "question": "Can I use it on a phone or tablet?",
-      "answer": "Yes, although very large files depend on available device memory and browser limits."
+      "answer": "Yes, although very large files depend on available device memory and browser limits. Keep the tab open while the image is being processed."
     },
     {
       "question": "Are images uploaded?",
-      "answer": "No. The free tool processes the selected image in your browser."
+      "answer": "No. The free tool processes the selected image in your browser, and choosing a future plan would not by itself change where image processing happens."
     }
   ],
   "schema": {

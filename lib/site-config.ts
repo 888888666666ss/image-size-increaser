@@ -199,6 +199,11 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Public measurement identifiers only; scripts render site-wide when configured. */
+  analyticsTags?: {
+    ga4?: string | null;
+    clarity?: string | null;
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
@@ -219,14 +224,9 @@ export function findRoute(path: string): Route | undefined {
 }
 
 export function siteOrigin(): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured) {
-    try {
-      return new URL(configured).origin;
-    } catch {
-      // Fall through to the contract domain when the build-time override is invalid.
-    }
-  }
+  // SEO identity is the owner's canonical domain in every build, including the
+  // preview candidate. Runtime routing still uses NEXT_PUBLIC_SITE_URL in the
+  // Worker, but a preview host must never leak into canonical/search metadata.
   return `https://${siteConfig.domain}`;
 }
 
