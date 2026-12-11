@@ -846,6 +846,8 @@
     }
   ],
   "footerNote": "Independently operated. Images are processed on your device; acceptance depends on the destination platform’s rules.",
+  "attribution": false,
+  "contactEmail": "hello@increaserimagesize.online",
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
@@ -853,7 +855,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-Q1QQN3TPY2",
     "plausible": {
