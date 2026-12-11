@@ -857,6 +857,7 @@
   },
   "analyticsTags": {
     "ga4": "G-Q1QQN3TPY2",
+    "cloudflare": "9cd52e4e8d4d4187ada09b54c7230f5c",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "increaserimagesize.online"
