@@ -124,6 +124,22 @@ const plans = [
 
 async function apiResponse(request, env, url) {
   const path = url.pathname;
+  if (path === "/api/_site/events" && request.method === "POST") {
+    if (!env.DB) return json({ stored: false, error: "storage_unavailable" }, 503);
+    let body;
+    try { body = await request.json(); } catch { return json({ stored: false, error: "invalid_json" }, 400); }
+    const name = String(body?.name ?? "");
+    const eventPath = String(body?.path ?? "");
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name) || !eventPath.startsWith("/") || eventPath.length > 2048) {
+      return json({ stored: false, error: "invalid_event" }, 400);
+    }
+    const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+    const id = `evt_${Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("")}`;
+    const occurredAt = new Date().toISOString();
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, name, eventPath, JSON.stringify(props), occurredAt).run();
+    return json({ stored: true, id }, 201);
+  }
   if (path === "/api/auth/config" && request.method === "GET") return json({ connected: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), provider: "google" });
   if (path === "/api/auth/me" && request.method === "GET") return json({ authenticated: false, user: null, plan: "free" });
   if (path === "/api/auth/logout" && request.method === "POST") return json({ ok: true }, 200, { "Set-Cookie": "shipsite_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0" });

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type Result = { url:string; blob:Blob; name:string; width:number; height:number; mime:string; sourceBytes:number; targetText:string };
 type Mode = "exact" | "range" | "preset";
@@ -99,6 +100,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
     }
     setFile(selected);
     setResult(null);
+    track("condition_submitted", { target_type: kind, unit: activeUnit });
     setBusy(true);
     setError("");
     setProgress(25);
