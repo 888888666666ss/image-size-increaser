@@ -102,6 +102,29 @@
       "lastModified": "2026-12-14"
     },
     {
+      "path": "/increase-image-size-without-changing-dimensions/",
+      "contentKey": "increase-image-size-without-changing-dimensions",
+      "title": "Increase Image Size in KB Without Changing Dimensions",
+      "description": "Increase image file size in KB without changing pixel dimensions, then verify the output bytes, width, height, format, and pass status.",
+      "index": true,
+      "canonical": "/increase-image-size-without-changing-dimensions/",
+      "navLabel": "Keep dimensions guide",
+      "role": "article",
+      "routeArchetype": "article",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-without-changing-dimensions/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": ["ready"],
+      "requiredActions": ["navigate_document", "return_to_product"],
+      "copyContractRef": "owner-request:orq_r14k09sr4c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy | Increase Image Size",
@@ -847,6 +870,10 @@
         {
           "label": "100 KB guide",
           "href": "/increase-image-size-to-100-kb/"
+        },
+        {
+          "label": "Keep dimensions guide",
+          "href": "/increase-image-size-without-changing-dimensions/"
         }
       ]
     },
