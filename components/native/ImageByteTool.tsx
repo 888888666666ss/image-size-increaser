@@ -101,6 +101,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
     setFile(selected);
     setResult(null);
     track("condition_submitted", { target_type: kind, unit: activeUnit });
+    track("used_tool", { target_type: kind, unit: activeUnit });
     setBusy(true);
     setError("");
     setProgress(25);

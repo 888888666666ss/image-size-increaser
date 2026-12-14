@@ -1,0 +1,65 @@
+{
+  "title": "Increase Image Size to 100 KB | Increase Image Size",
+  "description": "Increase an image to exactly 100 KB, verify the exact byte count, and understand when a form means exact, at least, or no more than 100 KB.",
+  "h1": "Increase an image to exactly 100 KB",
+  "heroText": "If a form asks for a 100 KB image, check whether it means exactly 100 KB, at least 100 KB, or no more than 100 KB. For an exact decimal target, 100 KB is 100,000 bytes. A maximum of 100 KB allows a smaller file.",
+  "ctas": [
+    {
+      "label": "Open the image size tool",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Increase an image to 100 KB",
+      "body": "Open the [image size tool](/#tool) and choose a JPG, PNG, or WebP.",
+      "steps": [
+        {
+          "title": "Choose the requirement",
+          "body": "Choose Exact and set 100 KB, or use the destination’s permitted range."
+        },
+        {
+          "title": "Run the tool",
+          "body": "The tool keeps the pixel dimensions and increases the file data to meet the selected byte requirement."
+        },
+        {
+          "title": "Verify before downloading",
+          "body": "Check the actual byte count, dimensions, format, and pass status before downloading."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Exact 100 KB example",
+      "body": "For a 74,213-byte source and an exact 100 KB target, check that the output reads 100,000 bytes. If the destination says “no more than 100 KB,” a smaller file may already pass and does not need to be increased."
+    },
+    {
+      "id": "meaning",
+      "title": "Exact, minimum, and maximum are different",
+      "body": "“Exactly 100 KB” means 100,000 bytes in decimal units. “At least 100 KB” allows 100,000 bytes or more. “No more than 100 KB” allows any file at or below 100,000 bytes. Follow the destination’s wording rather than assuming every 100 KB request is exact."
+    },
+    {
+      "id": "use-tool",
+      "title": "Ready to make the file?",
+      "body": "Go to the [image size tool](/#tool), choose Exact, enter 100, select KB, and verify the result before downloading."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is 100 KB exactly 100,000 bytes?",
+      "answer": "Yes. This tool uses decimal units, so an exact 100 KB target is 100,000 bytes."
+    },
+    {
+      "question": "Does a 100 KB maximum require exactly 100 KB?",
+      "answer": "No. A maximum allows any valid file at or below 100,000 bytes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Increase an image to exactly 100 KB",
+    "url": "https://increaserimagesize.online/increase-image-size-to-100-kb/"
+  }
+}

@@ -74,6 +74,34 @@
       "lastModified": "2026-12-07"
     },
     {
+      "path": "/increase-image-size-to-100-kb/",
+      "contentKey": "increase-image-size-to-100-kb",
+      "title": "Increase Image Size to 100 KB | Increase Image Size",
+      "description": "Increase an image to exactly 100 KB and verify its actual byte count, dimensions, format, and pass status.",
+      "index": true,
+      "canonical": "/increase-image-size-to-100-kb/",
+      "navLabel": "100 KB guide",
+      "role": "article",
+      "routeArchetype": "article",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-to-100-kb/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "owner-request:orq_r5cbj8nr7e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy | Increase Image Size",
@@ -815,6 +843,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "100 KB guide",
+          "href": "/increase-image-size-to-100-kb/"
         }
       ]
     },

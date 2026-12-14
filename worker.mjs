@@ -140,6 +140,11 @@ async function apiResponse(request, env, url) {
       .bind(id, name, eventPath, JSON.stringify(props), occurredAt).run();
     return json({ stored: true, id }, 201);
   }
+  if (path === "/api/_site/recent-results" && request.method === "GET") {
+    if (!env.DB) return json({ count: 0, windowDays: 7 });
+    const row = await env.DB.prepare("SELECT COUNT(*) AS count FROM shipsite_events WHERE name = ? AND occurred_at >= datetime('now', '-7 days')").bind("task_complete").first();
+    return json({ count: Number(row?.count ?? 0), windowDays: 7 }, 200, { "Cache-Control": "public, max-age=300" });
+  }
   if (path === "/api/auth/config" && request.method === "GET") return json({ connected: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), provider: "google" });
   if (path === "/api/auth/me" && request.method === "GET") return json({ authenticated: false, user: null, plan: "free" });
   if (path === "/api/auth/logout" && request.method === "POST") return json({ ok: true }, 200, { "Set-Cookie": "shipsite_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0" });
