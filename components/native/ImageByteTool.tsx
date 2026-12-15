@@ -143,7 +143,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
         </div>
       </div>
     </div>
-    {file ? <button data-jtbd-action data-tool-action="submit" data-tool-primary className="primary tool-run" type="button" aria-disabled={busy} onClick={run}>{busy ? t.processing : t.start}</button> : <p className="tool-prompt" role="status">{t.waitingFile}</p>}
+    {file ? <button data-jtbd-action data-tool-action="submit" data-tool-primary className="primary tool-run" type="button" aria-disabled={busy} onClick={run}>{busy ? t.processing : t.start}</button> : <><button data-jtbd-action data-tool-primary className="primary tool-run" type="button" onClick={() => input.current?.click()}>{t.chooseImage}</button><p className="tool-prompt" role="status">{t.waitingFile}</p></>}
     <p className="tool-note">{t.localNote}</p>
     {error && <p className="error" data-tool-output role="alert">{error}</p>}
     {busy && <div className="working"><p>{t.processing}</p><div className="progress" role="progressbar" aria-label={t.progress} aria-valuenow={progress}><i style={{ width:`${progress}%` }}/></div></div>}
