@@ -61,7 +61,7 @@
       "items": [
         {
           "title": "Exact-size example",
-          "body": "For a 74,213-byte source and a 100 KB target, the output is checked against exactly 100,000 bytes instead of only showing an approximate rounded value."
+          "body": "For a 74,213-byte source and a 100 KB target, the output is checked against exactly 100,000 bytes instead of only showing an approximate rounded value. Learn how to [increase image size in KB without changing dimensions](/increase-image-size-without-changing-dimensions/)."
         },
         {
           "title": "Range example",
