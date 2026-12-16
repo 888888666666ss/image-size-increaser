@@ -132,7 +132,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
   }
 
   const state = error ? "error" : result ? "success" : busy ? "processing" : file ? "ready" : "empty";
-  return <section id="tool" className="tool-card" data-capability="increase-image-file-bytes" data-operation="tool-spec" data-state={state}>
+  return <section id="tool" className="tool-card" data-capability="increase-image-file-bytes" data-operation="tool-spec" data-state={state} data-shipsite-manual-tasks>
     <div className="tool-grid">
       <label className="upload-zone"><span>{file ? t.replaceImage : t.chooseImage}</span><small>{file ? `${file.name} · ${file.size} B` : t.fileHint}</small><input ref={input} id="source" name="source" data-tool-input="source" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => pick(event.target.files?.[0])}/></label>
       <div className="target-panel">
