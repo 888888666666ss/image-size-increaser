@@ -102,6 +102,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
     setResult(null);
     track("condition_submitted", { target_type: kind, unit: activeUnit });
     track("used_tool", { target_type: kind, unit: activeUnit });
+    track("task_start", { capability: "increase-image-file-bytes", target_type: kind, unit: activeUnit });
     setBusy(true);
     setError("");
     setProgress(25);
@@ -121,6 +122,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
       const url = URL.createObjectURL(blob);
       if (result) URL.revokeObjectURL(result.url);
       setResult({ url, blob, name, width:dimensions.width, height:dimensions.height, mime:selected.type, sourceBytes:selected.size, targetText:kind === "range" ? `${low} B to ${high} B` : `${low} B` });
+      track("task_complete", { capability: "increase-image-file-bytes", target_type: kind, unit: activeUnit });
       setProgress(100);
     } catch {
       setError(t.invalidImage);
