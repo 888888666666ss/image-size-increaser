@@ -43,7 +43,7 @@
     {
       "id": "use-tool",
       "title": "Ready to make the file?",
-      "body": "Go to the [image size tool](/#tool), choose Exact, enter 100, select KB, and verify the result before downloading. If you need to preserve the source width and height for another target, follow the [guide to increasing image size in KB without changing dimensions](/increase-image-size-without-changing-dimensions/)."
+      "body": "Go to the [image size tool](/#tool), choose Exact, enter 100, select KB, and verify the result before downloading. If you need to preserve the source width and height for another target, choose [50 KB](/increase-image-size-to-50-kb/) or [200 KB](/increase-image-size-to-200-kb/) as a starting point, or follow the [guide to increasing image size in KB without changing dimensions](/increase-image-size-without-changing-dimensions/)."
     }
   ],
   "faq": [

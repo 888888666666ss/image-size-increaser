@@ -1,0 +1,33 @@
+{
+  "title": "Increase Image Size to 200 KB Online",
+  "description": "Increase a JPG, PNG, or WebP image to 200 KB without changing pixel dimensions. Check the exact byte count before downloading.",
+  "h1": "Increase Image Size to 200 KB",
+  "heroText": "Set a smaller image to exactly 200 KB (200,000 bytes). The file is processed in your browser; its pixel width and height stay the same.",
+  "sections": [
+    {
+      "id": "example",
+      "title": "Example: a 132 KB scanned image",
+      "body": "A legible 1200 × 1600 JPG is about 132 KB and a form explicitly requires 200 KB. Choose the file, leave the target at 200 KB, and check for 200,000 bytes and 1200 × 1600. More bytes do not make a blurred scan readable. Rescan if the original text is unclear."
+    },
+    {
+      "id": "range",
+      "title": "What if the form accepts 100 to 200 KB?",
+      "body": "A 132 KB source already fits those limits if its format and dimensions are right. Keep the original. If the form also sets other requirements, such as JPG only, changing file size does not override them. “Up to 200 KB” is a limit, not a target."
+    },
+    {
+      "id": "other-targets",
+      "title": "Other file size targets",
+      "body": "Choose [exactly 100 KB](/increase-image-size-to-100-kb/), [increase an image to 50 KB](/increase-image-size-to-50-kb/), or use the [custom image size tool](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many bytes is 200 KB?",
+      "answer": "This tool uses decimal units: 200 KB is 200,000 bytes. Follow any explicit byte count provided by the upload form."
+    },
+    {
+      "question": "Can I use this to reduce a file to 200 KB?",
+      "answer": "No. This is a file size increaser. If the original exceeds the limit, choose a smaller source or use a compressor."
+    }
+  ]
+}

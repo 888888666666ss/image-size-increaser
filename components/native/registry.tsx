@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import GuidePage from "./GuidePage";
+import SizeTargetPage from "./SizeTargetPage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
@@ -24,6 +25,8 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/increase-image-size-to-50-kb/": SizeTargetPage,
+  "/increase-image-size-to-200-kb/": SizeTargetPage,
   "/increase-image-size-to-100-kb/": GuidePage,
   "/increase-image-size-without-changing-dimensions/": GuidePage,
   "/contact/": ContactPage,

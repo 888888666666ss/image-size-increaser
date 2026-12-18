@@ -125,6 +125,70 @@
       "lastModified": "2026-12-14"
     },
     {
+      "path": "/increase-image-size-to-50-kb/",
+      "contentKey": "increase-image-size-to-50-kb",
+      "title": "Increase Image Size to 50 KB Online",
+      "description": "Increase a JPG, PNG, or WebP image to 50 KB without changing pixel dimensions. Check the exact byte count before downloading.",
+      "index": true,
+      "canonical": "/increase-image-size-to-50-kb/",
+      "navLabel": "50 KB tool",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-to-50-kb/",
+      "coverageMode": "direct_screen",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "start_or_confirm_processing",
+        "download",
+        "replace_or_reset"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/increase-image-size-to-200-kb/",
+      "contentKey": "increase-image-size-to-200-kb",
+      "title": "Increase Image Size to 200 KB Online",
+      "description": "Increase a JPG, PNG, or WebP image to 200 KB without changing pixel dimensions. Check the exact byte count before downloading.",
+      "index": true,
+      "canonical": "/increase-image-size-to-200-kb/",
+      "navLabel": "200 KB tool",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-to-200-kb/",
+      "coverageMode": "direct_screen",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "start_or_confirm_processing",
+        "download",
+        "replace_or_reset"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy | Increase Image Size",

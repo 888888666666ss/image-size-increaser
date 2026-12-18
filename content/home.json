@@ -17,7 +17,12 @@
   ],
   "sections": [
     {
-      "id": "tool",
+      "id": "popular-targets",
+      "title": "Popular file size targets",
+      "body": "Open a tool with [50 KB](/increase-image-size-to-50-kb/) or [200 KB](/increase-image-size-to-200-kb/) already selected, or follow the [100 KB guide](/increase-image-size-to-100-kb/)."
+    },
+    {
+      "id": "how-it-works",
       "title": "Set the requirement, then verify",
       "body": "Choose an image and enter the exact value or limits required by the destination. The result compares original and output bytes so rounded KB values cannot hide a missed boundary. It places the source and exported file details together, making the final check easier before you submit the download elsewhere.",
       "steps": [
