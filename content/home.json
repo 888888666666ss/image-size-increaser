@@ -38,7 +38,7 @@
     {
       "id": "size-and-units",
       "title": "Understand file size and units",
-      "body": "File size measures data; width and height measure pixels. This tool uses decimal units: 1 KB = 1,000 bytes and 1 MB = 1,000,000 bytes. Keeping those measures separate prevents a pixel requirement from being mistaken for a file-size requirement.",
+      "body": "File size measures data; width and height measure pixels. The tool reports file size in the decimal units defined beside its controls. Keeping those measures separate prevents a pixel requirement from being mistaken for a file-size requirement.",
       "items": [
         {
           "title": "Judge by actual bytes",
