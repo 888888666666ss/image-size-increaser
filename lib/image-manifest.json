@@ -1,1 +1,18 @@
-{}
+{
+  "/images/byte-field-background.png": {
+    "width": 96,
+    "height": 96,
+    "variants": [
+      {
+        "src": "/images/derived/byte-field-background.w96.avif",
+        "width": 96,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/byte-field-background.w96.webp",
+        "width": 96,
+        "format": "webp"
+      }
+    ]
+  }
+}
