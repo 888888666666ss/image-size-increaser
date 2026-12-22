@@ -10,18 +10,25 @@ const allowed = ["image/jpeg", "image/png", "image/webp"];
 const fmt = (mime:string) => mime === "image/jpeg" ? "JPG" : mime === "image/png" ? "PNG" : "WebP";
 const presetValues = [100, 250, 500, 1000];
 
-export function ImageByteTool({ t }:{ t:UiStrings }) {
+type Unit = "KB" | "MB";
+type InitialTarget = { mode?: Mode; value?: number; unit?: Unit };
+
+export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?:InitialTarget }) {
+  const initialMode = initialTarget?.mode ?? "exact";
+  const initialValue = String(initialTarget?.value ?? 100);
+  const initialUnit = initialTarget?.unit ?? "KB";
+  const initialMax = String(Math.max((initialTarget?.value ?? 100) + 1, Math.ceil((initialTarget?.value ?? 100) * 1.2)));
   const input = useRef<HTMLInputElement>(null);
   const selectedFile = useRef<File | null>(null);
-  const targetValue = useRef("100");
-  const targetMax = useRef("120");
-  const targetUnit = useRef("KB");
+  const targetValue = useRef(initialValue);
+  const targetMax = useRef(initialMax);
+  const targetUnit = useRef<Unit>(initialUnit);
   const [file, setFile] = useState<File | null>(null);
-  const [kind, setKind] = useState<Mode>("exact");
-  const [value, setValue] = useState("100");
-  const [max, setMax] = useState("120");
+  const [kind, setKind] = useState<Mode>(initialMode);
+  const [value, setValue] = useState(initialValue);
+  const [max, setMax] = useState(initialMax);
   const [preset, setPreset] = useState("500");
-  const [unit, setUnit] = useState("KB");
+  const [unit, setUnit] = useState(initialUnit);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -29,7 +36,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
 
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
 
-  function setTarget(nextValue:string, nextMax:string, nextUnit:string) {
+  function setTarget(nextValue:string, nextMax:string, nextUnit:Unit) {
     targetValue.current = nextValue;
     targetMax.current = nextMax;
     targetUnit.current = nextUnit;
@@ -141,7 +148,7 @@ export function ImageByteTool({ t }:{ t:UiStrings }) {
           {kind !== "preset" && <label>{kind === "range" ? t.lowerLimit : t.targetSize}<input data-tool-input="target-value" type="number" min="0.001" value={value} onChange={event => { targetValue.current = event.target.value; setValue(event.target.value); }}/></label>}
           <label className={kind === "range" ? "" : "range-reference"}>{kind === "range" ? t.upperLimit : `${t.upperLimit} (${t.range.toLowerCase()})`}<input data-tool-input="range-max" type="number" value={max} onChange={event => { targetMax.current = event.target.value; setMax(event.target.value); }}/></label>
           {kind === "preset" && <label>{t.presetSize}<select data-tool-input="preset-value" value={preset} onChange={event => setPreset(event.target.value)}>{presetValues.map(number => <option key={number} value={number}>{number >= 1000 ? `${number / 1000} MB` : `${number} KB`}</option>)}</select></label>}
-          {kind !== "preset" && <label>{t.unit}<select data-tool-input="unit" value={unit} onChange={event => { targetUnit.current = event.target.value; setUnit(event.target.value); }}><option>KB</option><option>MB</option></select></label>}
+          {kind !== "preset" && <label>{t.unit}<select data-tool-input="unit" value={unit} onChange={event => { const nextUnit: Unit = event.target.value === "MB" ? "MB" : "KB"; targetUnit.current = nextUnit; setUnit(nextUnit); }}><option>KB</option><option>MB</option></select></label>}
         </div>
       </div>
     </div>
