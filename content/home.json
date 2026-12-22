@@ -2,7 +2,7 @@
   "title": "Increase Image Size to Exact KB or MB",
   "description": "Increase an image file to a specified KB or MB target, verify its actual bytes and dimensions, and download it free in your browser.",
   "h1": "Increase Image Size to an Exact KB or MB",
-  "heroText": "Choose a JPG, PNG, or WebP, then enter an exact target, an allowed range, or a common preset. The tool works in your browser and shows actual bytes, dimensions, format, and pass status before download. Free for one image at a time, with no account and a 50 MB limit. Your image stays on your device rather than being uploaded.",
+  "heroText": "Choose a JPG, PNG, or WebP, then enter an exact target, an allowed range, or a common preset. Before download, the result shows whether the output meets your requirement.",
   "ctas": [
     {
       "label": "Choose an image",
@@ -107,17 +107,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "start-now",
-      "title": "Increase an image now",
-      "body": "Return to the tool, enter the destination requirement, and verify the download. Compare the exact output bytes with the requirement before submitting the file.",
-      "items": [
-        {
-          "title": "Start free",
-          "body": "Choose an image without creating an account."
-        }
-      ]
     }
   ],
   "faq": [
