@@ -23,6 +23,8 @@ const setup=()=>{
  const env=envFor();let user="user-a",nonce="",fetches=[],lastCheckout=null;
  const fetcher=async(url,opts={})=>{
   fetches.push(String(url));
+  // Match the older Cloudflare Worker runtime: redirect:"error" is not supported.
+  assert.equal(opts.redirect,"manual");
   if(String(url)==="https://oauth2.googleapis.com/token"){
    const body=new URLSearchParams(opts.body);assert.equal(body.get("grant_type"),"authorization_code");assert.equal(body.get("redirect_uri"),origin+"/api/auth/google/callback");assert.ok(body.get("code_verifier").length>=43);
    const h=Buffer.from(JSON.stringify({alg:"RS256",kid:"fixture"})).toString("base64url");
@@ -149,4 +151,30 @@ test("registered provider test callback can verify without either private key or
  assert.equal((await s.webEvent("subscription.activated","sample",{ref:"sample-ref"})).status,200);
  assert.equal((await s.webEvent("subscription.activated","sample",{ref:"sample-ref",alterSignature:true})).status,401);
  assert.equal(s.env.BILLING_DB.db.prepare("SELECT COUNT(*) AS n FROM billing_events").get().n,0);
+});
+
+test("OAuth token transport rejects redirects without forwarding client credentials",async()=>{
+ const env=envFor();
+ let attempts=0;
+ const fetcher=async(url,opts)=>{
+  attempts++; assert.equal(String(url),"https://oauth2.googleapis.com/token");
+  assert.equal(opts.redirect,"manual"); assert.equal(typeof opts.body,"string");
+  return new Response(null,{status:302,headers:{Location:"https://example.invalid/never-send-secret"}});
+ };
+ const req=async(path,cookie="")=>{const url=new URL(path,origin);return handleBillingSandbox(new Request(url,{headers:{Cookie:cookie}}),env,url,plans,{fetcher,now});};
+ const start=await req("/api/auth/google/start"); assert.equal(start.status,303);
+ const state=new URL(start.headers.get("Location")).searchParams.get("state");
+ const cb=await req("/api/auth/google/callback?state="+state+"&code=synthetic",cookies(start));
+ assert.equal(cb.status,502); assert.equal((await cb.json()).error,"google_exchange_failed");
+ assert.equal(attempts,1);
+ assert.equal(env.BILLING_DB.db.prepare("SELECT COUNT(*) AS n FROM billing_sessions").get().n,0);
+});
+test("OAuth token transport errors are sanitized and consumed state is not replayable",async()=>{
+ const env=envFor();
+ const fetcher=async()=>{throw new Error("private diagnostic must not be exposed");};
+ const req=async(path,cookie="")=>{const url=new URL(path,origin);return handleBillingSandbox(new Request(url,{headers:{Cookie:cookie}}),env,url,plans,{fetcher,now});};
+ const start=await req("/api/auth/google/start"); const state=new URL(start.headers.get("Location")).searchParams.get("state");
+ const path="/api/auth/google/callback?state="+state+"&code=synthetic";
+ const cb=await req(path,cookies(start));assert.equal(cb.status,502); assert.deepEqual(await cb.json(),{error:"google_token_transport_unavailable"});
+ const replay=await req(path,cookies(start));assert.equal(replay.status,400); assert.equal((await replay.json()).error,"oauth_state_expired");
 });
