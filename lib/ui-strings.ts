@@ -32,6 +32,7 @@ const primary = {
   passed: "Target met",
   failed: "Target not met",
   download: "Download result",
+  downloadStarted: "Download requested. Check your browser’s downloads.",
   reset: "Start over",
   localNote: "KB and MB are decimal units (1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes). Your image stays in this browser.",
   footerProduct: "Product",
@@ -40,7 +41,8 @@ const primary = {
 } as const;
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
-const translations: Record<string, Partial<UiStrings>> = {};
+const chineseDownload = { download: "下载结果", downloadStarted: "已请求下载，请查看浏览器的下载记录。" };
+const translations: Record<string, Partial<UiStrings>> = { zh: chineseDownload, "zh-cn": chineseDownload, "zh-hans": chineseDownload };
 export function uiStringsFor(language: string): UiStrings { const code=(language||"").toLowerCase(); return {...primary,...(translations[code]??{})}; }
 export function formatMessage(template:string, values:Record<string,string|number>){return template.replace(/\{(\w+)\}/g,(slot,name)=>name in values?String(values[name]):slot)}
 export function formatNumber(value:number,language:string,options?:Intl.NumberFormatOptions){return new Intl.NumberFormat(language||"en",options).format(value)}

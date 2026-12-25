@@ -139,7 +139,7 @@ function watch(): void {
   document.addEventListener("click", (event) => {
     const target = event.target as Element | null;
     const control = target?.closest?.("[data-shipsite-export], [data-tool-download], a[download]");
-    if (!control) return;
+    if (!control || control.matches('[data-image-download][aria-disabled="true"]')) return;
     const root = rootOf(event);
     if (control.closest(example) || (root && sampling.has(root))) return;
     const format = control.getAttribute("data-shipsite-export") || control.getAttribute("data-tool-download") || "";

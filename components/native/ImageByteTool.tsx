@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 import { checkExactGuideTarget } from "@/lib/exact-guide-target";
@@ -36,7 +36,22 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
 
+  const [downloadStarted, setDownloadStarted] = useState(false);
+  const downloadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
+  useEffect(() => {
+    setDownloadStarted(false);
+    return () => { if (downloadTimer.current !== null) clearTimeout(downloadTimer.current); };
+  }, [result]);
+
+  function startDownload(event: MouseEvent<HTMLAnchorElement>) {
+    const link = event.currentTarget;
+    if (link.getAttribute("aria-disabled") === "true") { event.preventDefault(); return; }
+    link.setAttribute("aria-disabled", "true");
+    setDownloadStarted(true);
+    downloadTimer.current = setTimeout(() => link.removeAttribute("aria-disabled"), 1200);
+  }
 
   function setTarget(nextValue:string, nextMax:string, nextUnit:Unit) {
     targetValue.current = nextValue;
@@ -166,6 +181,6 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
     {file ? <button data-jtbd-action data-tool-action="submit" data-tool-primary className="primary tool-run" type="button" aria-disabled={busy} onClick={run}>{busy ? t.processing : t.start}</button> : <button data-jtbd-action data-tool-primary className="primary tool-run" type="button" onClick={() => input.current?.click()}>{t.chooseImage}</button>}
     {error && <p className="error" data-tool-output role="alert">{error}</p>}
     {busy && <div className="working"><p>{t.processing}</p><div className="progress" role="progressbar" aria-label={t.progress} aria-valuenow={progress}><i style={{ width:`${progress}%` }}/></div></div>}
-    {result && <div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download href={result.url} download={result.name}>{t.download}</a></div><div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={() => { setResult(null); setFile(null); if (input.current) input.current.value = ""; }}>{t.reset}</button></div></div></div>}
+    {result && <div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download data-image-download href={result.url} download={result.name} onClick={startDownload}>{t.download}</a></div><div role="status">{downloadStarted ? t.downloadStarted : ""}</div><div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={() => { setResult(null); setFile(null); if (input.current) input.current.value = ""; }}>{t.reset}</button></div></div></div>}
   </section>;
 }
