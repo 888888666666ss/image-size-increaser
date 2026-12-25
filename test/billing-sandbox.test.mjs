@@ -143,3 +143,10 @@ test("invalid keys fail closed; sandbox disabled does not create checkout",async
  assert.equal((await s.req("/api/pay/checkout",{method:"POST",body:{plan:"pro-monthly"}})).status,503);
  assert.equal(s.fetches.filter(x=>x.includes("api.waffo.ai")).length,0);
 });
+test("registered provider test callback can verify without either private key or Google OAuth, but never grants access for sample order",async()=>{
+ const s=setup();s.env.WAFFO_TEST_PRIVATE_KEY="";s.env.GOOGLE_CLIENT_SECRET="";
+ const status=await json(await s.req("/api/pay/status"));assert.equal(status.test_checkout_ready,false);assert.equal(status.test_webhook_ready,true);
+ assert.equal((await s.webEvent("subscription.activated","sample",{ref:"sample-ref"})).status,200);
+ assert.equal((await s.webEvent("subscription.activated","sample",{ref:"sample-ref",alterSignature:true})).status,401);
+ assert.equal(s.env.BILLING_DB.db.prepare("SELECT COUNT(*) AS n FROM billing_events").get().n,0);
+});
