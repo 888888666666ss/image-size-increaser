@@ -1,4 +1,6 @@
-name = "shipsite-site-prj-b660f1b3-942-imagesizeincrea"
+# This branch is dedicated to the isolated test Worker.
+# DO NOT merge this configuration into main or the production SEO branch.
+name = "image-size-billing-sandbox"
 main = "worker.mjs"
 compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
@@ -8,66 +10,20 @@ workers_dev = true
 directory = "dist"
 binding = "ASSETS"
 run_worker_first = true
-# An address the site does not have gets the built 404.html with status 404,
-# not an empty body (Mashup Maker's blank 404, 2026-11-24).
 not_found_handling = "404-page"
 
 [observability]
 enabled = true
 
-[version_metadata]
-binding = "CF_VERSION_METADATA"
+[[d1_databases]]
+binding = "BILLING_DB"
+database_name = "image-size-billing-sandbox"
+database_id = "2b67496c-fdfa-4764-a5c7-525fb7de02f7"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-b660f1b3-942-imagesizeincrea.shipsite-preview.dev"
-SHIPSITE_ENVIRONMENT = "production"
-
-[env.preview]
-name = "shipsite-site-prj-b660f1b3-942-imagesizeincrea-preview"
-workers_dev = true
-
-[env.preview.assets]
-directory = "dist"
-binding = "ASSETS"
-run_worker_first = true
-not_found_handling = "404-page"
-
-[[env.preview.d1_databases]]
-binding = "DB"
-database_name = "imagesizeincrea-events-preview"
-database_id = "3b3586b0-984a-4303-ba11-73b25b835e11"
-
-[env.preview.observability]
-enabled = true
-
-[env.preview.version_metadata]
-binding = "CF_VERSION_METADATA"
-
-[env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-b660f1b3-942-imagesizeincrea.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://image-size-billing-sandbox.shenyanying33.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-
-[env.production]
-name = "shipsite-site-prj-b660f1b3-942-imagesizeincrea"
-workers_dev = true
-
-[env.production.assets]
-directory = "dist"
-binding = "ASSETS"
-run_worker_first = true
-not_found_handling = "404-page"
-
-[[env.production.d1_databases]]
-binding = "DB"
-database_name = "imagesizeincrea-events-production"
-database_id = "3aadc884-9951-4f7f-905d-fdb4bf9a7c5b"
-
-[env.production.observability]
-enabled = true
-
-[env.production.version_metadata]
-binding = "CF_VERSION_METADATA"
-
-[env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://increaserimagesize.online"
-SHIPSITE_ENVIRONMENT = "production"
+BILLING_SANDBOX_DEPLOYMENT = "true"
+BILLING_SANDBOX_ENABLED = "true"
+BILLING_SANDBOX_ORIGIN = "https://image-size-billing-sandbox.shenyanying33.workers.dev"
+WAFFO_TEST_ONLY = "true"

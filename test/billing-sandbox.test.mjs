@@ -1,0 +1,145 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { generateKeyPairSync, sign, verify, createHash } from "node:crypto";
+import worker from "../worker.mjs";
+import { handleBillingSandbox, sandboxEnabled } from "../lib/billing-sandbox.mjs";
+const origin="https://iis-billing-test.example.workers.dev";
+const now=Date.parse("2026-12-25T05:30:00Z");
+const keyPair=()=>generateKeyPairSync("rsa",{modulusLength:2048});
+const google=keyPair(),waffo=keyPair(),merchant=keyPair();
+const pem=(key)=>key.export({format:"pem",type:key.type==="private"?"pkcs8":"spki"});
+class LocalD1{
+ constructor(){this.db=new DatabaseSync(":memory:");this.db.exec(readFileSync(new URL("../sandbox/billing-schema.sql",import.meta.url),"utf8"));}
+ prepare(sql){const db=this.db;return {bind(...args){return {first:async()=>db.prepare(sql).get(...args)??null,all:async()=>({results:db.prepare(sql).all(...args)}),run:async()=>({meta:{changes:Number(db.prepare(sql).run(...args).changes)}})};}};}
+ async batch(ops){this.db.exec("BEGIN");try{let out=[];for(const o of ops)out.push(await o.run());this.db.exec("COMMIT");return out;}catch(e){this.db.exec("ROLLBACK");throw e;}}
+}
+const envFor=()=>({SHIPSITE_ENVIRONMENT:"preview",BILLING_SANDBOX_ENABLED:"true",BILLING_SANDBOX_ORIGIN:origin,BILLING_DB:new LocalD1(),GOOGLE_CLIENT_ID:"test-client",GOOGLE_CLIENT_SECRET:"synthetic-secret",WAFFO_TEST_ONLY:"true",WAFFO_TEST_STORE_ID:"STO_fixture",WAFFO_TEST_MERCHANT_ID:"MER_fixture",WAFFO_TEST_PRO_MONTHLY_ID:"PROD_fixture",WAFFO_TEST_PRIVATE_KEY:pem(merchant.privateKey),WAFFO_TEST_WEBHOOK_PUBLIC_KEY:pem(waffo.publicKey)});
+const plans=[{id:"free"},{id:"pro-monthly"}];
+const cookies=r=>r.headers.getSetCookie().map(s=>s.split(";")[0]).join("; ");
+const json=r=>r.json();
+const setup=()=>{
+ const env=envFor();let user="user-a",nonce="",fetches=[],lastCheckout=null;
+ const fetcher=async(url,opts={})=>{
+  fetches.push(String(url));
+  if(String(url)==="https://oauth2.googleapis.com/token"){
+   const body=new URLSearchParams(opts.body);assert.equal(body.get("grant_type"),"authorization_code");assert.equal(body.get("redirect_uri"),origin+"/api/auth/google/callback");assert.ok(body.get("code_verifier").length>=43);
+   const h=Buffer.from(JSON.stringify({alg:"RS256",kid:"fixture"})).toString("base64url");
+   const p=Buffer.from(JSON.stringify({iss:"https://accounts.google.com",aud:env.GOOGLE_CLIENT_ID,sub:user,email:user+"@example.com",email_verified:true,nonce,exp:Math.floor(now/1000)+3600,iat:Math.floor(now/1000),name:user})).toString("base64url");
+   const sig=sign("RSA-SHA256",Buffer.from(h+"."+p),google.privateKey).toString("base64url");
+   return Response.json({id_token:[h,p,sig].join(".")});
+  }
+  if(String(url)==="https://www.googleapis.com/oauth2/v3/certs")return Response.json({keys:[{...google.publicKey.export({format:"jwk"}),kid:"fixture",alg:"RS256",use:"sig"}]});
+  if(String(url)==="https://api.waffo.ai/v1/actions/checkout/create-session"){
+   assert.equal(opts.headers["X-Environment"],"test");
+   assert.equal(opts.headers["X-Merchant-Id"],env.WAFFO_TEST_MERCHANT_ID);
+   const body=JSON.parse(opts.body);const canonical="POST\n/v1/actions/checkout/create-session\n"+opts.headers["X-Timestamp"]+"\n"+createHash("sha256").update(opts.body).digest("base64");
+   assert.ok(verify("RSA-SHA256",Buffer.from(canonical),merchant.publicKey,Buffer.from(opts.headers["X-Signature"],"base64")));
+   assert.equal(body.productId,env.WAFFO_TEST_PRO_MONTHLY_ID);assert.equal(body.currency,"USD");assert.equal(body.metadata.planId,"pro-monthly");assert.equal(body.metadata.checkoutRef,body.orderMerchantExternalId);assert.equal(body.withTrial,false);assert.equal(body.allowPromotionCodes,false);
+   lastCheckout=body;
+   return Response.json({data:{sessionId:"cs_fixture",checkoutUrl:"https://pancake.waffo.ai/store/fixture/checkout/cs_fixture"}});
+  }
+  throw new Error("unexpected provider");
+ };
+ const req=(path,{method="GET",cookie="",body,headers={},at=now}={})=>{const url=new URL(path,origin);return handleBillingSandbox(new Request(url,{method,headers:{...(cookie?{Cookie:cookie}:{}),...(method==="POST"?{Origin:origin,"Content-Type":"application/json"}:{}),...headers},body:body===undefined?undefined:typeof body==="string"?body:JSON.stringify(body)}),env,url,plans,{fetcher,now:at});};
+ async function login(name){
+  user=name;
+  const start=await req("/api/auth/google/start?returnTo=%2Fpricing%2F");assert.equal(start.status,303);
+  const loc=new URL(start.headers.get("Location"));nonce=loc.searchParams.get("nonce");assert.equal(loc.origin,"https://accounts.google.com");assert.equal(loc.searchParams.get("scope"),"openid email profile");assert.equal(loc.searchParams.get("code_challenge_method"),"S256");
+  const callback="/api/auth/google/callback?state="+loc.searchParams.get("state")+"&code=synthetic";
+  const bad=await req(callback,{cookie:""});assert.equal(bad.status,400);
+  const cb=await req(callback,{cookie:cookies(start)});assert.equal(cb.status,303);assert.equal(cb.headers.get("Location"),"/pricing/");
+  assert.match(cb.headers.getSetCookie().find(s=>s.includes("__Host-iis_test_session")),/Secure; SameSite=Lax; HttpOnly/);
+  const replay=await req(callback,{cookie:cookies(start)});assert.equal(replay.status,400);
+  return cookies(cb);
+ }
+ const webEvent=(type,id,{timestamp=now,store=env.WAFFO_TEST_STORE_ID,mode="test",order="ORD_fixture",data={},ref,alterSignature=false,wrongHeader=false,at=now}={})=>{
+   const metadata=lastCheckout?.metadata||{};const reference=ref??lastCheckout?.orderMerchantExternalId;
+   const e={id,timestamp:new Date(timestamp).toISOString(),eventType:type,eventId:id,storeId:store,mode,data:{orderId:order,orderMerchantExternalId:reference,orderMetadata:metadata,currency:"USD",orderStatus:"active",billingPeriod:"monthly",periodNumber:1,currentPeriodEnd:"2027-01-25",...data}};
+   const raw=JSON.stringify(e),sig=sign("RSA-SHA256",Buffer.from(String(at)+"."+raw),waffo.privateKey).toString("base64");
+   return req("/api/webhooks/waffo",{method:"POST",body:alterSignature?raw+" ":raw,headers:{"X-Waffo-Signature":"t="+at+",v1="+sig,"X-Waffo-Event":wrongHeader?"refund.succeeded":type},at});
+ };
+ return {env,req,login,webEvent,get lastCheckout(){return lastCheckout;},fetches};
+};
+test("production remains disabled even if test configuration is accidentally present",async()=>{
+ const env=envFor();env.SHIPSITE_ENVIRONMENT="production";
+ const u=new URL(origin+"/api/pay/status");
+ assert.equal(sandboxEnabled(env,u),false);
+ const status=await worker.fetch(new Request("https://increaserimagesize.online/api/pay/status"),env,{});
+ assert.equal((await json(status)).keysBound,false);
+ const plan=await worker.fetch(new Request("https://increaserimagesize.online/api/pay/plan"),env,{});
+ assert.equal((await json(plan)).publicSalesAllowed,false);
+});
+test("sandbox requires its pinned origin and isolated database",async()=>{
+ const env=envFor();
+ assert.equal(sandboxEnabled(env,new URL(origin)),true);
+ assert.equal(sandboxEnabled(env,new URL("https://increaserimagesize.online")),false);
+ assert.equal(sandboxEnabled({...env,BILLING_DB:undefined},new URL(origin)),false);
+ assert.equal(sandboxEnabled({...env,BILLING_SANDBOX_ORIGIN:"https://increaserimagesize.online"},new URL("https://increaserimagesize.online")),false);
+});
+test("Google login, anti-CSRF state, signed claims, session and logout",async()=>{
+ const s=setup();const a=await s.login("user-a");
+ const data=await json(await s.req("/api/auth/me",{cookie:a}));assert.equal(data.user.email,"user-a@example.com");assert.equal(data.plan,"free");
+ assert.equal((await s.req("/api/auth/me")).status,401);
+ const out=await s.req("/api/auth/logout",{method:"POST",cookie:a});assert.equal(out.status,200);
+ assert.equal((await s.req("/api/auth/me",{cookie:a})).status,401);
+});
+test("checkout requires user, pinned product, no arbitrary metadata, no repeat and signed provider request",async()=>{
+ const s=setup();const status=await json(await s.req("/api/pay/status"));assert.equal(status.test_checkout_ready,true);assert.equal(status.publicSalesAllowed,false);
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",body:{plan:"pro-monthly"}})).status,401);
+ const a=await s.login("user-a");
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"studio-monthly"}})).status,400);
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly",price:0}})).status,400);
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,headers:{Origin:"https://unrelated.example"},body:{plan:"pro-monthly"}})).status,403);
+ const r=await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly"}});assert.equal(r.status,200);assert.equal((await json(r)).mode,"test");
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly"}})).status,409);
+ assert.equal(s.fetches.filter(x=>x.includes("api.waffo.ai")).length,1);
+});
+test("signed webhook activation, payment-only, forgery, cross-store, cross-user, replay, cancellation, renewal and refunds",async()=>{
+ const s=setup(),a=await s.login("user-a"),b=await s.login("user-b");
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly"}})).status,200);
+ const me=async(cookie=a,at=now)=>json(await s.req("/api/auth/me",{cookie,at}));
+ const batch=async(cookie=a,sizes=[100,200])=>s.req("/api/pay/batch/authorize",{method:"POST",cookie,body:{sizes}});
+ assert.equal((await batch()).status,403);
+ assert.equal((await s.webEvent("subscription.activated","act0",{alterSignature:true})).status,401);
+ assert.equal((await s.webEvent("subscription.activated","act0",{store:"STO_other"})).status,403);
+ assert.equal((await s.webEvent("subscription.activated","act0",{mode:"prod"})).status,403);
+ assert.equal((await s.webEvent("subscription.activated","act0",{wrongHeader:true})).status,400);
+ assert.equal((await s.webEvent("subscription.activated","unrelated",{ref:"not_ours"})).status,200);
+ assert.equal((await s.webEvent("subscription.payment_succeeded","PAY_receipt")).status,200);
+ assert.equal((await me()).plan,"free","receipt alone never activates");
+ assert.equal((await s.webEvent("subscription.activated","act1")).status,200);
+ assert.equal((await me()).plan,"pro-monthly");
+ assert.equal((await me(b)).plan,"free");
+ assert.equal((await batch(b)).status,403);
+ assert.equal((await s.webEvent("subscription.activated","act1")).status,200);
+ assert.equal((await json(await batch())).used,2);
+ assert.equal((await batch(a,Array(21).fill(100))).status,400);
+ assert.equal((await batch(a,[30_000_000,30_000_000])).status,400);
+ assert.equal((await s.webEvent("subscription.canceling","canceling",{timestamp:now+3,data:{orderStatus:"canceling"}})).status,200);
+ assert.equal((await me()).status,"canceling");
+ assert.equal((await s.webEvent("subscription.uncanceled","uncancel",{timestamp:now+4})).status,200);
+ assert.equal((await me()).status,"active");
+ assert.equal((await s.webEvent("subscription.canceled","cancel",{timestamp:now+5,data:{orderStatus:"canceled"}})).status,200);
+ assert.equal((await me()).plan,"free");
+ // Stale activation arriving after cancellation cannot restore access.
+ assert.equal((await s.webEvent("subscription.activated","old",{timestamp:now+1})).status,200);
+ assert.equal((await me()).plan,"free");
+ assert.equal((await s.webEvent("subscription.renewed","renew",{timestamp:now+6,data:{periodNumber:2,currentPeriodEnd:"2027-02-25"}})).status,200);
+ assert.equal((await me()).plan,"pro-monthly");
+ const refund={periodNumber:2,paymentId:"PAY_fixture",refundStatus:"succeeded",refundedAmount:"2.00",originalChargedAmount:"6.99"};
+ assert.equal((await s.webEvent("refund.succeeded","refund1",{timestamp:now+7,data:refund})).status,200);
+ assert.equal((await me()).plan,"pro-monthly");
+ assert.equal((await s.webEvent("refund.succeeded","refund1",{timestamp:now+7,data:refund})).status,200);
+ assert.equal((await me()).plan,"pro-monthly","replayed refund not double counted");
+ assert.equal((await s.webEvent("refund.succeeded","refund2",{timestamp:now+8,data:{...refund,refundedAmount:"4.99"}})).status,200);
+ assert.equal((await me()).plan,"free");
+ assert.equal((await batch()).status,403);
+});
+test("invalid keys fail closed; sandbox disabled does not create checkout",async()=>{
+ const s=setup();s.env.WAFFO_TEST_PRIVATE_KEY="";
+ const status=await json(await s.req("/api/pay/status"));assert.equal(status.test_checkout_ready,false);
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",body:{plan:"pro-monthly"}})).status,503);
+ assert.equal(s.fetches.filter(x=>x.includes("api.waffo.ai")).length,0);
+});

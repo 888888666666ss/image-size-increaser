@@ -170,7 +170,7 @@ for (const target of [1024, 4096, 70000, 100000]) {
 /* ---------------- real-file round trip ---------------- */
 console.log('\nReal file integrity');
 {
-  const real = new Uint8Array(readFileSync(new URL('../og.png', import.meta.url)));
+  const real = new Uint8Array(readFileSync(new URL('../public/images/byte-field-background.png', import.meta.url)));
   const target = real.length + 150000;
   const padded = padPng(real, target);
   ok(padded.length === target, `real PNG padded to exactly ${target} bytes`);

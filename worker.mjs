@@ -1,3 +1,5 @@
+import { handleBillingSandbox, sandboxEnabled } from "./lib/billing-sandbox.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -162,6 +164,8 @@ const plans = [
 
 async function apiResponse(request, env, url) {
   const path = url.pathname;
+  const billing = await handleBillingSandbox(request, env, url, plans);
+  if (billing) return billing;
   if (path === "/api/_site/events" && request.method === "POST") {
     if (!env.DB) return json({ stored: false, error: "storage_unavailable" }, 503);
     let body;
@@ -212,6 +216,9 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    if (env.BILLING_SANDBOX_DEPLOYMENT === "true" && url.pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", {headers:{"Content-Type":"text/plain; charset=utf-8","X-Robots-Tag":"noindex, nofollow","Cache-Control":"no-store"}});
+    if (env.BILLING_SANDBOX_DEPLOYMENT === "true" && url.pathname === "/sitemap.xml") return new Response("Not available on testing host.",{status:404,headers:{"X-Robots-Tag":"noindex, nofollow"}});
+    if (env.BILLING_SANDBOX_DEPLOYMENT === "true" && url.pathname === "/api/_site/events") return json({stored:false,sandbox:true});
     if (url.pathname.startsWith("/api/")) {
       const api = await apiResponse(request, env, url);
       if (api) return api;
@@ -222,6 +229,7 @@ export default {
       ? new Response(null, { status: 301, headers: { Location: publicRedirect, "Cache-Control": "public, max-age=3600" } })
       : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
+    if (env.BILLING_SANDBOX_DEPLOYMENT === "true" || sandboxEnabled(env,url)) headers.set("X-Robots-Tag","noindex, nofollow");
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
