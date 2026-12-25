@@ -29,15 +29,15 @@
     {
       "id": "paid-service",
       "title": "Future paid services",
-      "body": "Paid plans are not available yet. If launched, current prices and benefits will appear on the [pricing page](/pricing/) before purchase, together with the billing period and the features included.",
+      "body": "When public checkout is available, the [pricing page](/pricing/) shows Pro $6.99 USD per month or $60 USD per year, the selected billing period and current included benefits. The checkout shows the actual total before you authorize any payment, including applicable taxes. No purchase is made by using the free tool or viewing a price.",
       "items": [
         {
           "title": "Accounts and payment",
-          "body": "No account or payment is required for the current free tool. If accounts are introduced later, you will be responsible for keeping access credentials secure and for activity under your account."
+          "body": "If you choose Pro, sign in with your own Google account and review the payment details at Waffo Pancake hosted checkout. You are responsible for your account. Monthly or annual subscriptions renew at the indicated interval until canceled. Included quotas count individual images per calendar month, and current limits are shown on the pricing page."
         },
         {
           "title": "Cancellation and refunds",
-          "body": "Rules for future paid services are in the [cancellation and refund policy](/refunds/). Any hosted checkout will show the amount and billing terms before a purchase is completed."
+          "body": "You can stop future renewal using the customer portal linked in your receipt or contact support@increaserimagesize.online. Access normally continues until the end of a paid period unless a refund, reversal or payment status changes entitlement. See our [Cancellation and Refund Policy](/refunds/), subject to applicable consumer law."
         }
       ]
     },

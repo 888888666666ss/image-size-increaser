@@ -1,3 +1,4 @@
+import { handleBillingLive } from "./lib/billing-live.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -213,6 +214,9 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
+      const billing = await handleBillingLive(request, env, url, [{id:"free"},{id:"pro-monthly"},{id:"pro-yearly"}]);
+      if (billing) return billing;
+
       const api = await apiResponse(request, env, url);
       if (api) return api;
       return json({ error: "not_found" }, 404);

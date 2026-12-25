@@ -2,7 +2,7 @@
   "title": "Cancellation and Refund Policy | Increase Image Size",
   "description": "Cancellation and Refund Policy for the Increase Image Size tool.",
   "h1": "Cancellation and Refund Policy",
-  "heroText": "The site currently launches as a free service. No subscription or checkout is available, so there is nothing to cancel or refund today. This policy also explains how requests would work if paid plans launch later.",
+  "heroText": "Free use creates no subscription or payment. If public paid checkout is available and you purchase Pro, this policy explains cancellation and refund requests.",
   "ctas": [
     {
       "label": "Return to the image tool",
@@ -13,23 +13,23 @@
   "sections": [
     {
       "id": "cancel",
-      "title": "Current free service",
-      "body": "The image tool requires no account, card, or recurring payment. Using it today does not enroll you in a trial or create a billing agreement.",
+      "title": "Free use and paid subscriptions",
+      "body": "Free use does not require a card or recurring payment. Paid subscriptions are deliberately chosen and authenticated through hosted checkout.",
       "items": [
         {
           "title": "No renewal",
-          "body": "The current service does not create a subscription or future charge. Closing the page or stopping use is all that is required."
+          "body": "The free allowance creates no future charge. If you choose Pro, the selected monthly or annual subscription renews until you cancel it."
         },
         {
-          "title": "Future plans",
-          "body": "Any future paid plan will show its price, billing period, included features, renewal terms, and cancellation method before purchase. A visitor would choose that plan deliberately at checkout."
+          "title": "Cancel renewal",
+          "body": "Cancel before the next scheduled renewal via the customer portal link in the Waffo purchase receipt or contact support@increaserimagesize.online. Subscription access normally continues through the paid period unless a full refund, reversal or other verified status changes access."
         }
       ]
     },
     {
       "id": "refund-request",
-      "title": "Future refund requests",
-      "body": "If paid plans launch, requests will be reviewed against the purchase terms, the service delivered, and applicable consumer law. Contact support promptly after noticing a billing problem.",
+      "title": "Refund requests",
+      "body": "Requests are reviewed against purchase terms, service delivery, applicable consumer law and Waffo's merchant-of-record procedures. Contact support promptly after noticing a billing problem. Do not send payment card numbers or account secrets.",
       "items": [
         {
           "title": "Duplicate or unusual charges",
@@ -37,14 +37,14 @@
         },
         {
           "title": "Outcome",
-          "body": "The review outcome would be sent using the contact details supplied with the request. Approved refunds would return to the original payment method, and the payment provider would determine when funds arrive."
+          "body": "The review outcome is sent using the contact details supplied with the request. Approved refunds return through the original payment method, and the payment provider determines the timing."
         }
       ]
     },
     {
       "id": "before-purchase",
-      "title": "Before a future purchase",
-      "body": "Review the [pricing page](/pricing/) if sales become available. Before completing a hosted checkout, confirm the amount due now, billing period, included features, renewal information, and cancellation terms."
+      "title": "Before purchasing",
+      "body": "Review the [pricing page](/pricing/) and the actual amount due before confirming any hosted checkout. Select your own monthly or annual billing cycle. Free use or viewing a pricing page is not payment."
     }
   ],
   "schema": {

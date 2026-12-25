@@ -1,0 +1,21 @@
+# Live billing readiness — 2026-12-25
+
+This is a review-only candidate. It must not be promoted to production until independently verified. Current sandbox monthly checkout and webhook succeeded with test funds only. Annual catalog was verified in test mode; no actual annual checkout is claimed.
+
+## Isolation and defaults
+- Keep the current deployed SEO version available for rollback. Never reuse a sandbox or analytics D1 database; create a new production D1 and apply `production/billing-schema.sql` only there. The production mode marker must equal `prod`.
+- Bind `BILLING_LIVE_DB`. Use `SHIPSITE_ENVIRONMENT=production`, `BILLING_LIVE_ORIGIN=https://increaserimagesize.online`.
+- Keep `BILLING_LIVE_ENABLED`, `BILLING_LIVE_SALES_ENABLED`, `BILLING_FREE_LIMIT_ENABLED`, and `WAFFO_LIVE_ONLY` disabled until their respective checks pass. Do not set test credentials or IDs in production.
+- Google OAuth authorized origin: `https://increaserimagesize.online`; callback: `https://increaserimagesize.online/api/auth/google/callback`. Verify consent screen production eligibility. Configure `GOOGLE_LIVE_CLIENT_ID` and `GOOGLE_LIVE_CLIENT_SECRET` securely without logging or committing secrets.
+- Verify merchant's actual live activation, not just commercial qualification. Configure `WAFFO_LIVE_MERCHANT_ID`, `WAFFO_LIVE_STORE_ID`, `WAFFO_LIVE_PRO_MONTHLY_ID`, `WAFFO_LIVE_PRO_YEARLY_ID` from confirmed live catalog only. User supplies `WAFFO_LIVE_PRIVATE_KEY` directly through the production secret interface; trusted public verification key goes in `WAFFO_LIVE_WEBHOOK_PUBLIC_KEY`. Never paste a callback address as a key. Register the actual production webhook: `https://increaserimagesize.online/api/webhooks/waffo`.
+- Verify the official signed live catalog response identifies production and store `prodEnabled`, active monthly USD 6.99 and annual USD 60 products. If the positive provider environment evidence is unavailable, keep sales off. Confirm an official alternative method for identifying environment before any code change.
+- Keep pricing accurate: Free single processing; Pro 2,000 images per calendar month, 20 files per batch, 50 MB total input/output, individual exact targets, byte/format/dimension checks, ZIP+CSV. Use only the actual monthly and annual catalog. Clearly distinguish annual total from equivalent per-month price. No Studio/preset claims.
+- Login uses origin-pinned OAuth, anti-CSRF state, distinct cookies, exact callback. Verify real production login and logout with the owner, securely; verify no cross-environment state.
+- With sales still off, verify JSON status, authenticated `/api/pay/verify-live?plan=pro-monthly` and `/api/pay/verify-live?plan=pro-yearly`. Confirm exact prices and cadence, merchant/store/product, signature, environment. Do not create a real order just to validate readiness.
+- Confirm production signed callbacks are accepted only for configured product/store and known checkout reference. Run test-mode simulation only with the test environment; confirm duplicate/replayed/invalid/cross-store callbacks do not grant entitlements.
+- Only after readiness, owner approval and safe verification enable live sales; validate hosted checkout link without submitting a real charge. Then, if a real customer purchase occurs, verify paid callback, plan, batch quota, and cancellation/refund synchronization. Customer receives Waffo receipt and uses official self-service portal. Never use a real payment instrument for an automatic test.
+- Free export limit optionally enabled only when live sales is ready. One free image per browser or signed-in free account per UTC day; no fingerprinting and browser cookies can be cleared. Do not block free use while payments unavailable.
+- Roll back by disabling sales/free quota flags immediately and restoring the previous verified Worker version if necessary. Do not delete billing data.
+
+## Local validation
+Production static build and TypeScript pass; 16 billing tests pass. SEO and format regression tests pass. Legacy pad test references absent root og.png; local test used existing tracked PNG as temporary fixture (no repository asset or production change). All 21 suites/tests passed with that fixture. No actual live transaction performed.

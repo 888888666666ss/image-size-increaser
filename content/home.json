@@ -78,7 +78,7 @@
         },
         {
           "title": "Batch work",
-          "body": "The free tool handles one image at a time. Future batch plans are on the [pricing page](/pricing/) as coming soon."
+          "body": "For individual images use the free tool. When Pro is available, its batch workflow sets an exact target for each file and downloads verified results in a ZIP with a per-image CSV. See the [pricing page](/pricing/) for current availability and limits."
         }
       ],
       "table": {

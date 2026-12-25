@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useLiveStatus } from "./LiveBilling";
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 import { checkExactGuideTarget } from "@/lib/exact-guide-target";
@@ -27,6 +28,7 @@ export function ImageByteTool({ t, initialTarget, jpgOnly = false }:{ t:UiString
   const targetValue = useRef(initialValue);
   const targetMax = useRef(initialMax);
   const targetUnit = useRef<Unit>(initialUnit);
+  const billing=useLiveStatus();const [billingMessage,setBillingMessage]=useState("");const exportInFlight=useRef(false);
   const [file, setFile] = useState<File | null>(null);
   const [kind, setKind] = useState<Mode>(initialMode);
   const [value, setValue] = useState(initialValue);
@@ -47,12 +49,20 @@ export function ImageByteTool({ t, initialTarget, jpgOnly = false }:{ t:UiString
     return () => { if (downloadTimer.current !== null) clearTimeout(downloadTimer.current); };
   }, [result]);
 
-  function startDownload(event: MouseEvent<HTMLAnchorElement>) {
-    const link = event.currentTarget;
-    if (link.getAttribute("aria-disabled") === "true") { event.preventDefault(); return; }
-    link.setAttribute("aria-disabled", "true");
-    setDownloadStarted(true);
-    downloadTimer.current = setTimeout(() => link.removeAttribute("aria-disabled"), 1200);
+  async function startDownload(event: MouseEvent<HTMLAnchorElement>){
+    const link=event.currentTarget;
+    if(link.getAttribute("aria-disabled")==="true"||exportInFlight.current){event.preventDefault();return;}
+    link.setAttribute("aria-disabled","true");
+    // Do not interrupt the established free path while public payments are not ready.
+    if(!billing.ready||billing.freeDailyLimit!==1){setDownloadStarted(true);downloadTimer.current=setTimeout(()=>link.removeAttribute("aria-disabled"),1200);return;}
+    event.preventDefault();exportInFlight.current=true;setBillingMessage("");
+    try {
+      const r=await fetch("/api/pay/single/authorize",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"});
+      const data=await r.json();
+      if(!r.ok||data.ok!==true){setBillingMessage(data.error==="free_daily_limit_reached"?"Today's free image export has been used. Sign in or choose Pro to continue.":data.error==="monthly_limit_reached"?"Your Pro monthly image quota has been used.":"Could not verify your image allowance. Please try again later.");return}
+      const exportLink=document.createElement("a");exportLink.href=link.href;exportLink.download=link.download;exportLink.click();setDownloadStarted(true);
+    }catch{setBillingMessage("Could not verify your image allowance. Please try again later.")}
+    finally{exportInFlight.current=false;downloadTimer.current=setTimeout(()=>link.removeAttribute("aria-disabled"),1200)}
   }
 
   function setTarget(nextValue:string, nextMax:string, nextUnit:Unit) {
@@ -65,7 +75,7 @@ export function ImageByteTool({ t, initialTarget, jpgOnly = false }:{ t:UiString
   }
 
   function pick(nextFile?:File) {
-    setError("");
+    setBillingMessage("");setError("");
     setResult(null);
     selectedFile.current = nextFile ?? null;
     if (!nextFile) { setFile(null); return; }
@@ -183,6 +193,6 @@ export function ImageByteTool({ t, initialTarget, jpgOnly = false }:{ t:UiString
     {file ? <button data-jtbd-action data-tool-action="submit" data-tool-primary className="primary tool-run" type="button" aria-disabled={busy} onClick={run}>{busy ? t.processing : t.start}</button> : <button data-jtbd-action data-tool-primary className="primary tool-run" type="button" onClick={() => input.current?.click()}>{t.chooseImage}</button>}
     {error && <p className="error" data-tool-output role="alert">{error}</p>}
     {busy && <div className="working"><p>{t.processing}</p><div className="progress" role="progressbar" aria-label={t.progress} aria-valuenow={progress}><i style={{ width:`${progress}%` }}/></div></div>}
-    {result && <div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download data-image-download href={result.url} download={result.name} onClick={startDownload}>{t.download}</a></div><div role="status">{downloadStarted ? t.downloadStarted : ""}</div><div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={() => { setResult(null); setFile(null); if (input.current) input.current.value = ""; }}>{t.reset}</button></div></div></div>}
+    {result && <div className="result" data-tool-output><div className="result-head"><div><h2>{t.resultTitle}</h2><strong className="pass">{t.passed}</strong></div><a className="primary button" data-tool-download data-image-download href={result.url} download={result.name} onClick={startDownload}>{t.download}</a></div><div role="status">{downloadStarted ? t.downloadStarted : ""}</div>{billingMessage&&<p role="alert">{billingMessage} <a href="/pricing/">View plans</a></p>}<div className="result-visual"><img src={result.url} alt={`Processed preview of ${result.name}`}/><div className="result-stats"><dl><div><dt>{t.source} · {t.actualBytes}</dt><dd>{result.sourceBytes} B</dd></div><div><dt>{t.output} · {t.actualBytes}</dt><dd>{result.blob.size} B</dd></div><div><dt>{t.dimensions}</dt><dd>{result.width} × {result.height}</dd></div><div><dt>{t.format}</dt><dd>{fmt(result.mime)}</dd></div><div><dt>{t.target}</dt><dd>{result.targetText}</dd></div></dl><button type="button" className="secondary" onClick={() => { setResult(null); setFile(null); if (input.current) input.current.value = ""; }}>{t.reset}</button></div></div></div>}
   </section>;
 }

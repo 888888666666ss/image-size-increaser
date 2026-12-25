@@ -34,12 +34,12 @@
     {
       "id": "third-party-data-sharing",
       "title": "Third-Party Data Sharing",
-      "body": "Image bytes, image metadata, and filenames remain in your browser during core processing; the tool does not upload or share image files or filenames for this processing. Basic request logs may be handled by hosting and security infrastructure for delivery, protection, and troubleshooting. Google Analytics 4 (GA4) and Plausible, which are present for analytics, may receive ordinary web and usage event data, not image contents or filenames. If you send a support message, the message and the email address entered in the contact form are processed so we can reply. No live online payment is enabled and purchases are not open. If Waffo Pancake checkout is enabled in the future, it would collect customer and contact details, billing and location information, and payment and order data for checkout, payment processing, tax, receipts, and order support; it is not currently active."
+      "body": "Image bytes, image metadata, and filenames remain in your browser during core processing; the tool does not upload or share image files or filenames for this processing. Basic request logs may be handled by hosting and security infrastructure for delivery, protection, and troubleshooting. Google Analytics 4 (GA4) and Plausible, which are present for analytics, may receive ordinary web and usage event data, not image contents or filenames. If you send a support message, the message and the email address entered in the contact form are processed so we can reply. When Google sign-in is available and you choose to sign in, Google provides the verified account identifier, email address and display name used for account access. Account session cookies are used for sign-in; a random free-use cookie and its non-reversible digest can be used to enforce a free export allowance. When you purchase an available paid plan, Waffo Pancake, the payment provider and merchant of record, receives the contact and billing details required for processing payment, taxes, receipts and order support. The site receives order references, subscription state and usage counts to provide and verify access. Full card details are entered at hosted checkout and are not stored by this site. Payment availability and terms are shown before purchase."
     },
     {
       "id": "support-and-rights",
       "title": "Contact and choices",
-      "body": "To ask about, correct, or delete information connected to a support request, use [contact support](/contact/).",
+      "body": "To ask about, correct, or request deletion of information connected to your account or support request, use [contact support](/contact/). Some payment and tax records may need to be retained to meet legal or accounting obligations.",
       "items": [
         {
           "title": "Before sending",
