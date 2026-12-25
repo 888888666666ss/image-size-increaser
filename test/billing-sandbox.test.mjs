@@ -33,12 +33,19 @@ const setup=()=>{
    return Response.json({id_token:[h,p,sig].join(".")});
   }
   if(String(url)==="https://www.googleapis.com/oauth2/v3/certs")return Response.json({keys:[{...google.publicKey.export({format:"jwk"}),kid:"fixture",alg:"RS256",use:"sig"}]});
+  if(String(url)==="https://api.waffo.ai/v1/graphql"){
+   assert.equal(opts.headers["X-Environment"],"test");
+   const canonical="POST\n/v1/graphql\n"+opts.headers["X-Timestamp"]+"\n"+createHash("sha256").update(opts.body).digest("base64");
+   assert.ok(verify("RSA-SHA256",Buffer.from(canonical),merchant.publicKey,Buffer.from(opts.headers["X-Signature"],"base64")));
+   const q=JSON.parse(opts.body);assert.match(q.query,/^query/);assert.equal(q.variables.storeId,env.WAFFO_TEST_STORE_ID);
+   return Response.json({data:{store:{id:env.WAFFO_TEST_STORE_ID,status:"active",subscriptionProducts:[{id:env.WAFFO_TEST_PRO_MONTHLY_ID,status:"active",billingPeriod:"monthly",prices:[{currency:"USD",priceInfo:{amount:"6.99"}}]}]}}},{headers:{"X-Waffo-Environment":"test"}});
+  }
   if(String(url)==="https://api.waffo.ai/v1/actions/checkout/create-session"){
    assert.equal(opts.headers["X-Environment"],"test");
    assert.equal(opts.headers["X-Merchant-Id"],env.WAFFO_TEST_MERCHANT_ID);
    const body=JSON.parse(opts.body);const canonical="POST\n/v1/actions/checkout/create-session\n"+opts.headers["X-Timestamp"]+"\n"+createHash("sha256").update(opts.body).digest("base64");
    assert.ok(verify("RSA-SHA256",Buffer.from(canonical),merchant.publicKey,Buffer.from(opts.headers["X-Signature"],"base64")));
-   assert.equal(body.productId,env.WAFFO_TEST_PRO_MONTHLY_ID);assert.equal(body.currency,"USD");assert.equal(body.metadata.planId,"pro-monthly");assert.equal(body.metadata.checkoutRef,body.orderMerchantExternalId);assert.equal(body.withTrial,false);assert.equal(body.allowPromotionCodes,false);
+   assert.equal(body.productId,env.WAFFO_TEST_PRO_MONTHLY_ID);assert.equal(body.currency,"USD");assert.equal(body.metadata.planId,"pro-monthly");assert.equal(body.metadata.checkoutRef,body.orderMerchantExternalId);assert.equal(opts.headers["X-Idempotency-Key"],body.orderMerchantExternalId);assert.equal(body.withTrial,false);assert.equal(body.allowPromotionCodes,false);
    lastCheckout=body;
    return Response.json({data:{sessionId:"cs_fixture",checkoutUrl:"https://pancake.waffo.ai/store/fixture/checkout/cs_fixture"}});
   }
@@ -94,7 +101,7 @@ test("checkout requires user, pinned product, no arbitrary metadata, no repeat a
  assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"studio-monthly"}})).status,400);
  assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly",price:0}})).status,400);
  assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,headers:{Origin:"https://unrelated.example"},body:{plan:"pro-monthly"}})).status,403);
- const r=await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly"}});assert.equal(r.status,200);assert.equal((await json(r)).mode,"test");
+ const r=await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly"}});assert.equal(r.status,200);const result=await json(r);assert.equal(result.mode,"test");assert.equal(new URL(result.checkoutUrl).searchParams.get("test"),"true");
  assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly"}})).status,409);
  assert.equal(s.fetches.filter(x=>x.includes("api.waffo.ai")).length,1);
 });
@@ -177,4 +184,15 @@ test("OAuth token transport errors are sanitized and consumed state is not repla
  const path="/api/auth/google/callback?state="+state+"&code=synthetic";
  const cb=await req(path,cookies(start));assert.equal(cb.status,502); assert.deepEqual(await cb.json(),{error:"google_token_transport_unavailable"});
  const replay=await req(path,cookies(start));assert.equal(replay.status,400); assert.equal((await replay.json()).error,"oauth_state_expired");
+});
+
+test("malformed or pasted callback URL is never payment ready; escaped test PEM can be verified",async()=>{
+ const s=setup();
+ s.env.WAFFO_TEST_PRIVATE_KEY="https://example.invalid/api/auth/google/callback";
+ let result=await json(await s.req("/api/pay/status")); assert.equal(result.test_key_format_valid,false);assert.equal(result.test_checkout_ready,false);
+ s.env.WAFFO_TEST_PRIVATE_KEY=pem(merchant.privateKey).replace(/\n/g,"\\n");
+ result=await json(await s.req("/api/pay/status"));assert.equal(result.test_key_format_valid,true);
+ assert.equal((await s.req("/api/pay/verify-test")).status,401);
+ const a=await s.login("user-a");const v=await s.req("/api/pay/verify-test",{cookie:a});assert.equal(v.status,200);
+ const vj=await json(v);assert.equal(vj.ready,true);assert.equal(vj.usdPriceVerified,true);assert.equal(s.env.BILLING_DB.db.prepare("SELECT COUNT(*) AS n FROM billing_checkouts").get().n,0);
 });
