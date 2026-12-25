@@ -1,0 +1,55 @@
+name: Prepare verified SEO Worker version (no traffic)
+on:
+  push:
+    branches:
+      - release/seo-20261225-worker-upload
+permissions:
+  contents: read
+concurrency:
+  group: image-size-seo-version-upload
+  cancel-in-progress: false
+jobs:
+  upload-version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install and validate
+        run: |
+          npm ci --no-audit --no-fund
+          node test/exact-guide-target.test.mjs
+          node test/format-safe-padding.test.mjs
+          node test/photo-upload-help.test.mjs
+      - name: Build current site
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_PUBLIC_BUILD_ENV: production
+          NEXT_PUBLIC_SITE_URL: https://increaserimagesize.online
+        run: |
+          npm run build
+          test -f dist/increase-image-size-to-50-kb/index.html
+          test -f dist/increase-image-size-to-200-kb/index.html
+          test -f dist/photo-file-size-too-small/index.html
+          grep -q 'photo-file-size-too-small/' dist/sitemap.xml
+      - name: Upload new version without deploying traffic
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ] || [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "Required existing repository deployment credentials are unavailable."
+            exit 1
+          fi
+          account_fingerprint="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | sha256sum | cut -d' ' -f1)"
+          if [ "$account_fingerprint" != '3a1b6aa69141a09f9bbcc805c13ccf9630bdadabb61b429a6475a7ce8ee0c6d8' ]; then
+            echo "Account does not match the confirmed production Worker owner."
+            exit 1
+          fi
+          npx --no-install wrangler versions upload --env production --keep-vars --strict --tag seo-20261225 --message "SEO preview 5270e434; no traffic shifted"
