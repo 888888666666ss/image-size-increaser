@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 import { checkExactGuideTarget } from "@/lib/exact-guide-target";
+import { padImageBytes, PaddingConstraintError, MAX_OUTPUT_BYTES } from "@/lib/format-safe-image-padding";
 
 type Result = { url:string; blob:Blob; name:string; width:number; height:number; mime:string; sourceBytes:number; targetText:string };
 type Mode = "exact" | "range" | "preset";
@@ -58,7 +59,7 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
     const nextUnit = useMb ? "MB" : "KB";
     const multiplier = useMb ? 1_000_000 : 1_000;
     const currentTarget = Number(targetValue.current) * (targetUnit.current === "MB" ? 1_000_000 : 1_000);
-    if (!initialTarget && (!Number.isFinite(currentTarget) || currentTarget <= nextFile.size)) {
+    if (!initialTarget && kind === "exact" && (!Number.isFinite(currentTarget) || currentTarget <= nextFile.size)) {
       const next = Math.floor(nextFile.size / multiplier) + 1;
       setTarget(String(next), String(Math.max(next + 1, Math.ceil(next * 1.2))), nextUnit);
     }
@@ -87,26 +88,24 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
     const multiplier = activeUnit === "MB" ? 1_000_000 : 1_000;
     let low = kind === "preset" ? Math.round(Number(preset) * 1_000) : Math.round(Number(targetValue.current) * multiplier);
     let high = Math.round(Number(targetMax.current) * multiplier);
-    if (!Number.isFinite(low)) { setResult(null); setError(t.invalidTarget); return; }
+    if (!Number.isSafeInteger(low) || low <= 0 || low > MAX_OUTPUT_BYTES) { setResult(null); setError("Enter a valid target up to 100 MB."); return; }
     // An uploaded file can be larger than the visible default (and automated file
     // injection can bypass the input's React change handler). Keep the increase
     // workflow usable by moving that stale default to the next whole unit.
     const fixedExactGuide = initialTarget !== undefined && kind === "exact";
     if (fixedExactGuide && !checkExactGuideTarget(selected.size, low)) { setFile(selected); setResult(null); setError("The source exceeds the exact target, or the target is invalid. Choose a smaller image or use a compressor."); return; }
-    if (!fixedExactGuide && low <= selected.size) {
+    if (!fixedExactGuide && kind === "exact" && low < selected.size) {
       low = (Math.floor(selected.size / multiplier) + 1) * multiplier;
-      if (kind !== "preset") {
-        const nextValue = String(low / multiplier);
-        const nextMax = String(Math.max(low / multiplier + 1, Math.ceil((low / multiplier) * 1.2)));
-        setTarget(nextValue, nextMax, activeUnit);
-        high = Number(nextMax) * multiplier;
-      }
+      const nextValue = String(low / multiplier);
+      const nextMax = String(Math.max(low / multiplier + 1, Math.ceil((low / multiplier) * 1.2)));
+      setTarget(nextValue, nextMax, activeUnit);
+      high = Number(nextMax) * multiplier;
     }
-    if (kind === "range" && (!Number.isFinite(high) || high < low)) {
-      high = low + multiplier;
-      const nextMax = String(high / multiplier);
-      targetMax.current = nextMax;
-      setMax(nextMax);
+    if (kind === "range" && (!Number.isSafeInteger(high) || high < low || high > MAX_OUTPUT_BYTES)) {
+      setResult(null); setError("Enter a valid range, with maximum at least minimum and no more than 100 MB."); return;
+    }
+    if (kind === "preset" && low < selected.size) {
+      setResult(null); setError(t.invalidTarget); return;
     }
     setFile(selected);
     setResult(null);
@@ -126,16 +125,25 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
       });
       URL.revokeObjectURL(sourceUrl);
       setProgress(60);
-      const blob = new Blob([selected, new Uint8Array(low - selected.size)], { type:selected.type });
+      const padded = padImageBytes(new Uint8Array(await selected.arrayBuffer()), selected.type, low, kind === "range" ? high : low);
+      const blob = new Blob([padded.buffer], { type:selected.type });
       setProgress(90);
-      const name = selected.name.replace(/\.[^.]+$/, "") + `-${low}b.${fmt(selected.type).toLowerCase()}`;
+      const name = selected.name.replace(/\.[^.]+$/, "") + `-${blob.size}b.${fmt(selected.type).toLowerCase()}`;
       const url = URL.createObjectURL(blob);
+      try {
+        const verified = await new Promise<{width:number;height:number}>((resolve,reject) => {
+          const image = new Image();
+          image.onload = () => resolve({width:image.naturalWidth,height:image.naturalHeight});
+          image.onerror = reject; image.src = url;
+        });
+        if (verified.width !== dimensions.width || verified.height !== dimensions.height) throw new Error("Output dimensions changed");
+      } catch (e) { URL.revokeObjectURL(url); throw e; }
       if (result) URL.revokeObjectURL(result.url);
       setResult({ url, blob, name, width:dimensions.width, height:dimensions.height, mime:selected.type, sourceBytes:selected.size, targetText:kind === "range" ? `${low} B to ${high} B` : `${low} B` });
       track("task_complete", { capability: "increase-image-file-bytes", target_type: kind, unit: activeUnit });
       setProgress(100);
-    } catch {
-      setError(t.invalidImage);
+    } catch (error) {
+      setError(error instanceof PaddingConstraintError ? error.message : t.invalidImage);
     } finally {
       setBusy(false);
     }
