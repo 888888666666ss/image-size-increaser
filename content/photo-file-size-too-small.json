@@ -1,0 +1,85 @@
+{
+  "title": "Photo File Size Too Small? Fix Image KB Without Resizing",
+  "description": "Fix an upload error that says your photo file is too small. Check the minimum KB, format and pixel requirements, then increase file bytes locally.",
+  "h1": "Photo File Size Too Small? Fix It",
+  "heroText": "If an upload form rejects a photo because the file is too small, first read its exact minimum file size, maximum, file format and pixel dimensions. Use this browser-based tool when only the file bytes are too low. The 100 KB starting value is an example, not a universal upload rule: replace it with your form's actual requirement.",
+  "sections": [
+    {
+      "id": "diagnose",
+      "title": "Why a photo can be too small for an upload",
+      "body": "Size can mean file bytes or pixel dimensions. Our tool adds data to an existing image without changing its pixels; it cannot correct blur, crop a photo, change the format, or increase the resolution. Check the destination's error message before changing your file.",
+      "steps": [
+        {
+          "title": "Minimum file size",
+          "body": "If the original is below a stated minimum in KB or MB, increase its bytes. Choose the exact minimum or a permitted range."
+        },
+        {
+          "title": "Wrong pixel dimensions",
+          "body": "If the width or height is too small, use a pixel resize or retake the photo following the destination's rules. More file bytes alone cannot create detail."
+        },
+        {
+          "title": "Wrong format or file limit",
+          "body": "A required JPG, PNG or WebP type must already match. If the file exceeds a maximum, use compression; this tool increases size only."
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "title": "How to fix a photo file that is below the minimum",
+      "body": "Keep the original image, then use the tool above. Follow the destination rather than relying on a generic target.",
+      "steps": [
+        {
+          "title": "Read the exact requirement",
+          "body": "Write down the minimum and maximum file size, accepted image format and pixel dimensions. Use exact byte counts if supplied."
+        },
+        {
+          "title": "Select the source and target",
+          "body": "Choose the original image. If only a minimum is stated, choose an exact size at or above it. If a range is specified, use both bounds; do not change them to make a result pass."
+        },
+        {
+          "title": "Verify and download",
+          "body": "Confirm the result's actual bytes and dimensions, open the downloaded image, then submit it to the original form. That form may check additional requirements."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Two illustrative examples",
+      "body": "Example 1: a 32,000-byte JPG already has the required dimensions. If the form asks for at least 50 KB, increase it to 50,000 bytes with the [50 KB tool](/increase-image-size-to-50-kb/). Example 2: a 122,000-byte image falls inside a 100–200 KB allowed range. If its format and dimensions also pass, keep the original; it does not need extra bytes."
+    },
+    {
+      "id": "limits",
+      "title": "What to do when the tool cannot reach the exact target",
+      "body": "The output retains the image format and original encoded picture data. Certain very small increases or odd WebP byte targets cannot be represented using intact image-container records. The tool reports a constraint instead of pretending to meet it; choose a slightly larger target or a wider range only if the destination allows it. A strict upload service may still reject files for unrelated rules."
+    },
+    {
+      "id": "related-tools",
+      "title": "Related file-size tools",
+      "body": "Open the [50 KB image tool](/increase-image-size-to-50-kb/), [100 KB image tool](/increase-image-size-to-100-kb/), [200 KB image tool](/increase-image-size-to-200-kb/), or [guide to keeping pixel dimensions](/increase-image-size-without-changing-dimensions/). For another target, use the [custom tool](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does a clear photo get a file-too-small error?",
+      "answer": "A form can enforce a minimum number of bytes independently of visual clarity and pixel dimensions. Check its stated minimum first."
+    },
+    {
+      "question": "Can I increase a photo to the minimum without changing the pixels?",
+      "answer": "Yes, for supported intact JPG, PNG or WebP files with a feasible target. The tool retains the encoded picture data and verifies the downloaded file."
+    },
+    {
+      "question": "Does making the file bigger always fix upload errors?",
+      "answer": "No. The receiving portal may check pixels, format, color profile, metadata, file name or other conditions. Read the portal requirements."
+    },
+    {
+      "question": "Should I increase a file already inside the permitted range?",
+      "answer": "No. If the file already meets the range, dimensions and format, keep the original. Increasing it adds no visual detail."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Photo File Size Too Small? Fix Image KB Without Resizing",
+    "url": "https://increaserimagesize.online/photo-file-size-too-small/"
+  }
+}

@@ -112,6 +112,11 @@
           }
         ]
       }
+    },
+    {
+      "id": "upload-error-help",
+      "title": "Photo file size rejected by an upload form?",
+      "body": "Use the [photo file size too small guide](/photo-file-size-too-small/) to distinguish an upload minimum from pixel dimensions or a maximum file size, and try the tool with your actual requirements."
     }
   ],
   "faq": [

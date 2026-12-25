@@ -37,6 +37,11 @@
       "id": "other-targets",
       "title": "Other file size targets",
       "body": "Choose [exactly 100 KB](/increase-image-size-to-100-kb/), [increase an image to 200 KB](/increase-image-size-to-200-kb/), or use the [custom image size tool](/#tool)."
+    },
+    {
+      "id": "upload-error-help",
+      "title": "Photo file size rejected by an upload form?",
+      "body": "Use the [photo file size too small guide](/photo-file-size-too-small/) to distinguish an upload minimum from pixel dimensions or a maximum file size, and try the tool with your actual requirements."
     }
   ],
   "faq": [

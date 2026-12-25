@@ -182,6 +182,32 @@
       "lastModified": "2026-12-25"
     },
     {
+      "path": "/photo-file-size-too-small/",
+      "contentKey": "photo-file-size-too-small",
+      "title": "Photo File Size Too Small? Fix Image KB Without Resizing",
+      "description": "Fix an upload error that says your photo file is too small. Check the minimum KB, format and pixel requirements, then increase file bytes locally.",
+      "index": true,
+      "canonical": "/photo-file-size-too-small/",
+      "navLabel": "Upload help",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/photo-file-size-too-small/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "publicExposure": true,
+      "lastModified": "2026-12-25"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy | Increase Image Size",
@@ -310,6 +336,10 @@
     {
       "label": "200 KB",
       "href": "/increase-image-size-to-200-kb/"
+    },
+    {
+      "label": "Upload help",
+      "href": "/photo-file-size-too-small/"
     },
     {
       "label": "Pricing",
@@ -947,6 +977,10 @@
         {
           "label": "Keep dimensions guide",
           "href": "/increase-image-size-without-changing-dimensions/"
+        },
+        {
+          "label": "Photo file too small",
+          "href": "/photo-file-size-too-small/"
         },
         {
           "label": "Pricing",
