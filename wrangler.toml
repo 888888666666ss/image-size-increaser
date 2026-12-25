@@ -62,6 +62,12 @@ binding = "DB"
 database_name = "imagesizeincrea-events-production"
 database_id = "3aadc884-9951-4f7f-905d-fdb4bf9a7c5b"
 
+# Separate empty production billing database; never use analytics or sandbox DB.
+[[env.production.d1_databases]]
+binding = "BILLING_LIVE_DB"
+database_name = "image-size-billing-production"
+database_id = "4ce6ff6d-82b2-4dfb-9c19-ce87aef4325b"
+
 [env.production.observability]
 enabled = true
 
@@ -71,3 +77,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://increaserimagesize.online"
 SHIPSITE_ENVIRONMENT = "production"
+BILLING_LIVE_ORIGIN = "https://increaserimagesize.online"
+BILLING_LIVE_ENABLED = "false"
+BILLING_LIVE_SALES_ENABLED = "false"
+BILLING_FREE_LIMIT_ENABLED = "false"
+WAFFO_LIVE_ONLY = "false"
