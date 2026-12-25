@@ -42,7 +42,7 @@
       "copyContractRef": "copy:e6ddbdb2c46093ea4942bafd8e17b2cd13d356416db45d52ee7276a9777b0e65",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-25"
     },
     {
       "path": "/pricing/",
@@ -208,6 +208,32 @@
       "lastModified": "2026-12-25"
     },
     {
+      "path": "/increase-image-size-in-kb-jpg/",
+      "contentKey": "increase-image-size-in-kb-jpg",
+      "title": "Increase Image Size in KB (JPG & JPEG) Online",
+      "description": "Increase a JPG or JPEG file to an exact KB size or permitted range while keeping the original pixels. Verify actual bytes and JPEG format before downloading.",
+      "index": true,
+      "canonical": "/increase-image-size-in-kb-jpg/",
+      "navLabel": "JPG tool",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-in-kb-jpg/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "publicExposure": true,
+      "lastModified": "2026-12-25"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy | Increase Image Size",
@@ -340,6 +366,10 @@
     {
       "label": "Upload help",
       "href": "/photo-file-size-too-small/"
+    },
+    {
+      "label": "JPG tool",
+      "href": "/increase-image-size-in-kb-jpg/"
     },
     {
       "label": "Pricing",
@@ -981,6 +1011,10 @@
         {
           "label": "Photo file too small",
           "href": "/photo-file-size-too-small/"
+        },
+        {
+          "label": "Increase JPG size in KB",
+          "href": "/increase-image-size-in-kb-jpg/"
         },
         {
           "label": "Pricing",

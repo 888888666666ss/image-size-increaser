@@ -38,7 +38,7 @@
     {
       "id": "popular-targets",
       "title": "Choose your exact file size",
-      "body": "Start with a task-specific tool: [increase image size to 50 KB](/increase-image-size-to-50-kb/), [increase image size to 100 KB](/increase-image-size-to-100-kb/), or [increase image size to 200 KB](/increase-image-size-to-200-kb/). Each starts with that exact target, retains dimensions, and explains what to do if your form specifies a minimum or a maximum instead."
+      "body": "Start with a task-specific tool: [increase image size to 50 KB](/increase-image-size-to-50-kb/), [increase image size to 100 KB](/increase-image-size-to-100-kb/), or [increase image size to 200 KB](/increase-image-size-to-200-kb/). Each starts with that exact target, retains dimensions, and explains what to do if your form specifies a minimum or a maximum instead. For a JPEG-specific workflow and exact-size verification tips, open the [increase image size in KB JPG tool](/increase-image-size-in-kb-jpg/)."
     },
     {
       "id": "size-and-units",

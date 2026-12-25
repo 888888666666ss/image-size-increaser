@@ -15,7 +15,9 @@ const presetValues = [100, 250, 500, 1000];
 type Unit = "KB" | "MB";
 type InitialTarget = { mode?: Mode; value?: number; unit?: Unit };
 
-export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?:InitialTarget }) {
+export function ImageByteTool({ t, initialTarget, jpgOnly = false }:{ t:UiStrings; initialTarget?:InitialTarget; jpgOnly?:boolean }) {
+  const accepts = jpgOnly ? ["image/jpeg"] : allowed;
+  const invalidFileMessage = jpgOnly ? "Choose a valid static JPG or JPEG image." : t.invalidImage;
   const initialMode = initialTarget?.mode ?? "exact";
   const initialValue = String(initialTarget?.value ?? 100);
   const initialUnit = initialTarget?.unit ?? "KB";
@@ -67,7 +69,7 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
     setResult(null);
     selectedFile.current = nextFile ?? null;
     if (!nextFile) { setFile(null); return; }
-    if (!allowed.includes(nextFile.type)) { setFile(null); setError(t.invalidImage); return; }
+    if (!accepts.includes(nextFile.type)) { setFile(null); setError(invalidFileMessage); return; }
     if (nextFile.size > 50_000_000) { setFile(null); setError(t.tooLarge); return; }
     setFile(nextFile);
     const useMb = nextFile.size >= 1_000_000;
@@ -98,7 +100,7 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
   async function run() {
     const selected = input.current?.files?.item(0) ?? selectedFile.current ?? file;
     if (!selected) { setError(error || t.waitingFile); input.current?.focus(); return; }
-    if (!allowed.includes(selected.type)) { setFile(null); setResult(null); setError(t.invalidImage); return; }
+    if (!accepts.includes(selected.type)) { setFile(null); setResult(null); setError(invalidFileMessage); return; }
     const activeUnit = targetUnit.current;
     const multiplier = activeUnit === "MB" ? 1_000_000 : 1_000;
     let low = kind === "preset" ? Math.round(Number(preset) * 1_000) : Math.round(Number(targetValue.current) * multiplier);
@@ -158,7 +160,7 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
       track("task_complete", { capability: "increase-image-file-bytes", target_type: kind, unit: activeUnit });
       setProgress(100);
     } catch (error) {
-      setError(error instanceof PaddingConstraintError ? error.message : t.invalidImage);
+      setError(error instanceof PaddingConstraintError ? error.message : invalidFileMessage);
     } finally {
       setBusy(false);
     }
@@ -167,7 +169,7 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
   const state = error ? "error" : result ? "success" : busy ? "processing" : file ? "ready" : "empty";
   return <section id="tool" className="tool-card" data-capability="increase-image-file-bytes" data-operation="tool-spec" data-state={state} data-shipsite-manual-tasks>
     <div className="tool-grid">
-      <label className="upload-zone"><span>{file ? t.replaceImage : t.chooseImage}</span><small>{file ? `${file.name} · ${file.size} B` : t.fileHint}</small><input ref={input} id="source" name="source" data-tool-input="source" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => pick(event.target.files?.[0])}/></label>
+      <label className="upload-zone"><span>{file ? t.replaceImage : t.chooseImage}</span><small>{file ? `${file.name} · ${file.size} B` : jpgOnly ? "JPG or JPEG — up to 50 MB" : t.fileHint}</small><input ref={input} id="source" name="source" data-tool-input="source" type="file" accept={jpgOnly ? "image/jpeg,.jpg,.jpeg" : "image/jpeg,image/png,image/webp"} onChange={event => pick(event.target.files?.[0])}/></label>
       <div className="target-panel">
         <label className="mode-tabs">{t.targetType}<select data-tool-input="target-type" value={kind} onChange={event => setKind(event.target.value as Mode)}><option value="exact">{t.exact}</option><option value="range">{t.range}</option><option value="preset">{t.preset}</option></select></label>
         <div className="target-controls">

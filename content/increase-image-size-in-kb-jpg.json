@@ -1,0 +1,88 @@
+{
+  "title": "Increase Image Size in KB (JPG & JPEG) Online",
+  "description": "Increase a JPG or JPEG file to an exact KB size or permitted range while keeping the original pixels. Verify actual bytes and JPEG format before downloading.",
+  "h1": "Increase Image Size in KB – JPG / JPEG",
+  "heroText": "Need a larger JPG file without changing its width, height or picture data? Select a JPG or JPEG, enter your required file size in KB, then verify the exact bytes and download. This JPG-only tool processes one image in your browser. It increases file data, not resolution or sharpness.",
+  "sections": [
+    {
+      "id": "jpg-steps",
+      "title": "How to increase JPG size in KB",
+      "steps": [
+        {
+          "title": "Choose a real JPG or JPEG file",
+          "body": "Use an original static JPEG up to 50 MB. Changing a PNG’s extension to .jpg does not convert it. The tool accepts JPEG input only; use the [general image tool](/#tool) for PNG or WebP."
+        },
+        {
+          "title": "Set the required size",
+          "body": "Choose exact size, enter a KB value (1 KB = 1,000 bytes), or choose the minimum and maximum accepted by your upload form. The starting value of 100 KB is editable, not an upload requirement."
+        },
+        {
+          "title": "Check and download",
+          "body": "Compare the source and output byte counts, displayed dimensions, JPG format and Target met status. Open your download to check the image before sending it to the destination."
+        }
+      ]
+    },
+    {
+      "id": "why-jpg",
+      "title": "What changes inside a JPEG?",
+      "body": "The tool adds valid JPEG comment segments inside the image container rather than appending arbitrary bytes after the end marker. The original encoded picture data is retained, without lossy re-encoding or changing pixels. File size increases, but the amount of visible detail does not. Some destinations strip comments or inspect metadata, so keeping the same pixels does not guarantee acceptance everywhere."
+    },
+    {
+      "id": "example",
+      "title": "Worked example: 24,600-byte JPEG to 50 KB or 100 KB",
+      "body": "Imagine an already correctly sized 600 × 800 pixel JPEG that weighs 24,600 bytes. For a 50 KB exact target, the verified result must contain 50,000 bytes, an increase of 25,400 bytes. A 100 KB target would contain 100,000 bytes, an increase of 75,400 bytes. The pixel dimensions remain 600 × 800 in both cases. These are illustrative arithmetic examples; your source bytes and dimensions will be shown in the result."
+    },
+    {
+      "id": "verify",
+      "title": "Double-check file size and dimensions after downloading",
+      "steps": [
+        {
+          "title": "Look for the full byte count",
+          "body": "Windows: right-click the downloaded file, open Properties and read Size, not Size on disk. On macOS use Get Info and read the byte count if displayed. Rounded KB may use a different unit: 50 KiB is 51,200 bytes, whereas this tool’s 50 KB is 50,000 bytes."
+        },
+        {
+          "title": "Open the downloaded image",
+          "body": "Check that it opens in your browser or photo viewer and compare dimensions with the source. The result UI already checks dimensions by decoding both images."
+        },
+        {
+          "title": "Check the receiving form’s rules",
+          "body": "If the form requires a specific background color, width, height, JPEG encoding or metadata, increasing bytes alone cannot satisfy those extra rules. Keep the source file so you can try another permitted method."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "When not to increase a JPG",
+      "body": "If the source is already larger than the requested exact target or range maximum, use compression instead. If the exact target is only 1–3 bytes larger, a legal JPEG comment segment cannot fit; the tool reports this rather than producing an invalid JPEG. If a photo looks blurred or needs a different pixel count, use appropriate image editing or a higher-quality original. A JPEG-to-PNG conversion is a separate task."
+    },
+    {
+      "id": "related-tools",
+      "title": "Other image size tools and guides",
+      "body": "Try the [50 KB tool](/increase-image-size-to-50-kb/), [100 KB tool](/increase-image-size-to-100-kb/), [200 KB tool](/increase-image-size-to-200-kb/), or learn how to [keep the same dimensions](/increase-image-size-without-changing-dimensions/). For a rejected upload, read [Photo file size too small?](/photo-file-size-too-small/) before choosing a target."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are JPG and JPEG different formats?",
+      "answer": "No. Both extensions commonly refer to the JPEG image format; the downloaded file uses .jpg."
+    },
+    {
+      "question": "Does increasing a JPG to 100 KB improve photo quality?",
+      "answer": "No. Added file data does not add pixels, repair blur or recover detail lost during compression."
+    },
+    {
+      "question": "Can I use this for an upload with a minimum JPEG size?",
+      "answer": "Yes, if the input JPEG and chosen target are valid, but verify all destination requirements. Some upload systems ignore or strip extra metadata and may reject the file."
+    },
+    {
+      "question": "What if my JPG already weighs 100 KB?",
+      "answer": "If it meets the written requirement, keep the original. Increasing it adds no image detail. A target smaller than the source requires compression."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Increase Image Size in KB (JPG & JPEG) Online",
+    "url": "https://increaserimagesize.online/increase-image-size-in-kb-jpg/"
+  }
+}
