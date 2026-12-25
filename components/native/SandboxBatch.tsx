@@ -16,7 +16,7 @@ export default function SandboxBatch() {
 }
 function SandboxBatchInner(){
   const account=useAccount(), [items,setItems]=useState<Item[]>([]),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[results,setResults]=useState<Row[]>([]);
-  if(account.status!=="signed-in"||account.plan!=="pro-monthly"||!account.subscription)return null;
+  if(account.status!=="signed-in"||!["pro-monthly","pro-yearly"].includes(account.plan)||!account.subscription)return null;
   function choose(files:FileList|null){
     setMessage("");setResults([]);
     const list=Array.from(files||[]);

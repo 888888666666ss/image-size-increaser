@@ -1,8 +1,8 @@
 {
   "title": "Pricing | Increase Image Size",
-  "description": "Compare the free service with planned Pro and Studio tiers. Paid plans are coming soon.",
+  "description": "Compare free single-image processing and planned Pro monthly or annual subscription. Public checkout is not yet enabled.",
   "h1": "Simple image-size pricing",
-  "heroText": "Use the core tool free, with no account. Pro and Studio batch plans are planned but are not available for purchase yet.",
+  "heroText": "Start with free verified single-image processing. Pro adds per-image batch targets, monthly usage quota and a ZIP with a verification report. Paid checkout is currently limited to isolated testing.",
   "ctas": [
     {
       "label": "Start processing free",
@@ -18,76 +18,74 @@
       "label": "Pro annual coming soon",
       "href": "/pricing/",
       "primary": false
-    },
-    {
-      "label": "Studio monthly coming soon",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Studio annual coming soon",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Start free today. Paid tiers are shown for comparison and marked coming soon.",
+      "body": "Free processing is available today. The paid offer is being verified in a test environment before public sales.",
       "items": []
     },
     {
       "id": "comparison",
       "title": "Compare plans",
-      "body": "Planned tiers differ by batch size, upload limit, monthly use, and reusable presets.",
+      "body": "Compare one-at-a-time processing with Pro per-image batch verification and export.",
       "table": {
-        "caption": "Free and planned plan comparison",
+        "caption": "Free and planned Pro plan comparison",
         "columns": [
           "Feature",
           "Free",
-          "Pro (coming soon)",
-          "Studio (coming soon)"
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
               "Best for",
-              "Occasional use",
-              "Frequent work",
-              "Large batches"
+              "Occasional processing",
+              "Frequent image preparation"
             ]
           },
           {
             "cells": [
               "Batch processing",
-              "One image",
-              "20 images",
-              "100 images"
+              "One image per operation",
+              "Up to 20 images"
             ]
           },
           {
             "cells": [
               "File limit",
-              "50 MB",
-              "50 MB",
-              "1,024 MB"
+              "50 MB per image",
+              "50 MB total per batch"
             ]
           },
           {
             "cells": [
               "Monthly use",
               "Free core use",
-              "2,000 jobs",
-              "10,000 jobs"
+              "2,000 images per calendar month"
             ]
           },
           {
             "cells": [
-              "Saved presets",
-              "None",
-              "20 presets",
-              "100 presets"
+              "Target size",
+              "Exact, range or preset",
+              "Different exact KB target per image"
+            ]
+          },
+          {
+            "cells": [
+              "Output verification",
+              "Individual result",
+              "Individual bytes/dimensions check and ZIP + CSV report"
+            ]
+          },
+          {
+            "cells": [
+              "Billing",
+              "No subscription",
+              "$6.99/month or $60/year, billed in full"
             ]
           }
         ]
@@ -96,13 +94,13 @@
     {
       "id": "trust",
       "title": "Availability",
-      "body": "The free tool is available now. Pro is planned at $6.99 per month or $60 per year, billed annually; Studio is planned at $9.99 per month or $90 per year, billed annually. If offered, subscriptions would automatically renew monthly or annually, as selected, until cancelled. Pro and Studio are not currently for sale, and checkout is unavailable; these displayed prices are informational only. For cancellation or refund questions, contact support@increaserimagesize.online; see the [cancellation and refund policy](/refunds/). Free use creates no subscription or charge."
+      "body": "The free tool is available now. Pro is planned at $6.99 per month, billed monthly, or $60 per year (equivalent to $5 per month), billed annually in full. Subscription periods would automatically renew only if selected and confirmed by the buyer, until canceled. Public checkout is not currently available; the isolated test site can validate offers and delivery. For cancellation or refund questions, contact support@increaserimagesize.online; see the [cancellation and refund policy](/refunds/). Free use has no subscription or charge."
     }
   ],
   "faq": [
     {
       "question": "Can I buy a paid plan now?",
-      "answer": "No. Pro and Studio are coming soon, and there is currently no checkout."
+      "answer": "Public sales are not enabled yet. The Pro checkout is being verified in a separate test site."
     },
     {
       "question": "Does free use require an account?",
@@ -111,6 +109,14 @@
     {
       "question": "Will my image be uploaded?",
       "answer": "No. The current free tool processes it on your device."
+    },
+    {
+      "question": "What does Pro include?",
+      "answer": "The planned Pro offer includes 2,000 images per calendar month; each batch supports up to 20 images and 50 MB total. Set per-image exact-size targets, check output bytes and dimensions, and download a ZIP with a per-image CSV report."
+    },
+    {
+      "question": "What will I pay with annual billing?",
+      "answer": "The proposed annual Pro plan is $60 billed once each year, equivalent to $5 per month, with yearly renewal unless canceled. Monthly is $6.99 each month. No real payments are currently enabled."
     }
   ],
   "schema": {

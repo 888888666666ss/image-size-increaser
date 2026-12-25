@@ -15,8 +15,8 @@ class LocalD1{
  prepare(sql){const db=this.db;return {bind(...args){return {first:async()=>db.prepare(sql).get(...args)??null,all:async()=>({results:db.prepare(sql).all(...args)}),run:async()=>({meta:{changes:Number(db.prepare(sql).run(...args).changes)}})};}};}
  async batch(ops){this.db.exec("BEGIN");try{let out=[];for(const o of ops)out.push(await o.run());this.db.exec("COMMIT");return out;}catch(e){this.db.exec("ROLLBACK");throw e;}}
 }
-const envFor=()=>({SHIPSITE_ENVIRONMENT:"preview",BILLING_SANDBOX_ENABLED:"true",BILLING_SANDBOX_ORIGIN:origin,BILLING_DB:new LocalD1(),GOOGLE_CLIENT_ID:"test-client",GOOGLE_CLIENT_SECRET:"synthetic-secret",WAFFO_TEST_ONLY:"true",WAFFO_TEST_STORE_ID:"STO_fixture",WAFFO_TEST_MERCHANT_ID:"MER_fixture",WAFFO_TEST_PRO_MONTHLY_ID:"PROD_fixture",WAFFO_TEST_PRIVATE_KEY:pem(merchant.privateKey),WAFFO_TEST_WEBHOOK_PUBLIC_KEY:pem(waffo.publicKey)});
-const plans=[{id:"free"},{id:"pro-monthly"}];
+const envFor=()=>({SHIPSITE_ENVIRONMENT:"preview",BILLING_SANDBOX_ENABLED:"true",BILLING_SANDBOX_ORIGIN:origin,BILLING_DB:new LocalD1(),GOOGLE_CLIENT_ID:"test-client",GOOGLE_CLIENT_SECRET:"synthetic-secret",WAFFO_TEST_ONLY:"true",WAFFO_TEST_STORE_ID:"STO_fixture",WAFFO_TEST_MERCHANT_ID:"MER_fixture",WAFFO_TEST_PRO_MONTHLY_ID:"PROD_fixture",WAFFO_TEST_PRO_YEARLY_ID:"PROD_yearfixture",WAFFO_TEST_PRIVATE_KEY:pem(merchant.privateKey),WAFFO_TEST_WEBHOOK_PUBLIC_KEY:pem(waffo.publicKey)});
+const plans=[{id:"free"},{id:"pro-monthly"},{id:"pro-yearly"}];
 const cookies=r=>r.headers.getSetCookie().map(s=>s.split(";")[0]).join("; ");
 const json=r=>r.json();
 const setup=()=>{
@@ -38,14 +38,14 @@ const setup=()=>{
    const canonical="POST\n/v1/graphql\n"+opts.headers["X-Timestamp"]+"\n"+createHash("sha256").update(opts.body).digest("base64");
    assert.ok(verify("RSA-SHA256",Buffer.from(canonical),merchant.publicKey,Buffer.from(opts.headers["X-Signature"],"base64")));
    const q=JSON.parse(opts.body);assert.match(q.query,/^query/);assert.equal(q.variables.storeId,env.WAFFO_TEST_STORE_ID);
-   return Response.json({data:{store:{id:env.WAFFO_TEST_STORE_ID,status:"active",subscriptionProducts:[{id:env.WAFFO_TEST_PRO_MONTHLY_ID,status:"active",billingPeriod:"monthly",prices:[{currency:"USD",priceInfo:{amount:"6.99"}}]}]}}},{headers:{"X-Waffo-Environment":"test"}});
+   return Response.json({data:{store:{id:env.WAFFO_TEST_STORE_ID,status:"active",subscriptionProducts:[{id:env.WAFFO_TEST_PRO_MONTHLY_ID,status:"active",billingPeriod:"monthly",prices:[{currency:"USD",priceInfo:{amount:"6.99"}}]},{id:env.WAFFO_TEST_PRO_YEARLY_ID,status:"active",billingPeriod:"yearly",prices:[{currency:"USD",priceInfo:{amount:"60.00"}}]}]}}},{headers:{"X-Waffo-Environment":"test"}});
   }
   if(String(url)==="https://api.waffo.ai/v1/actions/checkout/create-session"){
    assert.equal(opts.headers["X-Environment"],"test");
    assert.equal(opts.headers["X-Merchant-Id"],env.WAFFO_TEST_MERCHANT_ID);
    const body=JSON.parse(opts.body);const canonical="POST\n/v1/actions/checkout/create-session\n"+opts.headers["X-Timestamp"]+"\n"+createHash("sha256").update(opts.body).digest("base64");
    assert.ok(verify("RSA-SHA256",Buffer.from(canonical),merchant.publicKey,Buffer.from(opts.headers["X-Signature"],"base64")));
-   assert.equal(body.productId,env.WAFFO_TEST_PRO_MONTHLY_ID);assert.equal(body.currency,"USD");assert.equal(body.metadata.planId,"pro-monthly");assert.equal(body.metadata.checkoutRef,body.orderMerchantExternalId);assert.equal(opts.headers["X-Idempotency-Key"],body.orderMerchantExternalId);assert.equal(body.withTrial,false);assert.equal(body.allowPromotionCodes,false);
+   assert.ok(["pro-monthly","pro-yearly"].includes(body.metadata.planId));assert.equal(body.productId,body.metadata.planId==="pro-yearly"?env.WAFFO_TEST_PRO_YEARLY_ID:env.WAFFO_TEST_PRO_MONTHLY_ID);assert.equal(body.currency,"USD");assert.equal(body.metadata.checkoutRef,body.orderMerchantExternalId);assert.equal(opts.headers["X-Idempotency-Key"],body.orderMerchantExternalId);assert.equal(body.withTrial,false);assert.equal(body.allowPromotionCodes,false);
    lastCheckout=body;
    return Response.json({data:{sessionId:"cs_fixture",checkoutUrl:"https://pancake.waffo.ai/store/fixture/checkout/cs_fixture"}});
   }
@@ -208,4 +208,16 @@ test("raw hosted Base64 RSA private keys authenticate in both PKCS#8 and PKCS#1;
   s.env.WAFFO_TEST_PRIVATE_KEY=invalid;const status=await json(await s.req("/api/pay/status"));assert.equal(status.test_key_format_valid,false);assert.equal(status.test_checkout_ready,false);
  }
  assert.equal(s.env.BILLING_DB.db.prepare("SELECT COUNT(*) AS n FROM billing_checkouts").get().n,0);
+});
+
+test("annual checkout verifies $60 yearly catalog, grants distinct signed annual access and blocks duplicate subscriptions",async()=>{
+ const s=setup();const a=await s.login("year-user");const status=await json(await s.req("/api/pay/status"));assert.equal(status.test_annual_checkout_ready,true);
+ const v=await json(await s.req("/api/pay/verify-test?plan=pro-yearly",{cookie:a}));assert.equal(v.ready,true);assert.equal(v.yearly,true);assert.equal(v.usdPriceVerified,true);
+ const order=await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-yearly"}});assert.equal(order.status,200);
+ assert.equal(s.lastCheckout.productId,"PROD_yearfixture");
+ const bad=await s.webEvent("subscription.activated","wrong_period");assert.equal(bad.status,400);
+ const good=await s.webEvent("subscription.activated","annual_activated",{data:{billingPeriod:"yearly",currentPeriodEnd:"2027-12-25"}});assert.equal(good.status,200);
+ const me=await json(await s.req("/api/auth/me",{cookie:a}));assert.equal(me.plan,"pro-yearly");assert.equal(me.periodEnd,"2027-12-25T00:00:00.000Z");
+ assert.equal((await s.req("/api/pay/checkout",{method:"POST",cookie:a,body:{plan:"pro-monthly"}})).status,409);
+ const usage=await json(await s.req("/api/pay/batch/authorize",{method:"POST",cookie:a,body:{sizes:[100,200]}}));assert.equal(usage.used,2);assert.equal(usage.limit,2000);
 });
