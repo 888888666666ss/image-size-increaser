@@ -196,3 +196,16 @@ test("malformed or pasted callback URL is never payment ready; escaped test PEM 
  const a=await s.login("user-a");const v=await s.req("/api/pay/verify-test",{cookie:a});assert.equal(v.status,200);
  const vj=await json(v);assert.equal(vj.ready,true);assert.equal(vj.usdPriceVerified,true);assert.equal(s.env.BILLING_DB.db.prepare("SELECT COUNT(*) AS n FROM billing_checkouts").get().n,0);
 });
+
+test("raw hosted Base64 RSA private keys authenticate in both PKCS#8 and PKCS#1; public or garbage keys do not",async()=>{
+ const s=setup();const a=await s.login("user-a");
+ for(const type of ["pkcs8","pkcs1"]){
+  s.env.WAFFO_TEST_PRIVATE_KEY=merchant.privateKey.export({format:"der",type}).toString("base64");
+  const status=await json(await s.req("/api/pay/status"));assert.equal(status.test_key_format_valid,true);assert.equal(status.test_checkout_ready,true);
+  const v=await s.req("/api/pay/verify-test",{cookie:a});assert.equal(v.status,200);assert.equal((await json(v)).ready,true);
+ }
+ for(const invalid of [merchant.publicKey.export({format:"der",type:"spki"}).toString("base64"),"A".repeat(1000),"https://example.invalid/callback"]){
+  s.env.WAFFO_TEST_PRIVATE_KEY=invalid;const status=await json(await s.req("/api/pay/status"));assert.equal(status.test_key_format_valid,false);assert.equal(status.test_checkout_ready,false);
+ }
+ assert.equal(s.env.BILLING_DB.db.prepare("SELECT COUNT(*) AS n FROM billing_checkouts").get().n,0);
+});
