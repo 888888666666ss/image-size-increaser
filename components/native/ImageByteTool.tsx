@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { checkExactGuideTarget } from "@/lib/exact-guide-target";
 
 type Result = { url:string; blob:Blob; name:string; width:number; height:number; mime:string; sourceBytes:number; targetText:string };
 type Mode = "exact" | "range" | "preset";
@@ -57,7 +58,7 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
     const nextUnit = useMb ? "MB" : "KB";
     const multiplier = useMb ? 1_000_000 : 1_000;
     const currentTarget = Number(targetValue.current) * (targetUnit.current === "MB" ? 1_000_000 : 1_000);
-    if (!Number.isFinite(currentTarget) || currentTarget <= nextFile.size) {
+    if (!initialTarget && (!Number.isFinite(currentTarget) || currentTarget <= nextFile.size)) {
       const next = Math.floor(nextFile.size / multiplier) + 1;
       setTarget(String(next), String(Math.max(next + 1, Math.ceil(next * 1.2))), nextUnit);
     }
@@ -90,7 +91,9 @@ export function ImageByteTool({ t, initialTarget }:{ t:UiStrings; initialTarget?
     // An uploaded file can be larger than the visible default (and automated file
     // injection can bypass the input's React change handler). Keep the increase
     // workflow usable by moving that stale default to the next whole unit.
-    if (low <= selected.size) {
+    const fixedExactGuide = initialTarget !== undefined && kind === "exact";
+    if (fixedExactGuide && !checkExactGuideTarget(selected.size, low)) { setFile(selected); setResult(null); setError("The source exceeds the exact target, or the target is invalid. Choose a smaller image or use a compressor."); return; }
+    if (!fixedExactGuide && low <= selected.size) {
       low = (Math.floor(selected.size / multiplier) + 1) * multiplier;
       if (kind !== "preset") {
         const nextValue = String(low / multiplier);

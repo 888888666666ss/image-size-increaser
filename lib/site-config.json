@@ -117,12 +117,69 @@
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
       "designIrHash": null,
-      "requiredStates": ["ready"],
-      "requiredActions": ["navigate_document", "return_to_product"],
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
       "copyContractRef": "owner-request:orq_r14k09sr4c",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/increase-image-size-to-50-kb/",
+      "contentKey": "increase-image-size-to-50-kb",
+      "title": "Increase Image Size to 50 KB Online",
+      "description": "Increase a JPG, PNG, or WebP image to 50 KB without changing pixel dimensions. Check the exact byte count before downloading.",
+      "index": true,
+      "canonical": "/increase-image-size-to-50-kb/",
+      "navLabel": "50 KB",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-to-50-kb/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "publicExposure": true,
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/increase-image-size-to-200-kb/",
+      "contentKey": "increase-image-size-to-200-kb",
+      "title": "Increase Image Size to 200 KB Online",
+      "description": "Increase a JPG, PNG, or WebP image to 200 KB without changing pixel dimensions. Check the exact byte count before downloading.",
+      "index": true,
+      "canonical": "/increase-image-size-to-200-kb/",
+      "navLabel": "200 KB",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-to-200-kb/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "publicExposure": true,
+      "lastModified": "2026-12-25"
     },
     {
       "path": "/privacy/",
@@ -241,6 +298,18 @@
     {
       "label": "Tool",
       "href": "/"
+    },
+    {
+      "label": "50 KB",
+      "href": "/increase-image-size-to-50-kb/"
+    },
+    {
+      "label": "100 KB",
+      "href": "/increase-image-size-to-100-kb/"
+    },
+    {
+      "label": "200 KB",
+      "href": "/increase-image-size-to-200-kb/"
     },
     {
       "label": "Pricing",
@@ -864,16 +933,24 @@
           "href": "/"
         },
         {
-          "label": "Pricing",
-          "href": "/pricing/"
+          "label": "50 KB",
+          "href": "/increase-image-size-to-50-kb/"
         },
         {
-          "label": "100 KB guide",
+          "label": "100 KB",
           "href": "/increase-image-size-to-100-kb/"
+        },
+        {
+          "label": "200 KB",
+          "href": "/increase-image-size-to-200-kb/"
         },
         {
           "label": "Keep dimensions guide",
           "href": "/increase-image-size-without-changing-dimensions/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
         }
       ]
     },

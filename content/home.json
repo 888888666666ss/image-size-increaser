@@ -36,6 +36,11 @@
       ]
     },
     {
+      "id": "popular-targets",
+      "title": "Choose your exact file size",
+      "body": "Start with a task-specific tool: [increase image size to 50 KB](/increase-image-size-to-50-kb/), [increase image size to 100 KB](/increase-image-size-to-100-kb/), or [increase image size to 200 KB](/increase-image-size-to-200-kb/). Each starts with that exact target, retains dimensions, and explains what to do if your form specifies a minimum or a maximum instead."
+    },
+    {
       "id": "size-and-units",
       "title": "Understand file size and units",
       "body": "File size measures data; width and height measure pixels. The tool reports file size in the decimal units defined beside its controls. Keeping those measures separate prevents a pixel requirement from being mistaken for a file-size requirement.",

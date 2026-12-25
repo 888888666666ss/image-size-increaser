@@ -24,7 +24,9 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/increase-image-size-to-50-kb/": GuidePage,
   "/increase-image-size-to-100-kb/": GuidePage,
+  "/increase-image-size-to-200-kb/": GuidePage,
   "/increase-image-size-without-changing-dimensions/": GuidePage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,

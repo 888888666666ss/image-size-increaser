@@ -3,7 +3,13 @@
   "description": "Increase image file size in KB without changing pixel dimensions, then verify the output bytes, width, height, format, and pass status.",
   "h1": "Increase image size in KB without changing dimensions",
   "heroText": "Need a larger file while keeping the same pixel width and height? This guide explains how to increase image file size without changing pixels, what the result can prove, and what to check before submitting it.",
-  "ctas": [{ "label": "Open the image size tool", "href": "/#tool", "primary": true }],
+  "ctas": [
+    {
+      "label": "Open the image size tool",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "kb-versus-pixels",
@@ -15,10 +21,22 @@
       "title": "Increase image file size without changing pixels",
       "body": "Use the existing tool for JPG, PNG, or WebP files. It keeps the source format and original pixel dimensions while targeting a larger byte count.",
       "steps": [
-        { "title": "Choose the source", "body": "[Open the image size tool](/#tool) and select a JPG, PNG, or WebP. Note the source byte count and dimensions." },
-        { "title": "Set the requirement", "body": "Choose Exact when the destination requires one target value, or Range when it permits a minimum and maximum. Enter a target in KB or MB that is larger than the source." },
-        { "title": "Process and verify", "body": "Run the tool. Before downloading, check the actual output bytes, width and height, format, and Pass status shown in the result. The dimensions and format should match the source." },
-        { "title": "Download and check the destination", "body": "Download the result, then compare it with every rule on the destination form. The tool verifies the size condition you entered, not rules that the other service does not disclose." }
+        {
+          "title": "Choose the source",
+          "body": "[Open the image size tool](/#tool) and select a JPG, PNG, or WebP. Note the source byte count and dimensions."
+        },
+        {
+          "title": "Set the requirement",
+          "body": "Choose Exact when the destination requires one target value, or Range when it permits a minimum and maximum. Enter a target in KB or MB that is larger than the source."
+        },
+        {
+          "title": "Process and verify",
+          "body": "Run the tool. Before downloading, check the actual output bytes, width and height, format, and Pass status shown in the result. The dimensions and format should match the source."
+        },
+        {
+          "title": "Download and check the destination",
+          "body": "Download the result, then compare it with every rule on the destination form. The tool verifies the size condition you entered, not rules that the other service does not disclose."
+        }
       ]
     },
     {
@@ -30,13 +48,30 @@
       "id": "rejection-checklist",
       "title": "Why an upload form may still reject the file",
       "body": "A Pass result means the downloaded file meets the size target or closed range entered in this tool. A third-party form can still reject it if its rule is different: an exact value was mistaken for a maximum or minimum; the form interprets KB as 1,024 bytes; required pixel dimensions or aspect ratio differ; the format is not accepted; the filename extension does not match the required convention; or the form applies another rule such as metadata, color mode, or its own reprocessing. No tool can guarantee acceptance by an unrelated form. For a worked exact-size example, read the [100 KB image guide](/increase-image-size-to-100-kb/)."
+    },
+    {
+      "id": "related-targets",
+      "title": "Other exact image file size targets",
+      "body": "Use the [50 KB image tool](/increase-image-size-to-50-kb/) for a small exact target or the [200 KB image tool](/increase-image-size-to-200-kb/) for a larger one. If neither matches your requirement, use the [custom file size tool](/#tool)."
     }
   ],
   "faq": [
-    { "question": "Can I increase image size in KB without changing dimensions?", "answer": "Yes, for a supported JPG, PNG, or WebP whose target is above the source size. Verify that the result reports the original width and height before downloading." },
-    { "question": "Does a larger file size improve image quality?", "answer": "No. More bytes do not create detail that was absent from the source, and the tool does not claim to enhance image quality." },
-    { "question": "Should I use Exact or Range?", "answer": "Use Exact only when one byte target is required. Use Range when the destination permits any file from a stated minimum through maximum, including both boundaries." },
-    { "question": "Why does another site show a different KB value?", "answer": "This tool uses decimal KB, or 1,000 bytes. Another site may use 1,024-byte KiB while displaying the label KB, or may reprocess the upload." }
+    {
+      "question": "Can I increase image size in KB without changing dimensions?",
+      "answer": "Yes, for a supported JPG, PNG, or WebP whose target is above the source size. Verify that the result reports the original width and height before downloading."
+    },
+    {
+      "question": "Does a larger file size improve image quality?",
+      "answer": "No. More bytes do not create detail that was absent from the source, and the tool does not claim to enhance image quality."
+    },
+    {
+      "question": "Should I use Exact or Range?",
+      "answer": "Use Exact only when one byte target is required. Use Range when the destination permits any file from a stated minimum through maximum, including both boundaries."
+    },
+    {
+      "question": "Why does another site show a different KB value?",
+      "answer": "This tool uses decimal KB, or 1,000 bytes. Another site may use 1,024-byte KiB while displaying the label KB, or may reprocess the upload."
+    }
   ],
   "schema": {
     "@context": "https://schema.org",

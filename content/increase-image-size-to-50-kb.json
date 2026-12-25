@@ -1,0 +1,58 @@
+{
+  "title": "Increase Image Size to 50 KB Online",
+  "description": "Increase a JPG, PNG, or WebP image to 50 KB without changing pixel dimensions. Check the exact byte count before downloading.",
+  "h1": "Increase Image Size to 50 KB",
+  "heroText": "Set a smaller image to exactly 50 KB (50,000 bytes). The file is processed in your browser; its pixel width and height stay the same.",
+  "sections": [
+    {
+      "id": "steps",
+      "title": "How to increase an image to 50 KB",
+      "body": "Choose a JPG, PNG or WebP that is no larger than 50 KB. An image above that size needs a compressor, not a file-size increaser. If the source already has exactly 50,000 bytes, no new bytes are necessary.",
+      "steps": [
+        {
+          "title": "Choose your image",
+          "body": "The image stays in your browser. Check its original file size and pixel dimensions."
+        },
+        {
+          "title": "Use the exact 50 KB target",
+          "body": "The exact target starts at 50 KB. Do not increase it if your upload form requires that exact byte count."
+        },
+        {
+          "title": "Check the output",
+          "body": "Verify the result shows 50,000 B and the intended dimensions and format. A portal can have other acceptance rules; verify its own requirements before submitting."
+        }
+      ]
+    },
+    {
+      "id": "minimum-or-maximum",
+      "title": "Does the form say at least 50 KB or under 50 KB?",
+      "body": "An exact target is 50,000 bytes. A minimum allows that size or more, subject to any upper limit. A maximum or “under 50 KB” does not require enlarging a file: if a photo is already small enough, keep it; if it is too large, use a compressor."
+    },
+    {
+      "id": "example",
+      "title": "Example: a 31 KB application photo",
+      "body": "Your 600 × 600 JPG is about 31 KB. If the form wants at least 50 KB and the format and dimensions already match, select the file and use the prefilled 50 KB target. Confirm 50,000 bytes and 600 × 600 before downloading. If the form wants more pixels, increasing the file size will not fix that."
+    },
+    {
+      "id": "other-targets",
+      "title": "Other file size targets",
+      "body": "Choose [exactly 100 KB](/increase-image-size-to-100-kb/), [increase an image to 200 KB](/increase-image-size-to-200-kb/), or use the [custom image size tool](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many bytes is 50 KB?",
+      "answer": "This tool uses decimal units: 50 KB is 50,000 bytes. Follow any explicit byte count provided by the upload form."
+    },
+    {
+      "question": "Can I use this to reduce a file to 50 KB?",
+      "answer": "No. This is a file size increaser. If the original exceeds the limit, choose a smaller source or use a compressor."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Increase Image Size to 50 KB Online",
+    "url": "https://increaserimagesize.online/increase-image-size-to-50-kb/"
+  }
+}
