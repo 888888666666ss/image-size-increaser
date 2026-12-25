@@ -25,7 +25,14 @@ export function SandboxAccount() {
 export function SandboxCheckout({plan}:{plan:string}) {
   const {sandbox,ready}=useSandboxStatus();
   // Mount the account hook only for sandbox, leaving live site behavior unchanged.
-  return sandbox&&plan==="pro-monthly" ? <SandboxButton ready={ready}/> : <span className="secondary button">Coming soon…72 tokens truncated…x_return"))return;
+  return sandbox&&plan==="pro-monthly" ? <SandboxButton ready={ready}/> : <span className="secondary button">Coming soon</span>;
+}
+
+function SandboxButton({ready}:{ready:boolean}) {
+  const account=useAccount(), [pending,setPending]=useState(false), [message,setMessage]=useState("");
+  const inFlight=useRef(false);
+  useEffect(()=>{
+    if(!new URLSearchParams(window.location.search).has("sandbox_return"))return;
     setMessage("Returned from test checkout. Access updates only after verified provider confirmation.");
     const t=setTimeout(()=>void refreshAccount(),1500);
     return ()=>clearTimeout(t);
