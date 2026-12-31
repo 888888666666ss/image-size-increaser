@@ -17,8 +17,8 @@ enabled = true
 
 [[d1_databases]]
 binding = "BILLING_DB"
-database_name = "image-size-billing-sandbox"
-database_id = "2b67496c-fdfa-4764-a5c7-525fb7de02f7"
+database_name = "imagesizeincrea-events-preview"
+database_id = "3b3586b0-984a-4303-ba11-73b25b835e11"
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://image-size-billing-sandbox.shenyanying33.workers.dev"
